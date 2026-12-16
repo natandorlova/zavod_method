@@ -23,36 +23,30 @@ section button{display:flex;flex-direction:column;align-items:center;justify-con
 b{background:white;border-radius:50%;width:2em;height:2em;display:grid;place-items:center;color:var(--green);flex:none}
 section button:hover,section button:focus-visible{border-color:var(--green);background:#def2e9}
 footer{margin-top:var(--g)}
-select{font:inherit;font-size:15px;color:var(--green);padding:8px;border-radius:10px;border:1px solid #aac5ba;background:white}
+
 dialog::backdrop{background:#081b16aa}dialog p{margin:1em 0}dialog button{width:100%}
 main.side section{grid-template-columns:2fr 3fr;grid-template-rows:repeat(3,1fr)}
 .side article{grid-column:1;grid-row:1/4;background:var(--green)}
 .side article h2{border:0;background:none;color:white;padding:.5em;text-align:left}
 .side label{color:#ffe0c4}
-.side section button,.list section button{flex-direction:row;text-align:left;justify-content:start}
+.side section button{flex-direction:row;text-align:left;justify-content:start}
 .side b{background:#ffe0c4;border-radius:10px}
-main.list section{grid-template-columns:1fr;grid-template-rows:1.4fr repeat(3,1fr)}
-.list article{background:#ffe0c4}
-.list article h2{padding:0;box-shadow:none;border:none}
-.list section button{background:white;border-color:#bdd5ca}
-.list b{background:var(--green);color:white}
-.list section button:hover{background:#e5f4ed}
 @media(max-width:680px) and (orientation:portrait){
-main section,main.side section,main.list section{grid-template-columns:1fr;grid-template-rows:auto repeat(3,1fr)}
+main section,main.side section{grid-template-columns:1fr;grid-template-rows:auto repeat(3,1fr)}
 .side article{grid-row:1}
 section button{flex-direction:row;text-align:left;justify-content:start;padding:6px;font-size:clamp(14px,2.1vh,18px)}
 article h2{padding:8px}article{padding:10px}label{margin-bottom:3px}
 }
 @media(max-height:500px){
-main{--g:4px}select{padding:3px}footer{margin-top:3px}body{font-size:14px}article h2,button,section button{padding:4px 8px}label{display:none}b{width:1.6em;height:1.6em}
+main{--g:4px}footer{margin-top:3px}body{font-size:14px}article h2,button,section button{padding:4px 8px}label{display:none}b{width:1.6em;height:1.6em}
 }
 </style>
-<main><div><header><h1>Какой результат ожидаем?</h1><small></small></header>
+<main class="side"><div><header><h1>Какой результат ожидаем?</h1><small></small></header>
 <p>Выберите один результат, по которому можно проверить выполнение обязанности.</p></div>
 <section><article><h2><label>Обязанность</label><span></span></h2></article>
 <button></button><button></button><button></button></section>
 <div><nav></nav><footer><button id="back">← Назад</button>
-<select hidden aria-label="Вариант оформления"><option value="">1. Плитки</option><option value="side">2. Акцент</option><option value="list">3. Список</option></select></footer></div></main>
+</footer></div></main>
 <dialog aria-labelledby="heading"><h2 id="heading"></h2><p></p><button class="primary"></button></dialog>
 <script>
 const questions=[
@@ -77,9 +71,6 @@ const questions=[
  ['Поставщики доставили все материалы в срок.','На доставку влияют поставщики. Что говорит именно о качестве заполнения заявки?'],
  ['Сотрудник заполняет заявки по единому шаблону.','Шаблон задаёт порядок работы. В нём всё равно можно пропустить обязательное поле.']]]
 const $=s=>document.querySelector(s),modal=$('dialog'),buttons=[...document.querySelectorAll('section button')]
-const stylePicker=$('select')
-stylePicker.hidden=!new URLSearchParams(location.search).has('design')
-stylePicker.onchange=()=>$('main').className=stylePicker.value
 let pos,order
 function start(){
  pos=0
