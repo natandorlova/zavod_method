@@ -1,0 +1,109 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Какой результат ожидаем?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16382d;font:clamp(15px,2.4vmin,20px)/1.35 Arial,sans-serif;--g:clamp(7px,1.6vmin,18px);--green:#01623c;--sand:#f6f2ed}
+main{height:100vh;height:100dvh;padding:var(--g);display:grid;grid-template-rows:auto 1.4fr 1fr auto;gap:var(--g)}
+header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;gap:var(--g)}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,4vmin,42px);letter-spacing:-.04em}
+small{white-space:nowrap;font-weight:bold}
+nav i{height:5px;border-radius:9px;background:#dedad4;flex:1}
+nav .past{background:var(--green)}nav .now{background:#49b997}
+button{color:inherit;background:var(--sand);font:inherit;font-weight:bold;border:0;border-radius:16px;padding:.65em 1em;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--green);color:white}
+dialog{border:none;border-radius:20px;padding:3vmin;width:min(94%,510px);color:inherit}
+main{grid-template-rows:auto 1fr auto}
+section{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1.2fr;align-items:stretch}
+article{grid-column:1/-1;background:radial-gradient(#01623c30 1px,transparent 1.3px) center/16px 16px,var(--sand);display:grid;place-items:center;border-radius:20px;padding:var(--g)}
+h2{font-size:clamp(18px,3.2vmin,32px);line-height:1.2;margin:0;text-wrap:balance}
+article h2{background:#ffe0c4;border:2px solid var(--green);box-shadow:0 4px var(--green);border-radius:16px;text-align:center;padding:1em 2em}
+label{display:block;font-size:13px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;color:var(--green)}
+section button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g);border:2px solid transparent;text-wrap:balance}
+b{background:white;border-radius:50%;width:2em;height:2em;display:grid;place-items:center;color:var(--green);flex:none}
+section button:hover,section button:focus-visible{border-color:var(--green);background:#def2e9}
+footer{margin-top:var(--g)}
+select{font:inherit;font-size:15px;color:var(--green);padding:8px;border-radius:10px;border:1px solid #aac5ba;background:white}
+dialog::backdrop{background:#081b16aa}dialog p{margin:1em 0}dialog button{width:100%}
+main.side section{grid-template-columns:2fr 3fr;grid-template-rows:repeat(3,1fr)}
+.side article{grid-column:1;grid-row:1/4;background:var(--green)}
+.side article h2{border:0;background:none;color:white;padding:.5em;text-align:left}
+.side label{color:#ffe0c4}
+.side section button,.list section button{flex-direction:row;text-align:left;justify-content:start}
+.side b{background:#ffe0c4;border-radius:10px}
+main.list section{grid-template-columns:1fr;grid-template-rows:1.4fr repeat(3,1fr)}
+.list article{background:#ffe0c4}
+.list article h2{padding:0;box-shadow:none;border:none}
+.list section button{background:white;border-color:#bdd5ca}
+.list b{background:var(--green);color:white}
+.list section button:hover{background:#e5f4ed}
+@media(max-width:680px) and (orientation:portrait){
+main section,main.side section,main.list section{grid-template-columns:1fr;grid-template-rows:auto repeat(3,1fr)}
+.side article{grid-row:1}
+section button{flex-direction:row;text-align:left;justify-content:start;padding:6px;font-size:clamp(14px,2.1vh,18px)}
+article h2{padding:8px}article{padding:10px}label{margin-bottom:3px}
+}
+@media(max-height:500px){
+main{--g:4px}select{padding:3px}footer{margin-top:3px}body{font-size:14px}article h2,button,section button{padding:4px 8px}label{display:none}b{width:1.6em;height:1.6em}
+}
+</style>
+<main><div><header><h1>Какой результат ожидаем?</h1><small></small></header>
+<p>Выберите один результат, по которому можно проверить выполнение обязанности.</p></div>
+<section><article><h2><label>Обязанность</label><span></span></h2></article>
+<button></button><button></button><button></button></section>
+<div><nav></nav><footer><button id="back">← Назад</button>
+<select hidden aria-label="Вариант оформления"><option value="">1. Плитки</option><option value="side">2. Акцент</option><option value="list">3. Список</option></select></footer></div></main>
+<dialog aria-labelledby="heading"><h2 id="heading"></h2><p></p><button class="primary"></button></dialog>
+<script>
+const questions=[
+['Распределять обращения клиентов между специалистами',
+ ['К концу смены у каждого обращения есть ответственный.','Можно открыть очередь и проверить, остались ли обращения без ответственного.'],
+ ['К концу смены все клиенты получили ответ.','Ответ зависит от работы специалиста. Что должно произойти ещё до ответа клиенту?'],
+ ['Диспетчер проверяет очередь каждые полчаса.','Частота проверок известна. Но обращение может так и остаться без исполнителя.']],
+['Готовить договоры к подписанию',
+ ['К дате подписания реквизиты и условия в договоре сверены и верны.','Готовность документа можно проверить по согласованным условиям и реквизитам сторон.'],
+ ['Клиенты подписали все договоры до конца месяца.','Клиент решает, когда подписать договор. Как оценить качество подготовки документа?'],
+ ['Специалист сверяет договор с шаблоном перед отправкой.','Сверка — этап подготовки. Как узнать, что после неё документ готов к подписанию?']],
+['Обновлять сведения об остатках на сайте',
+ ['После обновления остатки на сайте совпадают с данными склада.','Сравнение двух источников показывает, насколько точно обновлены сведения.'],
+ ['Сотрудник выгружает данные со склада дважды в день.','Регулярная выгрузка ещё не гарантирует, что на сайте появились верные данные.'],
+ ['Все заказы за день отгружены со склада вовремя.','Срок отгрузки характеризует работу склада. Что можно проверить на самом сайте?']],
+['Организовывать собеседования',
+ ['До встречи обе стороны подтвердили время и получили ссылку.','По приглашениям и подтверждениям можно проверить, что участники знают, когда и как подключиться.'],
+ ['После встречи руководитель выбрал кандидата.','Решение о найме зависит от кандидата и руководителя. Как оценить организацию самой встречи?'],
+ ['Координатор согласует расписание с руководителем.','Согласование — часть работы. Как убедиться, что обе стороны готовы к встрече?']],
+['Оформлять заявки на закупку',
+ ['Снабжение приняло заявки без возвратов из-за пропущенных данных.','Отсутствие возвратов из-за пропусков показывает, что в заявках есть нужные сведения.'],
+ ['Поставщики доставили все материалы в срок.','На доставку влияют поставщики. Что говорит именно о качестве заполнения заявки?'],
+ ['Сотрудник заполняет заявки по единому шаблону.','Шаблон задаёт порядок работы. В нём всё равно можно пропустить обязательное поле.']]]
+const $=s=>document.querySelector(s),modal=$('dialog'),buttons=[...document.querySelectorAll('section button')]
+const stylePicker=$('select')
+stylePicker.hidden=!new URLSearchParams(location.search).has('design')
+stylePicker.onchange=()=>$('main').className=stylePicker.value
+let pos,order
+function start(){
+ pos=0
+ order=questions.map(()=>{const a=[1,2,3];for(let i=2;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})
+ render()
+}
+function render(){
+ $('small').textContent=(pos+1)+' из '+questions.length
+ $('span').textContent=questions[pos][0]
+ $('#back').disabled=!pos
+ $('nav').innerHTML=questions.map((_,i)=>'<i class="'+(i<pos?'past':i===pos?'now':'')+'"></i>').join('')
+ buttons.forEach((b,i)=>{
+ const n=order[pos][i], [answer,why]=questions[pos][n]
+ b.innerHTML='<b>'+'АБВ'[i]+'</b>'+answer
+ b.onclick=()=>{
+ const ok=n===1,last=ok&&pos===questions.length-1
+ $('#heading').textContent=last?'Практика завершена':ok?'Верно!':'Попробуйте ещё раз'
+ $('dialog p').textContent=why+(last?' Для каждой обязанности спросите себя «Как я проверю, что работа выполнена хорошо?»':'')
+ $('dialog button').textContent=last?'Пройти ещё раз':ok?'Дальше →':'Вернуться к выбору'
+ $('dialog button').onclick=()=>{modal.close();if(last)start();else if(ok){pos++;render()}}
+ modal.showModal()
+ }
+ })
+}
+$('#back').onclick=()=>{pos--;render()}
+start()
+</script></html>
