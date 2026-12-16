@@ -1,0 +1,119 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обязанность или результат?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16382d;font:clamp(15px,2.4vmin,20px)/1.35 Arial,sans-serif;--g:clamp(7px,1.6vmin,18px);--green:#01623c;--sand:#f6f2ed}
+main{height:100vh;height:100dvh;padding:var(--g);display:grid;grid-template-rows:auto 1.4fr 1fr auto;gap:var(--g)}
+header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;gap:var(--g)}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,4vmin,42px);letter-spacing:-.04em}
+small{white-space:nowrap;font-weight:bold}
+nav i{height:5px;border-radius:9px;background:#dedad4;flex:1}
+nav .past{background:var(--green)}nav .now{background:#49b997}
+article{background:var(--green);border-radius:22px;display:grid;place-items:center;padding:var(--g);position:relative;isolation:isolate;overflow:clip}
+
+#card{touch-action:none;user-select:none;cursor:grab;background:white;box-shadow:0 6px 0 #0002;border-radius:16px;text-align:center;padding:var(--g) 5%;width:min(95%,760px);font-size:clamp(18px,3.6vmin,35px);font-weight:bold;letter-spacing:-.025em}
+
+section{align-items:stretch}
+button{color:inherit;background:var(--sand);font:inherit;font-weight:bold;border:0;border-radius:16px;padding:.65em 1em;cursor:pointer}
+section button{flex:1;padding:5px;font-size:clamp(16px,3vmin,30px);display:grid;place-content:center;justify-items:center;gap:5px}
+svg{width:clamp(28px,6vmin,65px);stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:hover:enabled,.over{box-shadow:inset 0 0 0 3px #e64302}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--green);color:white}
+dialog{border:none;border-radius:20px;padding:3vmin;width:min(94%,510px);color:inherit}
+dialog::backdrop{background:#081b16aa}
+dialog p{margin:1em 0}dialog button{width:100%}
+@media(max-height:460px){main{--g:5px}svg,#card:before{display:none}#card{padding:9px}button{padding:8px 14px}dialog p{margin:.5em 0}}
+
+
+article{background:radial-gradient(#01623c26 1px,transparent 1.3px) center/16px 16px,#f6f2ed;border:1px solid #dedad4}
+#card{background:#ffe0c4;border:2px solid #01623c;box-shadow:0 4px #01623c;padding:clamp(12px,3vmin,34px) 4%;text-wrap:balance}
+#card svg{display:none;pointer-events:none;width:clamp(32px,6vmin,60px);margin:0 auto 6px;stroke:currentColor}
+
+
+
+
+@media(max-height:460px){#card{display:flex;align-items:center;gap:12px;padding:8px}#card svg{flex:none;margin:0}}
+@media(max-width:440px){footer button{padding:10px 8px;font-size:14px}footer{gap:4px}}
+</style>
+<main>
+<div><header><h1>Обязанность или результат?</h1><small id="count"></small></header>
+<p id="hint">Перетащите карточку в нужную колонку (результаты / обязанности) или нажмите на подходящую этой формулировке колонку.</p></div>
+<article><div id="card" aria-live="polite">
+<svg aria-hidden="true" viewBox="0 0 40 40"><rect x="3" y="8" width="34" height="25" rx="4" fill="white"/><path d="M4 10l16 13 16-13" fill="#e97942"/></svg>
+<svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#e97942" d="M12 14h25v17h-5v6l-9-6H12Z"/><path fill="white" d="M3 4h26v18H15l-7 6v-6H3Z"/><path d="M9 10h14M9 16h9"/></svg>
+<svg aria-hidden="true" viewBox="0 0 40 40"><rect x="3" y="6" width="34" height="28" rx="4" fill="white"/><circle cx="13" cy="16" r="4" fill="#e97942"/><path fill="#e97942" d="M6 28q7-13 14 0Z"/><path d="M24 15h8M24 21h8M24 27h5"/></svg>
+<svg id="papers" aria-hidden="true" viewBox="0 0 40 40"><rect x="4" y="9" width="24" height="28" rx="3" fill="#e97942" transform="rotate(-9 16 23)"/><rect x="11" y="3" width="24" height="30" rx="3" fill="white"/><path d="M17 11h12M17 17h12M17 23h7"/></svg>
+<span></span></div></article>
+<section>
+<button><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="5"/><path d="M12 16l2 2 4-5m4 3h6M12 26l2 2 4-5m4 3h6"/></svg>Обязанность</button>
+<button><svg viewBox="0 0 40 40"><circle cx="19" cy="21" r="15"/><circle cx="19" cy="21" r="8"/><path d="M19 21L35 5m-6 0v6h6"/></svg>Результат</button>
+</section>
+<div><nav></nav><footer style="margin-top:var(--g)"><button id="back">← Назад</button><button class="primary" id="check">Проверить</button></footer></div>
+</main>
+<dialog aria-labelledby="title"><h2 id="title"></h2><p></p><button class="primary"></button></dialog>
+<script>
+const $=s=>document.querySelector(s), card=$('#card'),zones=[...document.querySelectorAll('section button')],modal=$('dialog')
+const data=[
+['Обрабатывать входящие обращения клиентов','Все обращения обработаны в установленные сроки','обработка обращений','соблюдение сроков'],
+['Консультировать клиентов по продуктам компании','Клиенты получают полную и точную информацию о продуктах','консультирование клиентов','полнота и точность информации'],
+['Вести клиентскую базу','В базе актуальные данные по каждому клиенту','ведение базы','актуальность записей'],
+['Передавать заявки в смежные подразделения','Все заявки переданы без потерь и ошибок','передача заявок','отсутствие потерь и ошибок']]
+let reviewing=false,totalErrors=0
+let deck,answers,historyStack,pos,drag
+function reset(){
+ reviewing=false
+ deck=Array.from({length:8},(_,i)=>i)
+ for(let i=7;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ answers=Array(8).fill(null);historyStack=[];pos=0;render()
+}
+function render(){
+ const done=pos===8
+ card.querySelectorAll('svg').forEach((icon,i)=>icon.style.display=!done && i===(deck[pos]>>1)?'block':'none')
+ $('#count').textContent=done?'8 из 8':(pos+1)+' из 8'
+ $('#hint').textContent=done?'Проверьте ответы или вернитесь к предыдущей карточке.':'Перетащите карточку в нужную колонку (результаты / обязанности) или нажмите на подходящую этой формулировке колонку.'
+ $('#card span').textContent=done?'Все карточки распределены':data[deck[pos]>>1][deck[pos]%2]
+ card.style.cursor=done?'default':'grab'
+ zones.forEach((b,i)=>{b.disabled=done;b.lastChild.textContent=['Обязанность','Результат'][i]+(done?' · '+answers.filter(a=>a===i).length:'')})
+ $('nav').innerHTML=answers.map((a,i)=>'<i class="'+(pos===i?'now':a===null?'':'past')+'"></i>').join('')
+ $('#back').disabled=!historyStack.length;$('#check').disabled=!done;$('#check').hidden=reviewing&&!done
+}
+function choose(i){
+ if(pos===8)return
+ historyStack.push(pos);answers[pos]=i;pos=answers.indexOf(null);if(pos<0)pos=8
+ if(reviewing && pos===8){review();return}
+ render();card.animate([{opacity:.3,transform:'translateY(-6px)'},{}],180)
+}
+zones.forEach((b,i)=>b.onclick=()=>choose(i))
+$('#back').onclick=()=>{reviewing=false;pos=historyStack.pop();answers[pos]=null;render()}
+card.onpointerdown=e=>{
+ if(pos===8||!e.isPrimary)return
+ drag=[e.clientX,e.clientY];card.setPointerCapture(e.pointerId);document.querySelector('main').style.overflow='clip';$('article').style.overflow='visible';$('article').style.zIndex=1;card.style.pointerEvents='none'
+}
+function target(e){return zones.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))}
+card.onpointermove=e=>{
+ if(!drag)return
+ card.style.transform='translate('+(e.clientX-drag[0])+'px,'+(e.clientY-drag[1])+'px)'
+ zones.forEach((b,i)=>b.classList.toggle('over',target(e)===i))
+}
+card.onpointerup=card.onpointercancel=e=>{
+ if(!drag)return
+ let i=target(e);drag=null;document.querySelector('main').style.overflow='';card.style.cssText='';$('article').style.cssText='';zones.forEach(b=>b.classList.remove('over'))
+ if(i>=0&&e.type==='pointerup')choose(i)
+}
+$('#check').onclick=review
+function review(){
+ const remaining=deck.filter((id,i)=>id%2!==answers[i]).length
+ if(!reviewing)totalErrors=remaining
+ reviewing=true
+ render()
+ const err=deck.findIndex((id,i)=>id%2!==answers[i]),ok=err<0
+ const row=data[deck[err]>>1]
+ $('#title').textContent=ok?'Всё верно!':'Ошибка '+(totalErrors-remaining+1)+' из '+totalErrors+' · карточка '+(err+1)
+ $('dialog p').textContent=ok?'Обязанность описывает, что сотрудник делает. Результат показывает, по каким признакам вы поймёте, что работа выполнена хорошо.': '«'+row[deck[err]%2]+'». Действие здесь — '+row[2]+'. Признак успешной работы — '+row[3]+'. Что описано на карточке?'
+ $('dialog button').textContent=ok?'Пройти ещё раз':'Исправить ответ'
+ $('dialog button').onclick=()=>{modal.close();if(ok)return reset();historyStack=historyStack.filter(i=>i!==err);answers[err]=null;pos=err;render()}
+ modal.showModal()
+}
+reset()
+</script></html>
