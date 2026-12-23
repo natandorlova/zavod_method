@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>На каком основании?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;--green:#01623c;--sand:#f6f2ed;--gap:clamp(10px,2vmin,22px);--pad:clamp(14px,2.6vmin,32px);color:#16382d;font:clamp(16px,2.52vmin,24px)/1.36 Arial,sans-serif}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{font-size:1.46em;letter-spacing:-.035em;line-height:1.16}
+h2{font-size:1.14em;line-height:1.2}
+main{height:100vh;height:100dvh;padding:3.6vmin 3.3vw;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);grid-template-rows:auto auto 1fr}
+header,footer,nav{display:flex;align-items:center;gap:var(--gap)}
+header{font-size:.87em;font-weight:bold}
+nav{flex:1;gap:6px}
+nav i{height:5px;border-radius:6px;flex:1;background:#dedad4}
+nav .past{background:var(--green)}nav .current{background:#49b997}
+section,.options{display:grid;gap:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr))}
+section{grid-template-columns:1.45fr 1fr}
+article,aside,.box{padding:var(--pad);border-radius:20px;border:1px solid #dedad4;background:var(--sand)}
+article b,.box b{display:block;color:var(--green);margin-bottom:.4em}
+article+article{background:#def2e9;border-color:#bedfce}
+aside{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:var(--gap);background:radial-gradient(#01623c26 1px,transparent 1.3px) center/16px 16px,var(--sand)}
+button{color:inherit;font:inherit;font-weight:bold;border:0;cursor:pointer;border-radius:15px;background:white}
+button:focus-visible{outline:3px solid #259779;outline-offset:2px}
+.options button{display:flex;flex-direction:column;align-items:flex-start;gap:.8em;text-align:left;padding:1em;font-weight:400;border:2px solid #dedad4}
+.options span{font-weight:bold;display:grid;place-items:center;background:#ffe0c4;border-radius:11px;color:#164936;width:2em;height:2em;flex:none}
+.options button:hover,.options [aria-pressed=true]{border-color:var(--green)}
+.options [aria-pressed=true]{background:#e7f6ee;box-shadow:0 3px var(--green)}
+.options [aria-pressed=true] span,.primary{background:var(--green);color:white}
+footer{justify-content:center;gap:.75em}
+footer button{width:8.5em;min-width:0;padding:.75em 2px;box-shadow:inset 0 0 0 2px var(--green);color:var(--green)}
+footer .primary{color:white}
+button:disabled{background:#668e7e;box-shadow:none;cursor:default}
+dialog{border:none;width:min(94%,880px);max-height:98dvh;background:white;color:inherit;border-radius:22px;padding:clamp(18px,4vmin,44px);line-height:1.48}
+dialog[open]{display:grid;gap:1.1em}
+dialog::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
+dialog footer button{background:var(--sand);box-shadow:none;width:auto;flex:1;padding:.72em}
+dialog footer .primary{background:var(--green)}
+#guide{width:min(94%,980px)}
+#guide .box{display:grid;gap:.52em}
+.box{border:0;padding:1em}
+#review .box{background:#def2e9}
+#review .miss{color:#8a4107}
+[hidden]{display:none!important}
+@media(max-width:860px),(max-height:560px){
+ body{font-size:clamp(14px,2vw,17px);--pad:12px;--gap:10px}
+ main{padding:12px}
+ .options button{padding:.7em}
+ dialog[open]{gap:.8em}
+}
+@media(max-width:700px) and (orientation:portrait){
+ body{font-size:clamp(14px,1.88vh,18px);line-height:1.26}
+ section,.options{grid-template-columns:1fr}
+ .options{grid-template-rows:repeat(3,1fr);grid-template-columns:minmax(0,1fr)}
+ .options button{overflow-wrap:anywhere;flex-direction:row;align-items:center;gap:.6em}
+ article b{margin-bottom:.2em}
+ footer{gap:6px;font-size:min(4vw,16px)}
+ footer button{padding:12px 1px}
+ article,aside,.options button{border-radius:14px}
+ dialog{line-height:1.3}
+}
+@media(max-height:720px) and (max-width:700px),(max-height:540px){
+ body{--gap:6px;--pad:7px;font-size:14px;line-height:1.18}
+ main{padding:7px 9px}
+ article b{display:inline;margin-right:.35em}article p{display:inline}
+ h2{font-size:1.03em}
+ .options button{padding:6px;gap:6px}
+ .options span{width:1.7em;height:1.7em;border-radius:7px}
+ dialog{padding:13px;line-height:1.22}
+ dialog[open]{gap:.75em}
+ footer button{padding:9px 1px}
+}
+@media(max-height:420px){
+ body{font-size:13px;line-height:1.13;--pad:5px;--gap:4px}
+ main{padding:5px}
+ .options button{gap:3px;padding:5px}
+ .options span{height:1.35em}
+ dialog[open]{gap:.45em}
+ dialog{padding:10px}
+ .box{padding:.5em}
+ h1{font-size:1.22em}
+ footer button{padding:6px 2px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .options{grid-template-rows:repeat(3,auto)}
+ aside h2{font-size:1em}
+ body{font-size:clamp(14px,1.8vh,17px)}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:600px){
+ body{font-size:13px;--gap:4px;--pad:5px;line-height:1.14}
+ main{padding:5px 7px}
+ .options button{padding:4px;gap:4px}
+ footer button{padding:8px 1px}
+}
+article+article{background:#ffe0c4;border-color:#f1c6a3}
+#guide .box,#end .box{gap:.8em;display:grid}
+#guide b,#end b{color:var(--green)}
+#review #reason{line-height:1.36}
+#prompt:focus{outline:0}
+@media(max-height:600px){
+ dialog[open]{gap:.55em}
+ dialog{line-height:1.2;padding:12px}
+ .box{padding:.65em}
+}
+#complete{min-height:100vh;min-height:100dvh;display:grid;place-content:center;text-align:center;gap:1em;padding:var(--pad);background:var(--sand)}
+#complete h1{color:var(--green)}
+</style>
+<main>
+<header><span id="counter" aria-live="polite"></span><nav aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></nav></header>
+<section>
+<article><b id="source">Операционный директор</b><p id="scene"></p></article>
+<article><b>В черновике профиля</b><p id="result"></p></article>
+</section>
+<aside>
+<h2 id="prompt" tabindex="-1"></h2>
+<div class="options" role="group" aria-labelledby="prompt"></div>
+<footer><button id="back">← Назад</button><button id="help">Подсказка</button><button class="primary" id="check" disabled>Проверить</button></footer>
+</aside>
+</main>
+<div id="complete" hidden><h1 tabindex="-1">Задание завершено</h1><p>Можно продолжить изучение модуля.</p></div>
+<dialog id="guide" aria-labelledby="title">
+<h1 id="title">На каком основании?</h1>
+<p>Операционный директор компании N заполняет профиль руководителя отдела логистики. Он уже набросал список требований. Помогите ему проверить, какие из них действительно нужны для работы.</p>
+<div class="box"><p><b>1. Задайте вопрос директору</b> Выберите один из трёх вопросов. Подумайте, каких данных вам не хватает для решения.</p>
+<p><b>2. Примите решение</b> Изучите уточнения директора и решите, что оставить в профиле, что изменить, а что убрать.</p></div>
+<p>В черновике три требования. Прежде чем принять решение, вы можете задать директору ещё один вопрос.</p>
+<footer><button class="primary" id="start">Начать</button></footer>
+</dialog>
+<dialog id="hint" aria-labelledby="hintTitle">
+<h2 id="hintTitle"></h2><p id="cue"></p>
+<footer><button class="primary" id="closeHint">Вернуться к заданию</button></footer>
+</dialog>
+<dialog id="review" aria-labelledby="verdict">
+<h2 id="verdict"></h2><p id="reason"></p>
+<div class="box"><b id="best"></b><p id="answer"></p></div>
+<p id="why"></p>
+<footer><button id="return">Назад</button><button class="primary" id="next">Дальше →</button></footer>
+</dialog>
+<dialog id="end" aria-labelledby="done">
+<h2 id="done">Что осталось в профиле?</h2>
+<div class="box">
+<p><b>Убрали</b> Переговоры о тарифах теперь ведут закупки.</p>
+<p><b>Уточнили</b> Руководитель помогает новичкам разбирать ошибки на реальных заказах.</p>
+<p><b>Оставили</b> Руководитель возражает директору, когда видит риск для клиентов.</p>
+</div>
+<p>В черновике остались ещё три слова — «предусмотрительность», «коммуникабельность» и «ответственность». Директор знает, в каких ситуациях они важны. В следующем задании вы поможете ему описать, как эти качества проявляются в работе.</p>
+<footer><button id="again">Пройти ещё раз</button><button class="primary" id="finish">Завершить</button></footer>
+</dialog>
+<script>
+const cases=[
+ {
+  quote:'«Прошлый руководитель каждый год добивался скидок у перевозчиков. Благодаря ему мы укладывались в бюджет. Хочу, чтобы новый умел так же».',
+  requirement:'Умеет вести переговоры с перевозчиками о снижении тарифов.',
+  questions:[
+   ['Кто будет согласовывать цены с перевозчиками после выхода нового руководителя?','С этого года тарифами занимаются закупки. Условия договоров меняют только они.','Вы проверили, осталась ли у нового руководителя задача, в которой преуспел его предшественник.'],
+   ['Какую часть экономии дали скидки, а какую — другие решения прошлого руководителя?','Почти половину экономии принесли именно скидки.','Вопрос помогает оценить прошлый результат. Теперь выясните, кому предстоит договариваться о ценах в будущем.'],
+   ['Какую экономию на перевозках вы ждёте от нового руководителя за первый год?','Хотим снизить расходы на перевозки ещё на пять процентов.','Вы уточнили цель. Но снизить расходы можно разными способами. Какие из них будут доступны новому руководителю?']
+  ],
+  fact:'«Цены теперь согласуют только закупки. Руководитель логистики отвечает за бюджет и решает, какие заказы отправить вместе, чтобы сократить число рейсов».',
+  decisions:[
+   ['Убрать переговоры о тарифах. Проверять, умеет ли кандидат объединять заказы без срыва сроков.','Вы отделили вклад предшественника от задач новой роли. Цель прежняя, но руководитель теперь влияет на расходы через планирование рейсов.'],
+   ['Оставить переговоры о тарифах. Руководитель по-прежнему отвечает за расходы на перевозки.','Здесь легко принять ответственность за результат за право выбирать любые способы его достижения. Бюджет остался у руководителя, а переговоры о ценах перешли к закупкам.'],
+   ['Убрать из профиля всё, что связано с экономией. Теперь на стоимость перевозок влияют закупки.','Передача одной задачи ещё не означает передачу всего результата. Даже при фиксированных ценах руководитель влияет на расходы через количество рейсов.']
+  ],
+  cue:'Что изменилось в работе отдела с тех пор, как успеха добился предыдущий руководитель?',
+  principle:'Проверьте, какие решения будущий сотрудник сможет принимать сам.'
+ },
+ {
+  quote:'«У нас в отделе постоянно появляются новички. На прошлой работе я сам проводил для них занятия. Думаю, будущему руководителю это тоже пригодится».',
+  requirement:'Умеет проводить групповые занятия для новых сотрудников.',
+  questions:[
+   ['В каких ситуациях новички обращаются за помощью к руководителю отдела?','Вводный курс ведёт учебный центр. Помощь руководителя нужна уже после курса, на реальных заказах.','Вы выяснили, какую часть обучения ведёт сам руководитель. Это позволяет проверить, подходит ли предложенный формат.'],
+   ['Сколько новичков приходит в отдел за месяц и как часто удаётся собрать их вместе?','Обычно приходят четыре человека в месяц, все начинают в один день.','Собрать группу можно. Но вопрос о размере группы уже предполагает, что руководителю нужно проводить занятия. Стоит проверить само предположение.'],
+   ['Через сколько дней после выхода новичок должен самостоятельно вести первые заказы?','К концу второй недели он должен вести обычные заказы без помощи коллег.','Вы уточнили срок выхода на результат. Теперь нужно узнать, где новички испытывают трудности и за что в их обучении отвечает руководитель.']
+  ],
+  fact:'«Общий курс ведёт учебный центр. На практике один новичок ошибается в документах, другой — в расчётах. Руководитель разбирает с каждым его заказы».',
+  decisions:[
+   ['Заменить групповое обучение умением разбирать с сотрудником его ошибки и проверять прогресс на следующих заказах.','Вы сохранили задачу обучения и уточнили, как она выглядит в этом отделе. Личный опыт директора подсказал один способ, но здесь от руководителя ждут индивидуальной работы.'],
+   ['Оставить групповые занятия. У новичков общая цель — быстрее выйти на самостоятельную работу.','Удобный формат легко принять за требование к кандидату. Общую часть уже ведёт учебный центр, а в работе у новичков возникают разные трудности.'],
+   ['Передать проверку навыков новичков учебному центру. Руководителю достаточно отслеживать сроки их адаптации.','Учебный центр отвечает за общий курс. Если ограничиться контролем сроков, из профиля выпадет работа руководителя с ошибками на реальных заказах.']
+  ],
+  cue:'Нужно ли новому руководителю повторять способ работы директора? Что он лично будет делать для новичков?',
+  principle:'Сначала уточните задачу сотрудника. Затем решайте, какой навык нужен для её выполнения.'
+ },
+ {
+  quote:'«Мне важно, чтобы руководитель мог возразить даже мне. Бывает, я прошу принять срочный заказ, а всех последствий для других клиентов не вижу».',
+  requirement:'Считает важным говорить о рисках и возражает руководителю, если его решение ставит под угрозу обязательства перед клиентами.',
+  questions:[
+   ['Что должен сделать руководитель отдела, если первым заметит угрозу срыва других заказов?','Хочу, чтобы он сразу оспорил мой план и показал, чьи заказы пострадают. Решение я приму сам.','Вы проверили, какое поведение директор ждёт в момент выбора. Так можно отличить личную симпатию к смелым людям от требования к роли.'],
+   ['Как часто вы меняете план отдела ради срочных заказов важных клиентов?','Иногда дважды в неделю, иногда за месяц не бывает ни одного такого заказа.','Частота показывает, как часто возникает ситуация. Она не объясняет, должен ли сотрудник оспорить поручение или просто исполнить его.'],
+   ['Как вы относитесь к сотрудникам, которые открыто спорят с вами на совещаниях?','Я уважаю людей, которые готовы отстаивать свою точку зрения.','Так вы узнаете предпочтения директора. Но даже если он любит поспорить, из этого ещё не следует, что несогласие помогает выполнять работу.']
+  ],
+  fact:'«Только руководитель отдела видит, какие заказы мы рискуем сорвать. Жду, что он возразит и объяснит риск. Последнее слово за мной».',
+  decisions:[
+   ['Оставить требование. До подтверждения заказа руководитель должен обозначить риск, даже если для этого придётся возразить директору.','Вы проверили, зачем роли нужна эта установка. Без возражений руководителя директор рискует пообещать клиентам то, что отдел не сможет выполнить.'],
+   ['Убрать требование. Готовность спорить отражает предпочтения директора, а окончательное решение всё равно принимает он.','Личное предпочтение может совпадать с реальной потребностью. Если руководитель промолчит, директор примет решение без информации о последствиях.'],
+   ['Заменить требование готовностью самому отказать в срочном заказе, если он ставит под угрозу другие поставки.','Важно различать обязанность высказать возражение и право отклонить заказ. По условиям роли решение остаётся за директором.']
+  ],
+  cue:'Что потеряет компания, если сотрудник промолчит? Кто вправе принять окончательное решение?',
+  principle:'Для установки найдите рабочий выбор, в котором принцип влияет на результат.'
+ }
+]
+
+const steps=cases.flatMap(c=>[
+ {scene:c.quote,result:c.requirement,title:'Какой вопрос лучше всего поможет проверить это требование?',hint:c.cue,options:c.questions},
+ {scene:c.fact,result:c.requirement,title:'Как вы поступите с требованием в профиле?',hint:c.cue,options:c.decisions}
+])
+const $=id=>document.getElementById(id)
+const letters=['А','Б','В']
+let step,answers,orders
+function reset(){
+ step=0
+ answers=steps.map(()=>null)
+ orders=steps.map(({options})=>{
+  const ids=options.map((_,i)=>i)
+  for(let i=ids.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1))
+   ;[ids[i],ids[j]]=[ids[j],ids[i]]
+  }
+  return ids
+ })
+ render()
+}
+function select(id){
+ answers[step]=id
+ document.querySelectorAll('.options button').forEach((btn,i)=>btn.setAttribute('aria-pressed',orders[step][i]===id))
+ $('check').disabled=id===null
+}
+function render(){
+ const s=steps[step]
+ $('counter').textContent='Требование '+(Math.floor(step/2)+1)+' из 3 · '+(step%2?'Решение':'Вопрос')
+ $('source').textContent=step%2?'Директор уточняет':'Операционный директор'
+ document.querySelectorAll('nav i').forEach((el,i)=>el.className=i<step?'past':i===step?'current':'')
+ for(const key of ['scene','result'])$(key).textContent=s[key]
+ $('prompt').textContent=s.title
+ $('back').hidden=step===0
+ $('check').textContent=step%2?'Проверить':'Спросить'
+ document.querySelector('.options').replaceChildren(...orders[step].map((id,i)=>{
+  const button=document.createElement('button')
+  const letter=document.createElement('span')
+  letter.textContent=letters[i]
+  button.append(letter,s.options[id][0])
+  button.onclick=()=>select(id)
+  return button
+ }))
+ select(answers[step])
+}
+$('start').onclick=()=>$('guide').close()
+$('back').onclick=()=>{step--;render();$('prompt').focus()}
+$('help').onclick=()=>{
+ $('hintTitle').textContent=steps[step].title
+ $('cue').textContent=steps[step].hint
+ $('hint').showModal()
+}
+$('closeHint').onclick=()=>$('hint').close()
+
+$('check').onclick=()=>{
+ const id=answers[step], opt=steps[step].options[id], question=step%2===0
+ const current=cases[Math.floor(step/2)]
+ $('verdict').textContent=question?'Ответ директора':id===0?'Верно':'Стоит пересмотреть решение'
+ $('verdict').classList.toggle('miss',!question&&id!==0)
+ $('reason').textContent=question?'«'+opt[1]+'»':opt[1]
+ $('best').textContent=question?(id===0?'Что дал ваш вопрос':'Что ещё стоит выяснить'):'Решение по профилю'
+ $('answer').textContent=question?opt[2]:current.decisions[0][0]
+ $('why').hidden=question
+ $('why').textContent=current.principle
+ $('return').textContent=question?'Другой вопрос':'К решению'
+ $('next').textContent=question?'К решению':step===steps.length-1?'Итоги':'Дальше →'
+ $('review').showModal()
+}
+$('return').onclick=()=>$('review').close()
+$('next').onclick=()=>{
+ $('review').close()
+ if(step===steps.length-1){$('end').showModal();return}
+ step++
+ render()
+ $('prompt').focus()
+}
+$('finish').onclick=()=>{
+ $('end').close()
+ document.querySelector('main').hidden=true
+ $('complete').hidden=false
+ $('complete').querySelector('h1').focus()
+}
+$('again').onclick=()=>{$('end').close();reset();$('guide').showModal()}
+reset()
+$('guide').showModal()
+</script>
+</html>
