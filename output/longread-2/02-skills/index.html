@@ -1,0 +1,225 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Хард, софт или ценность?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16382d;font:clamp(15px,2.4vmin,20px)/1.35 Arial,sans-serif;--g:clamp(7px,1.6vmin,18px);--green:#01623c;--sand:#f6f2ed}
+main{height:100vh;height:100dvh;padding:var(--g);display:grid;grid-template-rows:auto 1.4fr 1fr auto;gap:var(--g)}
+header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;gap:var(--g)}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,4vmin,42px);letter-spacing:-.04em}
+small{white-space:nowrap;font-weight:bold}
+nav i{height:5px;border-radius:9px;background:#dedad4;flex:1}
+nav .past{background:var(--green)}nav .now{background:#49b997}
+
+#card{touch-action:none;user-select:none;cursor:grab;border-radius:16px;text-align:center;width:min(96%,820px);font-size:clamp(17px,3vmin,30px);font-weight:bold;letter-spacing:-.015em;line-height:1.23}
+
+section{align-items:stretch}
+button{color:inherit;background:var(--sand);font:inherit;font-weight:bold;border:0;border-radius:16px;padding:.65em 1em;cursor:pointer}
+section button{flex:1;display:grid;place-content:center;justify-items:center;gap:5px}
+svg{width:clamp(28px,6vmin,65px);stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:hover:enabled,.over{box-shadow:inset 0 0 0 3px #01623c}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--green);color:white}
+dialog{border:none;border-radius:20px;padding:3vmin;width:min(94%,510px);color:inherit}
+dialog::backdrop{background:#081b16aa}
+dialog p{margin:1em 0}dialog button{width:100%}
+@media(max-height:460px){main{--g:5px}svg,#card:before{display:none}#card{padding:9px}button{padding:8px 14px}dialog p{margin:.5em 0}}
+
+
+article{background:radial-gradient(#01623c26 1px,transparent 1.3px) center/16px 16px,#f6f2ed;border:1px solid #dedad4}
+#card{background:#ffe0c4;border:2px solid #01623c;box-shadow:0 4px #01623c;padding:clamp(12px,3vmin,34px) 4%;text-wrap:balance}
+article{border-radius:22px;display:grid;place-items:center;padding:var(--g);position:relative}
+#card{position:relative}
+#card:before{content:"";display:block;width:36px;height:10px;margin:0 auto 12px;background:radial-gradient(circle,#01623c 1.6px,transparent 2px) center/7px 5px}
+section button{min-width:0;font-size:clamp(15px,2.6vmin,26px);text-wrap:balance;line-height:1.15}
+section button.over{background:#def2e9}
+section .cue{font-size:clamp(13px,2vmin,20px);font-weight:400;line-height:1.25;color:#37564b;max-width:22em}
+#tips[aria-expanded=true]{background:#def2e9;box-shadow:inset 0 0 0 2px var(--green)}
+@media(max-width:620px){footer{gap:3px}footer button{font-size:14px;padding:10px 6px;white-space:nowrap}}
+section output{font-size:14px;font-weight:normal}
+#card.dragging{opacity:.8;pointer-events:none;cursor:grabbing}
+article:has(.dragging){z-index:1}
+main:has(.dragging){overflow:clip}
+dialog h2{font-size:1.25em}
+dialog strong{display:block;margin-top:.65em}
+@media(max-width:490px){
+ section{gap:5px}
+ section button{font-size:clamp(13px,3.7vw,16px);padding:4px}
+ header{align-items:baseline}
+ h1{font-size:clamp(18px,5.3vw,24px)}
+ footer button{padding:10px 7px;font-size:14px}
+}
+@media(max-height:460px){
+ #card{padding:7px 3%}
+ #card:before{display:none}
+ body{font-size:14px}
+}
+</style>
+<main>
+<div><header><h1>Хард, софт или ценность?</h1><small id="count"></small></header>
+<p id="hint"></p></div>
+<article><div id="card" aria-live="polite"></div></article>
+<section aria-label="Тип требования">
+<button><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="26" rx="5"/><path d="M16 14V9h16v5M4 24h16m8 0h16"/><rect x="20" y="21" width="8" height="7" rx="2"/></svg>Hard skills<span class="cue" id="cue0" hidden>Что умеет делать в профессии?</span><output></output></button>
+<button><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M9 6h21q5 0 5 5v11q0 5-5 5H18l-9 7v-7q-5 0-5-5V11q0-5 5-5ZM19 33q1 3 5 3h7l9 6v-7q4 0 4-5V19q0-4-4-4M12 14h15m-15 6h9"/></svg>Soft skills<span class="cue" id="cue1" hidden>Как работает с людьми и задачами?</span><output></output></button>
+<button><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="m34 14-6 14-14 6 6-14zM20 20l8 8"/></svg>Ценности и установки<span class="cue" id="cue2" hidden>Что важно при выборе?</span><output></output></button>
+</section>
+<div><nav></nav><footer style="margin-top:var(--g)"><button id="back">← Назад</button><button id="help">Памятка</button><button id="tips" aria-expanded="false" aria-controls="cue0 cue1 cue2">Подсказка</button><button class="primary" id="check">Проверить</button></footer></div>
+</main>
+<dialog aria-labelledby="title"><h2 id="title"></h2><strong></strong><p></p><button class="primary"></button></dialog>
+<script>
+const $=s=>document.querySelector(s), card=$('#card'), zones=[...document.querySelectorAll('section button')], modal=$('dialog')
+const hard=0, soft=1, value=2
+const cards=[
+ [hard,'Когда заявки приходят из разных чатов, вводит единый реестр перевозок, где по каждой заявке видны груз, рейс и срок доставки.','Это профессиональное умение. Чтобы связать заявки с рейсами, нужно знать, какие данные нужны для планирования перевозок.'],
+ [soft,'Когда команда сопротивляется новому порядку работы, выясняет причины и договаривается с сотрудниками, как опробовать изменения.','Это надпредметное умение. Умение услышать возражения и вовлечь команду в изменения нужно руководителям в разных сферах.'],
+ [value,'Уважает право команды на несогласие и даёт слово критикам нового порядка, даже когда хочет внедрить его как можно скорее.','Это ценность или установка. В основе решения лежит уважение к мнению команды. Оно проявляется даже тогда, когда проще отдать приказ.'],
+ [hard,'При поставках на несколько объектов проверяет общий график рейсов и выявляет, где машины приедут до готовности площадки.','Это профессиональное умение. Чтобы проверить график, нужно сопоставить расчётное время прибытия машин с условиями приёмки на объектах.'],
+ [soft,'Когда закупки и производство спорят о поставках, выясняет интересы обеих сторон и помогает им договориться, что доставить первым.','Это надпредметное умение. Умение согласовать интересы подразделений применимо в любой отрасли.'],
+ [value,'Отвечает за решения отдела перед директором и не перекладывает вину на сотрудника, даже если тот ошибся в графике.','Это ценность или установка. Здесь важен принцип личной ответственности руководителя за работу команды. Он определяет, как руководитель поступает при ошибке.'],
+ [hard,'Если основной перевозчик срывает рейсы, формирует резерв подрядчиков так, чтобы для каждого типа груза была подходящая замена.','Это профессиональное умение. Чтобы подобрать резерв перевозчиков, нужно сопоставить требования к перевозке разных грузов с возможностями подрядчиков.'],
+ [soft,'Когда директор меняет приоритеты, объясняет команде, что отложить и что делать первым, чтобы сотрудники не получали противоречивых указаний.','Это надпредметное умение. Умение объяснять команде смену приоритетов помогает организовать работу любого отдела.'],
+ [value,'Даже под давлением отдела продаж отказывается обещать клиенту неподтверждённый срок и открыто говорит о риске задержки.','Это ценность или установка. Решение показывает, что честность перед клиентом для руководителя важнее желания успокоить его любой ценой.']
+]
+let deck, answers, undoStack, pos, reviewing, drag
+const tips=$('#tips')
+function toggleCues(show){
+ tips.setAttribute('aria-expanded',String(show))
+ zones.forEach(button=>button.querySelector('.cue').hidden=!show)
+}
+tips.onclick=()=>toggleCues(tips.getAttribute('aria-expanded')==='false')
+function reset(){
+ toggleCues(false)
+ deck=cards.slice()
+ for(let i=deck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[deck[i],deck[j]]=[deck[j],deck[i]]
+ }
+ answers=deck.map(()=>null)
+ undoStack=[]
+ reviewing=false
+ pos=0
+ render()
+}
+function render(){
+ const done=pos===-1
+ tips.disabled=done
+ if(done)toggleCues(false)
+ $('#count').textContent=(done?deck.length:pos+1)+' из '+deck.length
+ $('#hint').textContent=done?'Все требования распределены. Проверьте ответы.':
+  'Требования к руководителю логистики компании N. Перетащите карточку в колонку или нажмите на название категории.'
+ card.textContent=done?'Все карточки на своих местах?':deck[pos][1]
+ card.style.cursor=done?'default':'grab'
+ zones.forEach((b,i)=>{
+  b.disabled=done
+  b.querySelector('output').textContent=done?'× '+answers.filter(a=>a===i).length:''
+ })
+ $('nav').innerHTML=answers.map((a,i)=>'<i class="'+(pos===i?'now':a===null?'':'past')+'"></i>').join('')
+ $('#back').disabled=!undoStack.length || reviewing
+ $('#check').disabled=!done
+}
+function choose(i){
+ if(pos<0)return
+ answers[pos]=i
+ undoStack.push(pos)
+ pos=answers.indexOf(null)
+ render()
+ if(reviewing)review()
+ else if(pos<0)$('#check').focus()
+}
+zones.forEach((b,i)=>b.onclick=()=>choose(i))
+$('#back').onclick=()=>{pos=undoStack.pop();answers[pos]=null;render()}
+card.onpointerdown=e=>{
+ if(pos<0||!e.isPrimary||e.button!==0)return
+ drag=e
+ card.setPointerCapture(e.pointerId)
+ card.classList.add('dragging')
+}
+function target(e){return zones.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))}
+card.onpointermove=e=>{
+ if(e.pointerId!==drag?.pointerId)return
+ card.style.transform='translate('+(e.clientX-drag.clientX)+'px,'+(e.clientY-drag.clientY)+'px)'
+ const hit=target(e)
+ zones.forEach((b,i)=>b.classList.toggle('over',hit===i))
+}
+card.onpointerup=card.onpointercancel=card.onlostpointercapture=e=>{
+ if(e.pointerId!==drag?.pointerId)return
+ const i=target(e)
+ drag=null
+ card.classList.remove('dragging')
+ card.style.transform=''
+ zones.forEach(b=>b.classList.remove('over'))
+ if(i>=0&&e.type==='pointerup')choose(i)
+}
+$('#check').onclick=review
+function review(){
+ const err=deck.findIndex(([type],i)=>type!==answers[i])
+ const ok=err===-1
+ $('#title').textContent=ok?'Всё верно!':'Вернитесь к карточке '+(err+1)
+ $('dialog strong').textContent=ok?'':deck[err][1]
+ $('dialog p').textContent=ok?'Hard skills нужны для профессиональных задач. Soft skills помогают организовать работу и взаимодействовать с людьми. Ценности и установки определяют, что человек считает важным и допустимым.':deck[err][2]
+ $('dialog button').textContent=ok?'Пройти ещё раз':'Исправить ответ'
+ $('dialog button').onclick=()=>{
+  modal.close()
+  if(ok)reset()
+  else{
+   reviewing=true
+   pos=err
+   answers[pos]=null
+   render()
+  }
+  zones[0].focus()
+ }
+ modal.showModal()
+}
+modal.oncancel=e=>{e.preventDefault();$('dialog button').click()}
+reset()
+</script><dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">Хард, софт или ценность?</h2>
+<p>Помните, как операционный директор компании N искал «самого сильного» руководителя отдела логистики? Потренируемся на этом кейсе.</p>
+<p>Распределите 9 требований к кандидату по трём колонкам. Перетащите карточку или нажмите на название категории.</p>
+<h3>Напоминание:</h3>
+<div><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="26" rx="5"/><path d="M16 14V9h16v5M4 24h16m8 0h16"/><rect x="20" y="21" width="8" height="7" rx="2"/></svg><b>Hard skills</b>Профессиональные знания и умения, которые нужны для конкретной работы.</div>
+<div><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M9 6h21q5 0 5 5v11q0 5-5 5H18l-9 7v-7q-5 0-5-5V11q0-5 5-5ZM19 33q1 3 5 3h7l9 6v-7q4 0 4-5V19q0-4-4-4M12 14h15m-15 6h9"/></svg><b>Soft skills</b>Надпредметные навыки, которые помогают работать с людьми, организовывать работу и справляться с переменами.</div>
+<div><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="m34 14-6 14-14 6 6-14zM20 20l8 8"/></svg><b>Ценности и установки</b>То, что человек считает важным или допустимым и чем руководствуется при выборе действий.</div>
+<form method="dialog"><button class="primary">Начать</button></form></dialog>
+<style>
+#guide{width:min(94%,680px);padding:clamp(12px,3vmin,28px);font-size:clamp(15px,2.35vmin,19px);color:#16382d;border:0;border-radius:20px}
+#guide div{background:#f6f2ed;border-radius:14px;padding:.7em;margin-bottom:.6em}
+#guide b{display:block;color:#01623c;margin-bottom:.15em}
+#guide button{width:100%}
+#guide::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
+#guide button:focus-visible{outline:2px solid #49b997;outline-offset:2px}
+@media(max-height:670px){#guide{font-size:14px;padding:12px;line-height:1.22}#guide div{padding:.5em}#guide p{margin:.5em 0}}
+@media(max-width:370px){footer button{font-size:13px;padding:9px 5px}}
+@media(max-height:510px) and (min-width:560px){#guide{font-size:14px;line-height:1.17;padding:10px}#guide p{margin:.4em 0}#guide div{padding:.4em}#guide[open]{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#guide :is(h2,p,form){grid-column:1/-1}}
+#guide{width:min(96%,1020px)}
+#guide[open]{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.4vw,18px)}
+#guide :is(h2,p,form){grid-column:1/-1}
+#guide p{margin:0}
+#guide h3{margin:0;grid-column:1/-1;font-size:1em}
+#guide div{margin:0;padding:1em}
+#guide svg{display:block;width:42px;margin-bottom:1em}
+#guide b{margin-bottom:.45em}
+#guide form{justify-self:end;width:min(100%,245px)}
+@media(max-width:680px) and (orientation:portrait){
+ #guide[open]{grid-template-columns:1fr}
+ #guide div{padding:.8em .7em .8em 3.1em;position:relative}
+ #guide svg{position:absolute;left:.6em;top:.8em;width:1.9em}
+ #guide form{width:100%}
+}
+@media(max-height:660px){#guide div{padding:.45em}#guide svg{display:none}#guide b{margin-bottom:.15em}}
+@media(max-height:580px){
+ #guide[open]{gap:4px;padding:8px;max-height:calc(100dvh - 10px)}
+ #guide div{padding:.32em .5em}
+}
+@media(max-height:355px){
+ #guide[open]{font-size:13px;line-height:1.12;gap:3px}
+ #guide div{padding:4px}
+}
+</style>
+<script>
+const guide=document.querySelector('#guide')
+document.querySelector('#help').onclick=()=>guide.showModal()
+guide.onclose=()=>guide.querySelector('button').textContent='Вернуться к заданию'
+guide.showModal()
+</script></html>
