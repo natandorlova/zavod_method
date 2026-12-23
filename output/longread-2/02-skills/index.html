@@ -53,21 +53,73 @@ dialog strong{display:block;margin-top:.65em}
  #card:before{display:none}
  body{font-size:14px}
 }
+[hidden]{display:none!important}
+main footer{justify-content:center}
+main footer button{min-width:10em}
+main.showTips{grid-template-rows:auto minmax(min-content,1fr) minmax(min-content,1fr) auto}
+.showTips section button{grid-template-rows:1fr auto 1fr;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2.2vh,26px);padding:10px}
+.showTips section svg,.showTips section output{display:none}
+.showTips section .definition,.showTips section .cue{font:normal clamp(14px,2vmin,19px)/1.25 Arial,sans-serif;max-width:30em;text-wrap:pretty}
+.definition{align-self:end}
+.showTips .cue{align-self:start}
+.showTips .category{color:var(--green)}
+#review,#end{height:100vh;height:100dvh;padding:var(--g);display:grid;gap:var(--g);max-width:1150px;margin:auto}
+#review{grid-template-rows:auto minmax(0,1fr) auto}
+#list{overflow:auto;display:grid;gap:var(--g);padding:2px 6px 2px 2px;list-style:none;margin:0;scrollbar-color:#49b997 #f6f2ed}
+#list li{background:var(--sand);border-radius:16px;padding:clamp(12px,2vmin,24px);display:grid;gap:.6em}
+#list li strong{color:var(--green)}
+#list .wrong strong{color:#913912}
+#list .wrong{background:#fff0e2}
+#review footer{justify-content:flex-end}
+#end{place-content:center;text-align:center}
+#end h1{color:var(--green)}
+@media(min-width:850px){
+ #list li{grid-template-columns:1fr 1fr;column-gap:2em}
+ #list strong{grid-column:1/-1}
+}
+@media(max-width:620px),(max-height:500px){
+ .showTips section button{padding:6px 3px;gap:10px;grid-template-rows:auto auto auto;align-content:center}
+ .showTips section .definition,.showTips section .cue{font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+ .showTips #hint{display:none}
+ .showTips #card{padding:9px 3%;font-size:16px}
+ .showTips #card:before{display:none}
+ #review footer{justify-content:space-between}
+}
+@media(max-width:390px),(max-height:400px){
+ .showTips section button{gap:9px}
+ .showTips #card{font-size:15px}
+}
+@media(max-height:355px){
+ .showTips #card{width:100%;padding:5px 2%}
+ main.showTips{--g:3px}
+ .showTips footer button{padding:5px 10px}
+ .showTips section button{padding:3px}
+}
+@supports(grid-template-rows:subgrid){
+ .showTips section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;row-gap:clamp(10px,2vh,22px);align-content:stretch}
+ .showTips section button{grid-row:1/4;grid-template-rows:subgrid;row-gap:inherit;align-items:center}
+ .showTips .category{align-self:center}
+}
 </style>
 <main>
 <div><header><h1>Хард, софт или ценность?</h1><small id="count"></small></header>
 <p id="hint"></p></div>
 <article><div id="card" aria-live="polite"></div></article>
-<section aria-label="Тип требования">
-<button><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="26" rx="5"/><path d="M16 14V9h16v5M4 24h16m8 0h16"/><rect x="20" y="21" width="8" height="7" rx="2"/></svg>Hard skills<span class="cue" id="cue0" hidden>Что умеет делать в профессии?</span><output></output></button>
-<button><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M9 6h21q5 0 5 5v11q0 5-5 5H18l-9 7v-7q-5 0-5-5V11q0-5 5-5ZM19 33q1 3 5 3h7l9 6v-7q4 0 4-5V19q0-4-4-4M12 14h15m-15 6h9"/></svg>Soft skills<span class="cue" id="cue1" hidden>Как работает с людьми и задачами?</span><output></output></button>
-<button><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="m34 14-6 14-14 6 6-14zM20 20l8 8"/></svg>Ценности и установки<span class="cue" id="cue2" hidden>Что важно при выборе?</span><output></output></button>
+<section id="categories" aria-label="Тип требования">
+<button><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="26" rx="5"/><path d="M16 14V9h16v5M4 24h16m8 0h16"/><rect x="20" y="21" width="8" height="7" rx="2"/></svg><span class="definition" hidden></span><span class="category">Hard skills</span><span class="cue" id="cue0" hidden>Что умеет делать в профессии?</span><output></output></button>
+<button><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M9 6h21q5 0 5 5v11q0 5-5 5H18l-9 7v-7q-5 0-5-5V11q0-5 5-5ZM19 33q1 3 5 3h7l9 6v-7q4 0 4-5V19q0-4-4-4M12 14h15m-15 6h9"/></svg><span class="definition" hidden></span><span class="category">Soft skills</span><span class="cue" id="cue1" hidden>Как работает с людьми и задачами?</span><output></output></button>
+<button><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="m34 14-6 14-14 6 6-14zM20 20l8 8"/></svg><span class="definition" hidden></span><span class="category">Ценности и установки</span><span class="cue" id="cue2" hidden>Что важно при выборе?</span><output></output></button>
 </section>
-<div><nav></nav><footer style="margin-top:var(--g)"><button id="back">← Назад</button><button id="help">Памятка</button><button id="tips" aria-expanded="false" aria-controls="cue0 cue1 cue2">Подсказка</button><button class="primary" id="check">Проверить</button></footer></div>
+<div><nav></nav><footer style="margin-top:var(--g)"><button id="tips" aria-expanded="false" aria-controls="categories">Подсказка</button><button class="primary" id="check">Проверить</button></footer></div>
 </main>
-<dialog aria-labelledby="title"><h2 id="title"></h2><strong></strong><p></p><button class="primary"></button></dialog>
+<div id="review" hidden>
+<h1>Разбор ответов</h1>
+<ol id="list" tabindex="0" aria-label="Все девять требований и пояснения"></ol>
+<footer><button id="again">Пройти ещё раз</button><button class="primary" id="finish">Завершить</button></footer>
+</div>
+<div id="end" hidden><h1 tabindex="-1">Задание завершено</h1><p>Можно продолжить изучение модуля.</p></div>
 <script>
-const $=s=>document.querySelector(s), card=$('#card'), zones=[...document.querySelectorAll('section button')], modal=$('dialog')
+const $=s=>document.querySelector(s), card=$('#card'), zones=[...document.querySelectorAll('section button')]
 const hard=0, soft=1, value=2
 const cards=[
  [hard,'Когда заявки приходят из разных чатов, вводит единый реестр перевозок, где по каждой заявке видны груз, рейс и срок доставки.','Это профессиональное умение. Чтобы связать заявки с рейсами, нужно знать, какие данные нужны для планирования перевозок.'],
@@ -80,11 +132,12 @@ const cards=[
  [soft,'Когда директор меняет приоритеты, объясняет команде, что отложить и что делать первым, чтобы сотрудники не получали противоречивых указаний.','Это надпредметное умение. Умение объяснять команде смену приоритетов помогает организовать работу любого отдела.'],
  [value,'Даже под давлением отдела продаж отказывается обещать клиенту неподтверждённый срок и открыто говорит о риске задержки.','Это ценность или установка. Решение показывает, что честность перед клиентом для руководителя важнее желания успокоить его любой ценой.']
 ]
-let deck, answers, undoStack, pos, reviewing, drag
+let deck, answers, pos, drag
 const tips=$('#tips')
 function toggleCues(show){
  tips.setAttribute('aria-expanded',String(show))
- zones.forEach(button=>button.querySelector('.cue').hidden=!show)
+ $('main').classList.toggle('showTips',show)
+ document.querySelectorAll('.definition,.cue').forEach(el=>el.hidden=!show)
 }
 tips.onclick=()=>toggleCues(tips.getAttribute('aria-expanded')==='false')
 function reset(){
@@ -95,39 +148,34 @@ function reset(){
   ;[deck[i],deck[j]]=[deck[j],deck[i]]
  }
  answers=deck.map(()=>null)
- undoStack=[]
- reviewing=false
+
  pos=0
  render()
 }
 function render(){
  const done=pos===-1
- tips.disabled=done
+ tips.hidden=done
  if(done)toggleCues(false)
  $('#count').textContent=(done?deck.length:pos+1)+' из '+deck.length
- $('#hint').textContent=done?'Все требования распределены. Проверьте ответы.':
+ $('#hint').textContent=done?'Нажмите «Проверить», чтобы посмотреть разбор.':
   'Требования к руководителю логистики компании N. Перетащите карточку в колонку или нажмите на название категории.'
- card.textContent=done?'Все карточки на своих местах?':deck[pos][1]
+ card.textContent=done?'Все 9 карточек распределены':deck[pos][1]
  card.style.cursor=done?'default':'grab'
  zones.forEach((b,i)=>{
   b.disabled=done
   b.querySelector('output').textContent=done?'× '+answers.filter(a=>a===i).length:''
  })
  $('nav').innerHTML=answers.map((a,i)=>'<i class="'+(pos===i?'now':a===null?'':'past')+'"></i>').join('')
- $('#back').disabled=!undoStack.length || reviewing
- $('#check').disabled=!done
+ $('#check').hidden=!done
 }
 function choose(i){
  if(pos<0)return
  answers[pos]=i
- undoStack.push(pos)
  pos=answers.indexOf(null)
  render()
- if(reviewing)review()
- else if(pos<0)$('#check').focus()
+ if(pos<0)$('#check').focus()
 }
 zones.forEach((b,i)=>b.onclick=()=>choose(i))
-$('#back').onclick=()=>{pos=undoStack.pop();answers[pos]=null;render()}
 card.onpointerdown=e=>{
  if(pos<0||!e.isPrimary||e.button!==0)return
  drag=e
@@ -150,33 +198,44 @@ card.onpointerup=card.onpointercancel=card.onlostpointercapture=e=>{
  zones.forEach(b=>b.classList.remove('over'))
  if(i>=0&&e.type==='pointerup')choose(i)
 }
-$('#check').onclick=review
-function review(){
- const err=deck.findIndex(([type],i)=>type!==answers[i])
- const ok=err===-1
- $('#title').textContent=ok?'Всё верно!':'Вернитесь к карточке '+(err+1)
- $('dialog strong').textContent=ok?'':deck[err][1]
- $('dialog p').textContent=ok?'Hard skills нужны для профессиональных задач. Soft skills помогают организовать работу и взаимодействовать с людьми. Ценности и установки определяют, что человек считает важным и допустимым.':deck[err][2]
- $('dialog button').textContent=ok?'Пройти ещё раз':'Исправить ответ'
- $('dialog button').onclick=()=>{
-  modal.close()
-  if(ok)reset()
-  else{
-   reviewing=true
-   pos=err
-   answers[pos]=null
-   render()
-  }
-  zones[0].focus()
- }
- modal.showModal()
+$('#check').onclick=()=>{
+ const list=$('#list')
+ const names=zones.map(button=>button.querySelector('.category').textContent)
+ list.replaceChildren()
+ deck.forEach(([type,text,why],i)=>{
+  const ok=type===answers[i]
+  const row=document.createElement('li')
+  row.classList.toggle('wrong',!ok)
+  const status=document.createElement('strong')
+  status.textContent=(i+1)+'. '+(ok?'Верно. ':'Неверно. Ваш ответ — '+names[answers[i]]+'. Правильный ответ — ')+names[type]+'.'
+  const requirement=document.createElement('b')
+  requirement.textContent=text
+  const explanation=document.createElement('p')
+  explanation.textContent=why
+  row.append(status,requirement,explanation)
+  list.append(row)
+ })
+ $('main').hidden=true
+ $('#review').hidden=false
+ list.scrollTop=0
+ list.focus()
 }
-modal.oncancel=e=>{e.preventDefault();$('dialog button').click()}
+$('#again').onclick=()=>{
+ $('#review').hidden=true
+ $('main').hidden=false
+ reset()
+ zones[0].focus()
+}
+$('#finish').onclick=()=>{
+ $('#review').hidden=true
+ $('#end').hidden=false
+ $('#end h1').focus()
+}
 reset()
 </script><dialog id="guide" aria-labelledby="guideTitle">
 <h2 id="guideTitle">Хард, софт или ценность?</h2>
-<p>Помните, как операционный директор компании N искал «самого сильного» руководителя отдела логистики? Потренируемся на этом кейсе.</p>
-<p>Распределите 9 требований к кандидату по трём колонкам. Перетащите карточку или нажмите на название категории.</p>
+<p>Помните, как операционный директор компании N искал «самого сильного» руководителя отдела логистики? Потренируемся на уже знакомом кейсе.</p>
+<p>Как бы вы распределили по категориям 9 его скорректированных требований к кандидату? Перетащите карточку в нужную колонку или нажмите на название этой колонки.</p>
 <h3>Напоминание:</h3>
 <div><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="26" rx="5"/><path d="M16 14V9h16v5M4 24h16m8 0h16"/><rect x="20" y="21" width="8" height="7" rx="2"/></svg><b>Hard skills</b>Профессиональные знания и умения, которые нужны для конкретной работы.</div>
 <div><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M9 6h21q5 0 5 5v11q0 5-5 5H18l-9 7v-7q-5 0-5-5V11q0-5 5-5ZM19 33q1 3 5 3h7l9 6v-7q4 0 4-5V19q0-4-4-4M12 14h15m-15 6h9"/></svg><b>Soft skills</b>Надпредметные навыки, которые помогают работать с людьми, организовывать работу и справляться с переменами.</div>
@@ -219,7 +278,8 @@ reset()
 </style>
 <script>
 const guide=document.querySelector('#guide')
-document.querySelector('#help').onclick=()=>guide.showModal()
-guide.onclose=()=>guide.querySelector('button').textContent='Вернуться к заданию'
+guide.querySelectorAll('div b').forEach((label,i)=>{
+ zones[i].querySelector('.definition').textContent=label.nextSibling.textContent.replace("Профессиональные","Про\u00adфес\u00adсио\u00adналь\u00adные").replace("Надпредметные","Над\u00adпред\u00adмет\u00adные")
+})
 guide.showModal()
 </script></html>
