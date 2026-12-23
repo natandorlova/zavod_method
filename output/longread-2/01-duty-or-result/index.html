@@ -9,15 +9,14 @@ h1,h2,p{margin:0}h1{font-size:clamp(21px,4vmin,42px);letter-spacing:-.04em}
 small{white-space:nowrap;font-weight:bold}
 nav i{height:5px;border-radius:9px;background:#dedad4;flex:1}
 nav .past{background:var(--green)}nav .now{background:#49b997}
-article{background:var(--green);border-radius:22px;display:grid;place-items:center;padding:var(--g);position:relative;isolation:isolate;overflow:clip}
 
-#card{touch-action:none;user-select:none;cursor:grab;background:white;box-shadow:0 6px 0 #0002;border-radius:16px;text-align:center;padding:var(--g) 5%;width:min(95%,760px);font-size:clamp(18px,3.6vmin,35px);font-weight:bold;letter-spacing:-.025em}
+#card{touch-action:none;user-select:none;cursor:grab;border-radius:16px;text-align:center;width:min(96%,820px);font-size:clamp(17px,3vmin,30px);font-weight:bold;letter-spacing:-.015em;line-height:1.23}
 
 section{align-items:stretch}
 button{color:inherit;background:var(--sand);font:inherit;font-weight:bold;border:0;border-radius:16px;padding:.65em 1em;cursor:pointer}
-section button{flex:1;padding:5px;font-size:clamp(16px,3vmin,30px);display:grid;place-content:center;justify-items:center;gap:5px}
+section button{flex:1;display:grid;place-content:center;justify-items:center;gap:5px}
 svg{width:clamp(28px,6vmin,65px);stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-button:hover:enabled,.over{box-shadow:inset 0 0 0 3px #e64302}
+button:hover:enabled,.over{box-shadow:inset 0 0 0 3px #01623c}
 button:disabled{opacity:.5;cursor:default}
 .primary{background:var(--green);color:white}
 dialog{border:none;border-radius:20px;padding:3vmin;width:min(94%,510px);color:inherit}
@@ -28,92 +27,265 @@ dialog p{margin:1em 0}dialog button{width:100%}
 
 article{background:radial-gradient(#01623c26 1px,transparent 1.3px) center/16px 16px,#f6f2ed;border:1px solid #dedad4}
 #card{background:#ffe0c4;border:2px solid #01623c;box-shadow:0 4px #01623c;padding:clamp(12px,3vmin,34px) 4%;text-wrap:balance}
-#card svg{display:none;pointer-events:none;width:clamp(32px,6vmin,60px);margin:0 auto 6px;stroke:currentColor}
-
-
-
-
-@media(max-height:460px){#card{display:flex;align-items:center;gap:12px;padding:8px}#card svg{flex:none;margin:0}}
-@media(max-width:440px){footer button{padding:10px 8px;font-size:14px}footer{gap:4px}}
+article{border-radius:22px;display:grid;place-items:center;padding:var(--g);position:relative}
+#card{position:relative}
+#card:before{content:"";display:block;width:36px;height:10px;margin:0 auto 12px;background:radial-gradient(circle,#01623c 1.6px,transparent 2px) center/7px 5px}
+section button{min-width:0;font-size:clamp(15px,2.6vmin,26px);text-wrap:balance;line-height:1.15}
+section button.over{background:#def2e9}
+section .cue{font-size:clamp(13px,2vmin,20px);font-weight:400;line-height:1.25;color:#37564b;max-width:22em}
+#tips[aria-expanded=true]{background:#def2e9;box-shadow:inset 0 0 0 2px var(--green)}
+@media(max-width:620px){footer{gap:3px}footer button{font-size:14px;padding:10px 6px;white-space:nowrap}}
+section output{font-size:14px;font-weight:normal}
+#card.dragging{opacity:.8;pointer-events:none;cursor:grabbing}
+article:has(.dragging){z-index:1}
+main:has(.dragging){overflow:clip}
+dialog h2{font-size:1.25em}
+dialog strong{display:block;margin-top:.65em}
+@media(max-width:490px){
+ section{gap:5px}
+ section button{font-size:clamp(13px,3.7vw,16px);padding:4px}
+ header{align-items:baseline}
+ h1{font-size:clamp(18px,5.3vw,24px)}
+ footer button{padding:10px 7px;font-size:14px}
+}
+@media(max-height:460px){
+ #card{padding:7px 3%}
+ #card:before{display:none}
+ body{font-size:14px}
+}
+[hidden]{display:none!important}
+main footer{justify-content:center}
+main footer button{min-width:min(10em,44vw)}
+section button[aria-pressed=true]{background:#def2e9;box-shadow:inset 0 0 0 3px var(--green)}
+main.showTips{grid-template-rows:auto minmax(min-content,1fr) minmax(min-content,1fr) auto}
+.showTips section button{grid-template-rows:1fr auto 1fr;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2.2vh,26px);padding:10px}
+.showTips section svg,.showTips section output{display:none}
+.showTips section .definition,.showTips section .cue{font:normal clamp(14px,2vmin,19px)/1.25 Arial,sans-serif;max-width:30em;text-wrap:pretty}
+.definition{align-self:end}
+.showTips .cue{align-self:start}
+.showTips .category{color:var(--green)}
+#review,#end{height:100vh;height:100dvh;padding:var(--g);display:grid;gap:var(--g);max-width:1150px;margin:auto}
+#review{grid-template-rows:auto minmax(0,1fr) auto}
+#list{overflow:auto;display:grid;gap:var(--g);padding:2px 6px 2px 2px;list-style:none;margin:0;scrollbar-color:#49b997 #f6f2ed}
+#list li{background:var(--sand);border-radius:16px;padding:clamp(12px,2vmin,24px);display:grid;gap:.6em}
+#list li strong{color:var(--green)}
+#list .wrong strong{color:#913912}
+#list .wrong{background:#fff0e2}
+#review footer{justify-content:flex-end}
+#end{place-content:center;text-align:center}
+#end h1{color:var(--green)}
+@media(min-width:850px){
+ #list li{grid-template-columns:1fr 1fr;column-gap:2em}
+ #list strong{grid-column:1/-1}
+}
+@media(max-width:620px),(max-height:500px){
+ .showTips section button{padding:6px 3px;gap:10px;grid-template-rows:auto auto auto;align-content:center}
+ .showTips section .definition,.showTips section .cue{font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+ .showTips #hint{display:none}
+ .showTips #card{padding:9px 3%;font-size:16px}
+ .showTips #card:before{display:none}
+ #review footer{justify-content:space-between}
+}
+@media(max-width:390px),(max-height:400px){
+ .showTips section button{gap:9px}
+ .showTips #card{font-size:15px}
+}
+@media(max-height:355px){
+ .showTips #card{width:100%;padding:5px 2%}
+ main.showTips{--g:3px}
+ .showTips footer button{padding:5px 10px}
+ .showTips section button{padding:3px}
+}
+@supports(grid-template-rows:subgrid){
+ .showTips section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;row-gap:clamp(10px,2vh,22px);align-content:stretch}
+ .showTips section button{grid-row:1/4;grid-template-rows:subgrid;row-gap:inherit;align-items:center}
+ .showTips .category{align-self:center}
+}
 </style>
 <main>
 <div><header><h1>Обязанность или результат?</h1><small id="count"></small></header>
-<p id="hint">Перетащите карточку в нужную колонку (результаты / обязанности) или нажмите на подходящую этой формулировке колонку.</p></div>
-<article><div id="card" aria-live="polite">
-<svg aria-hidden="true" viewBox="0 0 40 40"><rect x="3" y="8" width="34" height="25" rx="4" fill="white"/><path d="M4 10l16 13 16-13" fill="#e97942"/></svg>
-<svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#e97942" d="M12 14h25v17h-5v6l-9-6H12Z"/><path fill="white" d="M3 4h26v18H15l-7 6v-6H3Z"/><path d="M9 10h14M9 16h9"/></svg>
-<svg aria-hidden="true" viewBox="0 0 40 40"><rect x="3" y="6" width="34" height="28" rx="4" fill="white"/><circle cx="13" cy="16" r="4" fill="#e97942"/><path fill="#e97942" d="M6 28q7-13 14 0Z"/><path d="M24 15h8M24 21h8M24 27h5"/></svg>
-<svg id="papers" aria-hidden="true" viewBox="0 0 40 40"><rect x="4" y="9" width="24" height="28" rx="3" fill="#e97942" transform="rotate(-9 16 23)"/><rect x="11" y="3" width="24" height="30" rx="3" fill="white"/><path d="M17 11h12M17 17h12M17 23h7"/></svg>
-<span></span></div></article>
-<section>
-<button><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="5"/><path d="M12 16l2 2 4-5m4 3h6M12 26l2 2 4-5m4 3h6"/></svg>Обязанность</button>
-<button><svg viewBox="0 0 40 40"><circle cx="19" cy="21" r="15"/><circle cx="19" cy="21" r="8"/><path d="M19 21L35 5m-6 0v6h6"/></svg>Результат</button>
+<p id="hint"></p></div>
+<article><div id="card" aria-live="polite"></div></article>
+<section id="categories" aria-label="Тип формулировки">
+<button><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="5"/><path d="M12 16l2 2 4-5m4 3h6M12 26l2 2 4-5m4 3h6"/></svg><span class="definition" hidden></span><span class="category">Обязанность</span><span class="cue" id="cue0" hidden>Что сотрудник делает?</span><output></output></button>
+<button><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="19" cy="21" r="15"/><circle cx="19" cy="21" r="8"/><path d="M19 21L35 5m-6 0v6h6"/></svg><span class="definition" hidden></span><span class="category">Результат</span><span class="cue" id="cue1" hidden>Что должно получиться благодаря его работе?</span><output></output></button>
 </section>
-<div><nav></nav><footer style="margin-top:var(--g)"><button id="back">← Назад</button><button class="primary" id="check">Проверить</button></footer></div>
+<div><nav></nav><footer style="margin-top:var(--g)"><button id="back" hidden>← Назад</button><button id="tips" aria-expanded="false" aria-controls="categories">Подсказка</button><button class="primary" id="check">Проверить</button></footer></div>
 </main>
-<dialog aria-labelledby="title"><h2 id="title"></h2><p></p><button class="primary"></button></dialog>
+<div id="review" hidden>
+<h1>Разбор ответов</h1>
+<ol id="list" tabindex="0" aria-label="Все восемь формулировок и пояснения"></ol>
+<footer><button id="again">Пройти ещё раз</button><button class="primary" id="finish">Завершить</button></footer>
+</div>
+<div id="end" hidden><h1 tabindex="-1">Задание завершено</h1><p>Можно продолжить изучение модуля.</p></div>
 <script>
-const $=s=>document.querySelector(s), card=$('#card'),zones=[...document.querySelectorAll('section button')],modal=$('dialog')
-const data=[
-['Обрабатывать входящие обращения клиентов','Все обращения обработаны в установленные сроки','обработка обращений','соблюдение сроков'],
-['Консультировать клиентов по продуктам компании','Клиенты получают полную и точную информацию о продуктах','консультирование клиентов','полнота и точность информации'],
-['Вести клиентскую базу','В базе актуальные данные по каждому клиенту','ведение базы','актуальность записей'],
-['Передавать заявки в смежные подразделения','Все заявки переданы без потерь и ошибок','передача заявок','отсутствие потерь и ошибок']]
-let reviewing=false,totalErrors=0
-let deck,answers,historyStack,pos,drag
+const $=s=>document.querySelector(s), card=$('#card'), zones=[...document.querySelectorAll('section button')]
+const duty=0, result=1
+const cards=[
+ [duty,'Организовывать работу с заявками на доставку, которые приходят в разные чаты.','Это обязанность. Можно собрать все заявки из чатов в одну таблицу, а часть так и останется без исполнителя. Как директор поймёт, что ни одна заявка не потерялась?'],
+ [result,'У каждой заявки со стройплощадки есть ответственный и согласованный срок доставки.','Это результат. По любой заявке можно узнать, кто за неё отвечает и когда на объект привезут груз.'],
+ [duty,'Вместе с начальниками участков планировать поставки материалов на стройплощадки.','Это обязанность. Можно составить график, а машины всё равно будут ждать у ворот. Что должно происходить на площадке к моменту доставки?'],
+ [result,'Машины приезжают в согласованное время, когда бригада готова принять груз.','Это результат. Описано, как проходит доставка, если график учитывает готовность площадки. Машина не простаивает в ожидании бригады.'],
+ [duty,'Обсуждать с командой изменения в плане поставок и распределять задачи на день.','Это обязанность. Можно раздать новые поручения, а сотрудники продолжат выполнять старые. Что им должно быть понятно после смены планов?'],
+ [result,'После смены планов сотрудники знают, какие задачи выполнить первыми, а какие отложить.','Это результат. Понятно, что изменилось для команды. Даже если планы поменялись, сотрудники могут назвать свои приоритеты.'],
+ [duty,'Вести переговоры с перевозчиками и согласовывать с ними условия доставки грузов.','Это обязанность. Можно договориться о цене и сроках, но при срыве рейса снова позвонить директору. А кто должен найти замену?'],
+ [result,'Если перевозчик отказывается от рейса, отдел находит замену без участия директора.','Это результат. Видно, какую задачу отдел теперь решает самостоятельно. Директору больше не приходится лично обзванивать перевозчиков.']
+]
+let deck, answers, pos, drag
+const tips=$('#tips')
+function toggleCues(show){
+ tips.setAttribute('aria-expanded',String(show))
+ $('main').classList.toggle('showTips',show)
+ document.querySelectorAll('.definition,.cue').forEach(el=>el.hidden=!show)
+}
+tips.onclick=()=>toggleCues(tips.getAttribute('aria-expanded')==='false')
 function reset(){
- reviewing=false
- deck=Array.from({length:8},(_,i)=>i)
- for(let i=7;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
- answers=Array(8).fill(null);historyStack=[];pos=0;render()
+ toggleCues(false)
+ deck=cards.slice()
+ for(let i=deck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[deck[i],deck[j]]=[deck[j],deck[i]]
+ }
+ answers=deck.map(()=>null)
+
+ pos=0
+ render()
 }
 function render(){
- const done=pos===8
- card.querySelectorAll('svg').forEach((icon,i)=>icon.style.display=!done && i===(deck[pos]>>1)?'block':'none')
- $('#count').textContent=done?'8 из 8':(pos+1)+' из 8'
- $('#hint').textContent=done?'Проверьте ответы или вернитесь к предыдущей карточке.':'Перетащите карточку в нужную колонку (результаты / обязанности) или нажмите на подходящую этой формулировке колонку.'
- $('#card span').textContent=done?'Все карточки распределены':data[deck[pos]>>1][deck[pos]%2]
+ const done=pos===-1
+ $('#back').hidden=pos===0
+ tips.hidden=done
+ if(done)toggleCues(false)
+ $('#count').textContent=(done?deck.length:pos+1)+' из '+deck.length
+ $('#hint').textContent=done?'Нажмите «Проверить», чтобы посмотреть разбор.':
+  'Работа руководителя отдела логистики компании N. Перетащите карточку в колонку или нажмите на название категории.'
+ card.textContent=done?'Все 8 карточек распределены':deck[pos][1]
  card.style.cursor=done?'default':'grab'
- zones.forEach((b,i)=>{b.disabled=done;b.lastChild.textContent=['Обязанность','Результат'][i]+(done?' · '+answers.filter(a=>a===i).length:'')})
+ zones.forEach((b,i)=>{
+  b.disabled=done
+  b.setAttribute('aria-pressed',String(!done && answers[pos]===i))
+  b.querySelector('output').textContent=done?'× '+answers.filter(a=>a===i).length:''
+ })
  $('nav').innerHTML=answers.map((a,i)=>'<i class="'+(pos===i?'now':a===null?'':'past')+'"></i>').join('')
- $('#back').disabled=!historyStack.length;$('#check').disabled=!done;$('#check').hidden=reviewing&&!done
+ $('#check').hidden=!done
+}
+$('#back').onclick=()=>{
+ if(pos===0)return
+ pos=pos<0?deck.length-1:pos-1
+ render()
+ zones[answers[pos]].focus()
 }
 function choose(i){
- if(pos===8)return
- historyStack.push(pos);answers[pos]=i;pos=answers.indexOf(null);if(pos<0)pos=8
- if(reviewing && pos===8){review();return}
- render();card.animate([{opacity:.3,transform:'translateY(-6px)'},{}],180)
+ if(pos<0)return
+ answers[pos]=i
+ pos=answers.indexOf(null)
+ render()
+ if(pos<0)$('#check').focus()
 }
 zones.forEach((b,i)=>b.onclick=()=>choose(i))
-$('#back').onclick=()=>{reviewing=false;pos=historyStack.pop();answers[pos]=null;render()}
 card.onpointerdown=e=>{
- if(pos===8||!e.isPrimary)return
- drag=[e.clientX,e.clientY];card.setPointerCapture(e.pointerId);document.querySelector('main').style.overflow='clip';$('article').style.overflow='visible';$('article').style.zIndex=1;card.style.pointerEvents='none'
+ if(pos<0||!e.isPrimary||e.button!==0)return
+ drag=e
+ card.setPointerCapture(e.pointerId)
+ card.classList.add('dragging')
 }
 function target(e){return zones.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))}
 card.onpointermove=e=>{
- if(!drag)return
- card.style.transform='translate('+(e.clientX-drag[0])+'px,'+(e.clientY-drag[1])+'px)'
- zones.forEach((b,i)=>b.classList.toggle('over',target(e)===i))
+ if(e.pointerId!==drag?.pointerId)return
+ card.style.transform='translate('+(e.clientX-drag.clientX)+'px,'+(e.clientY-drag.clientY)+'px)'
+ const hit=target(e)
+ zones.forEach((b,i)=>b.classList.toggle('over',hit===i))
 }
-card.onpointerup=card.onpointercancel=e=>{
- if(!drag)return
- let i=target(e);drag=null;document.querySelector('main').style.overflow='';card.style.cssText='';$('article').style.cssText='';zones.forEach(b=>b.classList.remove('over'))
+card.onpointerup=card.onpointercancel=card.onlostpointercapture=e=>{
+ if(e.pointerId!==drag?.pointerId)return
+ const i=target(e)
+ drag=null
+ card.classList.remove('dragging')
+ card.style.transform=''
+ zones.forEach(b=>b.classList.remove('over'))
  if(i>=0&&e.type==='pointerup')choose(i)
 }
-$('#check').onclick=review
-function review(){
- const remaining=deck.filter((id,i)=>id%2!==answers[i]).length
- if(!reviewing)totalErrors=remaining
- reviewing=true
- render()
- const err=deck.findIndex((id,i)=>id%2!==answers[i]),ok=err<0
- const row=data[deck[err]>>1]
- $('#title').textContent=ok?'Всё верно!':'Ошибка '+(totalErrors-remaining+1)+' из '+totalErrors+' · карточка '+(err+1)
- $('dialog p').textContent=ok?'Обязанность описывает, что сотрудник делает. Результат показывает, по каким признакам вы поймёте, что работа выполнена хорошо.': '«'+row[deck[err]%2]+'». Действие здесь — '+row[2]+'. Признак успешной работы — '+row[3]+'. Что описано на карточке?'
- $('dialog button').textContent=ok?'Пройти ещё раз':'Исправить ответ'
- $('dialog button').onclick=()=>{modal.close();if(ok)return reset();historyStack=historyStack.filter(i=>i!==err);answers[err]=null;pos=err;render()}
- modal.showModal()
+$('#check').onclick=()=>{
+ const list=$('#list')
+ const names=zones.map(button=>button.querySelector('.category').textContent)
+ list.replaceChildren()
+ deck.forEach(([type,text,why],i)=>{
+  const ok=type===answers[i]
+  const row=document.createElement('li')
+  row.classList.toggle('wrong',!ok)
+  const status=document.createElement('strong')
+  status.textContent=(i+1)+'. '+(ok?'Верно. ':'Неверно. Ваш ответ — '+names[answers[i]]+'. Правильный ответ — ')+names[type]+'.'
+  const requirement=document.createElement('b')
+  requirement.textContent=text
+  const explanation=document.createElement('p')
+  explanation.textContent=why
+  row.append(status,requirement,explanation)
+  list.append(row)
+ })
+ $('main').hidden=true
+ $('#review').hidden=false
+ list.scrollTop=0
+ list.focus()
+}
+$('#again').onclick=()=>{
+ $('#review').hidden=true
+ $('main').hidden=false
+ reset()
+ zones[0].focus()
+}
+$('#finish').onclick=()=>{
+ $('#review').hidden=true
+ $('#end').hidden=false
+ $('#end h1').focus()
 }
 reset()
+</script><dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">Обязанность или результат?</h2>
+<p>Помните, как операционный директор компании N каждое утро разбирался с машинами, маршрутами и задержками? Он хотел передать эту работу руководителю отдела логистики.</p>
+<p>Помогите директору отделить обязанности руководителя от ожидаемых результатов его работы. Распределите 8 карточек по двум колонкам. Перетащите карточку или нажмите на название колонки.</p>
+<h3>Напоминание:</h3>
+<div><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="5"/><path d="M12 16l2 2 4-5m4 3h6M12 26l2 2 4-5m4 3h6"/></svg><b>Обязанность</b>Действия, которые сотрудник выполняет в рамках своей работы.</div>
+<div><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="19" cy="21" r="15"/><circle cx="19" cy="21" r="8"/><path d="M19 21L35 5m-6 0v6h6"/></svg><b>Результат</b>То, ради чего сотрудник выполняет эти действия.</div>
+<form method="dialog"><button class="primary">Начать</button></form></dialog>
+<style>
+#guide{width:min(94%,680px);padding:clamp(12px,3vmin,28px);font-size:clamp(15px,2.35vmin,19px);color:#16382d;border:0;border-radius:20px}
+#guide div{background:#f6f2ed;border-radius:14px;padding:.7em;margin-bottom:.6em}
+#guide b{display:block;color:#01623c;margin-bottom:.15em}
+#guide button{width:100%}
+#guide::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
+#guide button:focus-visible{outline:2px solid #49b997;outline-offset:2px}
+@media(max-height:670px){#guide{font-size:14px;padding:12px;line-height:1.22}#guide div{padding:.5em}#guide p{margin:.5em 0}}
+@media(max-width:370px){footer button{font-size:13px;padding:9px 5px}}
+@media(max-height:510px) and (min-width:560px){#guide{font-size:14px;line-height:1.17;padding:10px}#guide p{margin:.4em 0}#guide div{padding:.4em}#guide[open]{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}#guide :is(h2,p,form){grid-column:1/-1}}
+#guide{width:min(96%,1020px)}
+#guide[open]{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(6px,1.4vw,18px)}
+#guide :is(h2,p,form){grid-column:1/-1}
+#guide p{margin:0}
+#guide h3{margin:0;grid-column:1/-1;font-size:1em}
+#guide div{margin:0;padding:1em}
+#guide svg{display:block;width:42px;margin-bottom:1em}
+#guide b{margin-bottom:.45em}
+#guide form{justify-self:end;width:min(100%,245px)}
+@media(max-width:680px) and (orientation:portrait){
+ #guide[open]{grid-template-columns:1fr}
+ #guide div{padding:.8em .7em .8em 3.1em;position:relative}
+ #guide svg{position:absolute;left:.6em;top:.8em;width:1.9em}
+ #guide form{width:100%}
+}
+@media(max-height:660px){#guide div{padding:.45em}#guide svg{display:none}#guide b{margin-bottom:.15em}}
+@media(max-height:580px){
+ #guide[open]{gap:4px;padding:8px;max-height:calc(100dvh - 10px)}
+ #guide div{padding:.32em .5em}
+}
+@media(max-height:355px){
+ #guide[open]{font-size:13px;line-height:1.12;gap:3px}
+ #guide div{padding:4px}
+}
+</style>
+<script>
+const guide=document.querySelector('#guide')
+guide.querySelectorAll('div b').forEach((label,i)=>{
+ zones[i].querySelector('.definition').textContent=label.nextSibling.textContent
+})
+guide.showModal()
 </script></html>
