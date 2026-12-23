@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Идеальный или подходящий кандидат?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;--green:#01623c;--sand:#f6f2ed;--gap:clamp(10px,2vmin,22px);--pad:clamp(13px,2.7vmin,32px);color:#16382d;font:clamp(16px,2.5vmin,24px)/1.38 Arial,sans-serif}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto 1.35fr 1fr auto;gap:var(--gap);padding:3vmin 3.3vw}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{font-size:1.52em;letter-spacing:-.035em;line-height:1.16}
+h2{font-size:1.2em;line-height:1.2}
+header,footer,nav{display:flex;align-items:center;gap:var(--gap)}
+header{font-size:.87em;font-weight:bold}
+nav{flex:1;gap:5px}
+nav i{height:5px;border-radius:6px;flex:1;background:#dedad4}
+nav .past{background:var(--green)}nav .now{background:#49b997}
+aside,article,.box{border-radius:20px;padding:var(--pad)}
+aside,.box{background:#def2e9}
+aside b,.box b{display:block;color:var(--green);margin-bottom:.3em}
+article{display:grid;place-items:center;border:1px solid #dedad4;background:radial-gradient(#01623c26 1px,transparent 1.3px) center/16px 16px,var(--sand)}
+#card{width:min(94%,900px);touch-action:none;user-select:none;cursor:grab;background:#ffe0c4;border:2px solid var(--green);box-shadow:0 4px var(--green);border-radius:16px;font-size:1.24em;line-height:1.24;text-align:center;padding:.85em 1.15em;font-weight:bold;text-wrap:balance;letter-spacing:-.015em}
+#card:before{content:"";display:block;width:36px;height:10px;margin:0 auto .45em;background:radial-gradient(circle,#01623c 1.6px,transparent 2px) center/7px 5px}
+#card.dragging{pointer-events:none;opacity:.88;cursor:grabbing}
+article:has(.dragging){z-index:1}
+main:has(.dragging){overflow:clip}
+section,.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+button{color:inherit;background:var(--sand);font:inherit;font-weight:bold;border:0;border-radius:16px;padding:.72em;cursor:pointer}
+button:focus-visible{outline:3px solid #20a780;outline-offset:2px}
+section button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;font-size:1.12em;line-height:1.15}
+svg{width:clamp(30px,5.5vmin,62px);stroke:var(--green);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+section button:hover:enabled,.over,button[aria-pressed=true]{background:#def2e9;box-shadow:inset 0 0 0 2px var(--green)}
+footer{justify-content:center;gap:.8em}
+footer button{flex:0 1 9em;padding:.75em .3em;box-shadow:inset 0 0 0 2px var(--green);color:var(--green);background:white}
+.primary{background:var(--green);color:white}
+dialog{border:none;border-radius:22px;padding:clamp(18px,3.5vmin,42px);width:min(95%,940px);max-height:98dvh;background:white;color:inherit;line-height:1.45}
+dialog[open],#complete{display:grid;gap:1.1em}
+dialog::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
+#guide,#tips{width:min(96%,1120px)}
+.columns .box{background:var(--sand);padding:1em}
+#guide .primary,#tips button,#shift button{width:100%}
+#feedback .box{padding:1em}
+#feedback .miss{color:#904520}
+#feedback footer button,#summary footer button{flex:1}
+#complete{height:100dvh;place-content:center;text-align:center;background:var(--sand);padding:var(--pad)}
+#complete h1{color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:860px),(max-height:560px){
+ body{--gap:10px;--pad:12px;font-size:clamp(14px,2vw,17px)}
+ main{padding:12px}
+ dialog[open]{gap:.8em}
+}
+@media(max-width:700px) and (orientation:portrait){
+ body{font-size:clamp(14px,1.98vh,18px);line-height:1.28}
+ main{grid-template-rows:auto auto 1fr auto auto}
+ .columns,section{grid-template-columns:1fr}
+ .columns .box{padding:.75em}
+ section button{flex-direction:row;justify-content:flex-start;padding:.65em 1em;gap:1em}
+ svg{width:1.6em}
+ #card{font-size:1.13em;width:100%;padding:.8em}
+ dialog{line-height:1.27}
+ footer{font-size:min(4.1vw,16px);gap:6px}
+}
+@media(max-height:680px),(max-width:360px){
+ body{--gap:6px;--pad:8px;font-size:14px;line-height:1.2}
+ main{padding:8px 10px}
+ h1{font-size:1.25em}
+ dialog{padding:12px;line-height:1.2}
+ dialog[open]{gap:.65em}
+ section button{padding:.55em .75em}
+ .columns .box{padding:.5em}
+ #card{padding:.6em;font-size:1.1em}
+ #card:before{margin-bottom:5px}
+ footer button{padding:.65em .25em}
+}
+@media(max-height:450px){
+ body{--pad:6px;--gap:5px;font-size:13px}
+ main{padding:5px;grid-template-rows:auto auto 1fr auto auto}
+ svg,#card:before{display:none}
+ aside b,aside p{display:inline;margin-right:.4em}
+ section button{padding:.7em .2em}
+ dialog{padding:9px}
+ dialog[open]{gap:.45em}
+ button,footer button{padding:.55em .15em}
+}
+@media(max-height:600px) and (orientation:portrait){
+ #guide{padding:10px;gap:7px}
+ .columns .box{padding:.45em .65em;border-radius:12px}
+ .columns b{display:inline;margin-right:.35em}
+}
+</style>
+<main>
+<header><span id="stage"></span><nav aria-hidden="true"></nav><span id="count"></span></header>
+<aside><b id="context"></b><p id="fact"></p></aside>
+<article><div id="card" aria-live="polite"></div></article>
+<section aria-label="Приоритет требования">
+<button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3L35 9v10q0 11-15 18Q5 30 5 19V9Z M12 19l6 6 11-12"/></svg>Обязательно</button>
+<button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 11 12 1-9 9 2 12-10-6-10 6 2-12-9-9 12-1Z"/></svg>Желательно</button>
+<button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 35h32M20 35V19Q5 20 5 6Q20 5 20 19M20 26Q20 10 36 10Q36 26 20 26"/></svg>Можно развить</button>
+</section>
+<footer><button id="back">← Назад</button><button id="help">Подсказка</button><button id="check" class="primary">Проверить</button></footer>
+</main>
+<dialog id="guide" aria-labelledby="title">
+<h1 id="title">Идеальный или подходящий кандидат?</h1>
+<p>Операционный директор компании N заполнил профиль руководителя отдела логистики. «Я бы все семь требований оставил обязательными. Каждое ведь важно!»</p>
+<p>Помогите директору расставить приоритеты. Учитывайте, когда сотруднику понадобится каждый навык и чему его успеют научить.</p>
+<div class="columns" id="definitions">
+<div class="box"><b>Обязательно</b>Без этого кандидат не справится с работой в нужный срок.</div>
+<div class="box"><b>Желательно</b>Это даст преимущество, но и без него человек справится.</div>
+<div class="box"><b>Можно развить</b>Навык понадобится, и компания успеет научить ему после выхода.</div>
+</div>
+<p>Перетащите карточку или нажмите на название категории. Во втором раунде условия изменятся.</p>
+<button id="start" class="primary">Начать</button>
+</dialog>
+<dialog id="tips" aria-labelledby="tipTitle">
+<h2 id="tipTitle">Если по всем остальным пунктам кандидат подходит, вы готовы его нанять?</h2>
+<div class="columns"></div>
+<p>Когда навык понадобится впервые? Кто будет учить сотрудника? Хватит ли времени на практику?</p>
+<button id="closeTips" class="primary">Вернуться к заданию</button>
+</dialog>
+<dialog id="shift" aria-labelledby="shiftTitle">
+<h1 id="shiftTitle">Директор вернулся с новостями</h1>
+<p>«Открытие нового участка перенесли на начало месяца. Планы по найму и обучению пришлось пересмотреть. Можем ли мы оставить профиль как есть?»</p>
+<div class="box">Вернитесь к трём требованиям из списка. У каждого теперь новые условия. Решите, нужно ли менять приоритет.</div>
+<button class="primary" id="continue">Пересмотреть требования</button>
+</dialog>
+<dialog id="feedback" aria-labelledby="verdict">
+<h2 id="verdict"></h2>
+<p id="item"></p>
+<div class="box"><b id="answer"></b><p id="why"></p></div>
+<p id="principle"></p>
+<footer><button id="prev">← Назад</button><button id="next" class="primary">Дальше →</button></footer>
+</dialog>
+<dialog id="summary" aria-labelledby="summaryTitle">
+<h1 id="summaryTitle">Пригласить ли кандидата на собеседование?</h1>
+<p>Кандидат руководил семью логистами, планировал рейсы и защищал бюджет. Его отдел перевозил промышленное оборудование. С модульными домами он не работал.</p>
+<div class="box"><b>Есть смысл встретиться</b>Отраслевой опыт и размер прежней команды не должны стать причиной отказа. Лучше выяснить, как кандидат действовал, когда приходилось возражать директору ради интересов клиентов.</div>
+<p>Проверьте свой профиль роли. Для каждого обязательного требования назовите задачу, которую человек без него не выполнит в срок. Для каждого навыка, который можно развить, укажите, кто и когда научит ему сотрудника.</p>
+<footer><button id="again">Пройти ещё раз</button><button id="finish" class="primary">Завершить</button></footer>
+</dialog>
+<div id="complete" hidden><h1 tabindex="-1">Задание завершено</h1><p>Можно продолжить изучение модуля.</p></div>
+<script>
+const $=id=>document.getElementById(id)
+const zones=[...document.querySelectorAll('section button')]
+const names=zones.map(z=>z.textContent.trim())
+const cards=[
+ ['Планировать поставки на несколько объектов, чтобы машины не простаивали при разгрузке.',
+  'С первой недели руководитель один отвечает за график поставок. Если машины прибудут одновременно, единственный кран не успеет обслужить обе площадки.',0,
+  'Цена ошибки видна сразу — простой машин и бригад. Передать планирование другому сотруднику на время обучения некому.',
+  'Если результат нужен сразу, проверьте, кто сможет подстраховать новичка.'],
+ ['Опыт работы в компании, которая производит модульные дома.',
+  'В отделе успешно работают логисты из смежных отраслей. Для каждой перевозки инженеры дают точные размеры груза и требования к креплению.',1,
+  'Знакомство с отраслью ускорит старт. Но человек с опытом перевозки других крупных грузов тоже может планировать поставки по данным инженеров.',
+  'Отделите нужное умение от привычного места, где его приобретают.'],
+ ['Составлять бюджет перевозок и обосновывать расходы перед директором.',
+  'Первый бюджет руководитель представит через четыре месяца. До этого финансовый директор проведёт с ним три пробных расчёта и разберёт ошибки.',2,
+  'К первому самостоятельному расчёту руководитель успеет попрактиковаться с финансовым директором. Без навыка можно выйти на работу, но затем его нужно освоить.',
+  'Возможность обучения подтверждают срок, наставник и практика.'],
+ ['Говорить директору о риске срыва поставок, даже если придётся возразить ему.',
+  'Директор часто просит принять срочный заказ. До подтверждения заказа только руководитель логистики видит, какие обязательства перед другими клиентами окажутся под угрозой.',0,
+  'Если руководитель промолчит, директор примет решение без важных данных. С первых дней нужен человек, готовый сообщать о рисках даже под давлением.',
+  'Установка может быть столь же важна для результата, как профессиональный навык.'],
+ ['Вести собеседования с логистами и оценивать их ответы на рабочих примерах.',
+  'Через полгода отдел начнёт расти. К тому времени руководитель будет сам отбирать сотрудников. До этого он проведёт несколько учебных интервью с HR и получит обратную связь.',2,
+  'Собеседования входят в будущую работу. До первого отбора есть полгода и возможность отработать навык с HR.',
+  'Будущая задача не всегда становится условием найма уже сегодня.'],
+ ['Опыт руководства отделом из десяти и более сотрудников.',
+  'Сейчас у руководителя три подчинённых. Через полгода их станет пять. Он лично распределяет работу и помогает сотрудникам разбирать сложные заказы.',1,
+  'Опыт управления большой командой может расширить набор управленческих приёмов. Для работы с пятью людьми нет оснований отсеивать кандидата, который руководил меньшим отделом.',
+  'Сопоставьте требуемый масштаб опыта с реальным размером команды.'],
+ ['Распределять работу в команде так, чтобы у каждой задачи был один ответственный и понятный срок.',
+  'В часы пик два логиста могут заняться одной заявкой, пока другая остаётся без исполнителя. Директор передаёт ежедневное управление отделом новому руководителю с первого дня.',0,
+  'Команде сразу понадобится человек, который договорится с сотрудниками, кто за что отвечает. Директор больше не будет распределять заявки.',
+  'Даже при небольшом числе подчинённых управленческий навык может быть критичным.']
+]
+const changes=[
+ [2,'На следующей неделе руководитель должен самостоятельно защитить бюджет нового участка. Финансовый директор занят запуском и сможет подключиться только через месяц.',0,
+ 'Первый расчёт теперь нужен раньше, чем состоится обучение. Если директор не перенесёт срок и не найдёт замену наставнику, навык придётся проверить до найма.',
+ 'Важность задачи прежняя. Изменилось время на подготовку.'],
+ [5,'Вместо двух сотрудников отдел набирает сразу четверых. В команде будет семь человек. Порядок работы и обязанности руководителя останутся прежними.',1,
+ 'Команда выросла, но требовать опыт управления десятью людьми по-прежнему нет оснований. Проверить стоит умение распределять работу между семью людьми.',
+ 'Рост нагрузки сам по себе не делает любое преимущество обязательным.'],
+ [4,'Отбор новых логистов уже идёт. Теперь его полностью ведёт HR. По решению директора все будущие интервью тоже останутся за HR, а руководитель будет задавать критерии отбора.',1,
+ 'Опыт интервью поможет обсуждать кандидатов с HR. Однако руководителю не придётся самому проводить собеседования. Специально обучать его этому для данной роли не требуется.',
+ 'Если задача передана другому сотруднику, пересмотрите и план обучения.']
+]
+const rounds=[cards,changes.map(([index,...data])=>[cards[index][0],...data])]
+let round,items,pos,answers,review,drag
+const card=$('card')
+$('tips').querySelector('.columns').innerHTML=$('definitions').innerHTML
+function start(r){
+ round=r
+ items=rounds[r]
+ answers=items.map(()=>null)
+ pos=0
+ render()
+}
+function render(){
+ const done=pos<0
+ $('stage').textContent=round?'Новые условия':'Профиль роли'
+ $('count').textContent=(done?items.length:pos+1)+' из '+items.length
+ document.querySelector('nav').innerHTML=answers.map((a,i)=>'<i class="'+(i===pos?'now':a===null?'':'past')+'"></i>').join('')
+ $('context').textContent=done?'Перед проверкой':round?'Что изменилось':'Условия работы'
+ $('fact').textContent=done?'Все требования распределены. Чтобы изменить ответ, нажмите «Назад». Чтобы посмотреть разбор, нажмите «Проверить».':items[pos][1]
+ card.textContent=done?'Как расставлены приоритеты?':items[pos][0]
+ card.style.cursor=done?'default':'grab'
+ zones.forEach((z,i)=>{
+  z.disabled=done
+  z.setAttribute('aria-pressed',!done&&answers[pos]===i)
+  z.lastChild.textContent=names[i]+(done?' · '+answers.filter(a=>a===i).length:'')
+ })
+ $('back').hidden=pos===0
+ $('help').hidden=done
+ $('check').hidden=!done
+}
+function choose(i){
+ if(pos<0)return
+ answers[pos]=i
+ pos=answers.indexOf(null)
+ render()
+ if(pos<0)$('check').focus()
+}
+zones.forEach((z,i)=>z.onclick=()=>choose(i))
+$('back').onclick=()=>{
+ pos=pos<0?items.length-1:pos-1
+ render()
+ zones[answers[pos]].focus()
+}
+card.onpointerdown=e=>{
+ if(pos<0||!e.isPrimary||e.button!==0)return
+ drag=e
+ card.setPointerCapture(e.pointerId)
+ card.classList.add('dragging')
+}
+function target(e){return zones.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))}
+card.onpointermove=e=>{
+ if(e.pointerId!==drag?.pointerId)return
+ card.style.transform='translate('+(e.clientX-drag.clientX)+'px,'+(e.clientY-drag.clientY)+'px)'
+ const hit=target(e)
+ zones.forEach((b,i)=>b.classList.toggle('over',hit===i))
+}
+card.onpointerup=card.onpointercancel=card.onlostpointercapture=e=>{
+ if(e.pointerId!==drag?.pointerId)return
+ const i=target(e)
+ drag=null
+ card.classList.remove('dragging')
+ card.style.transform=''
+ zones.forEach(b=>b.classList.remove('over'))
+ if(i>=0&&e.type==='pointerup')choose(i)
+}
+$('help').onclick=()=>$('tips').showModal()
+$('closeTips').onclick=()=>$('tips').close()
+$('start').onclick=()=>$('guide').close()
+$('continue').onclick=()=>{$('shift').close();start(1)}
+function explain(){
+ const [text,,type,why,rule]=items[review]
+ const picked=answers[review],ok=type===picked
+ $('verdict').textContent=(review+1)+' из '+items.length+' · '+(ok?'Верно':'Неверно')
+ $('verdict').classList.toggle('miss',!ok)
+ $('item').textContent=text
+ const before=round?names[cards[changes[review][0]][2]]:''
+ const priority=round?(before===names[type]?'По-прежнему «'+before+'»':'«'+before+'» → «'+names[type]+'»'):'Приоритет — «'+names[type]+'»'
+ $('answer').textContent=(ok?'':'Ваш выбор — «'+names[picked]+'». ')+priority
+ $('why').textContent=why
+ $('principle').textContent=rule
+ $('prev').hidden=review===0
+ $('next').textContent=review<items.length-1?'Дальше →':round?'Итоги':'Что изменилось?'
+ if(!$('feedback').open)$('feedback').showModal()
+ $('verdict').focus()
+}
+$('verdict').tabIndex=-1
+$('check').onclick=()=>{review=0;explain()}
+$('prev').onclick=()=>{review--;explain()}
+$('next').onclick=()=>{
+ if(++review<items.length){explain();return}
+ $('feedback').close()
+ $(round?'summary':'shift').showModal()
+}
+$('again').onclick=()=>{$('summary').close();start(0);$('guide').showModal()}
+$('finish').onclick=()=>{
+ $('summary').close()
+ document.querySelector('main').hidden=true
+ $('complete').hidden=false
+ $('complete').querySelector('h1').focus()
+}
+start(0)
+$('guide').showModal()
+</script>
+</html>

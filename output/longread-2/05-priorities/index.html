@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Идеальный или подходящий кандидат?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;--ink:#16382d;--green:#01623c;--sand:#f6f2ed;--mint:#def2e9;--peach:#ffe0c4;--g:clamp(9px,1.8vmin,24px);color:var(--ink);font:clamp(16px,2.35vmin,23px)/1.36 Arial,sans-serif}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{font-size:1.52em;letter-spacing:-.035em;line-height:1.13}
+h2{font-size:1.18em;line-height:1.18}
+button{font:inherit;cursor:pointer;color:inherit;border:0;border-radius:13px;background:var(--sand);padding:.68em .95em;font-weight:bold}
+button:focus-visible, input:focus-visible+span{outline:3px solid #218363;outline-offset:-3px}
+button:disabled{cursor:default;opacity:.54}
+.primary{color:white;background:var(--green)}
+main{padding:var(--g) 2vw;height:100vh;height:100dvh;display:grid;gap:var(--g);grid-template-rows:auto 1fr auto}
+header,footer,.actions{display:flex;align-items:center;gap:var(--g);justify-content:space-between}
+header span{font-weight:bold;white-space:nowrap}
+.workspace{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,2.14fr);gap:var(--g)}
+aside,.panel,.box{border-radius:18px;padding:var(--g)}
+aside{background:var(--sand);display:flex;flex-direction:column;justify-content:space-evenly;gap:.75em;font-size:clamp(14px,min(1.34vw,2.15vh),22px);padding:1.3em}
+aside b,.box b{display:block;color:var(--green);margin-bottom:.3em}
+aside h2{font-size:1.34em}
+aside .quote{background:var(--peach);padding:.8em;border-radius:12px}
+.panel{background:#fff;border:1px solid #d5ded9;display:grid;grid-template-rows:auto repeat(10,1fr);gap:4px;font-size:clamp(14px,min(1.36vw,2.2vh),22px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,17%);gap:5px;align-items:stretch;line-height:1.16}
+.row>span,.row>button{display:flex;align-items:center;text-align:left;padding:0 .35em;font-weight:500}
+.row>button{background:transparent;font-size:inherit}
+.row:not(.head){border-top:1px solid #eceeea;padding-top:3px}
+.row>span:first-child{font-weight:500}
+.head{padding-bottom:5px}
+.head b,.legend b{display:flex;align-items:center;justify-content:center;font-size:.86em;gap:.25em;text-align:center;flex-direction:column}
+.head b:first-child{align-items:flex-start;padding-left:.35em;font-size:1em}
+[data-c="0"]{--shade:#ffe4cb;--deep:#92420d}
+[data-c="1"]{--shade:#f2ede7;--deep:#614c39}
+[data-c="2"]{--shade:#def2e9;--deep:#01623c}
+svg{height:1.4em;width:1.4em;stroke:var(--deep);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+label{position:relative;cursor:pointer;display:grid}
+input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+label span{border-radius:8px;background:var(--shade);display:grid;place-items:center}
+label span:before{content:"";width:.78em;height:.78em;border-radius:50%;border:1px solid var(--deep);background:#ffffffa1}
+label:hover span{box-shadow:inset 0 0 0 2px var(--deep)}
+input:checked+span{background:var(--deep);color:white}
+input:checked+span:before{content:"✓";width:auto;height:auto;font-size:1.1em;line-height:1;font-weight:bold;border:none;background:none}
+#caseBtn,.legend{display:none}
+#status{font-size:.92em}
+footer button{min-width:8em}
+dialog{color:inherit;border:none;border-radius:22px;padding:clamp(18px,3.4vmin,42px);width:min(95%,980px);max-height:98dvh}
+dialog[open],#complete{display:grid;gap:1.1em}
+dialog::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
+.box{background:var(--mint)}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.columns .box{background:var(--shade)}
+.columns b{display:flex;align-items:center;gap:.35em;color:var(--deep);margin-bottom:.6em}
+#caseDialog aside{display:flex;padding:0;background:transparent;font-size:1em}
+#detail{width:min(95%,800px)}
+#detail .actions button{flex:1;padding:.65em .25em}
+#detail .miss{color:#964516}
+#complete{height:100dvh;place-content:center;text-align:center;background:var(--sand);padding:var(--g)}
+.review .row{grid-template-columns:minmax(0,1fr) 25% 25%}
+.review .head b{font-size:1em}
+[hidden]{display:none!important}
+@media(max-width:1140px),(max-height:690px){
+ body{font-size:16px}
+ main{padding:10px}
+ aside{padding:12px;line-height:1.22;gap:.5em}
+ .panel{padding:8px;gap:2px}
+ .row{gap:3px}
+ .row:not(.head){padding-top:2px}
+}
+@media(max-width:970px),(max-height:575px){
+ #caseBtn{display:block}
+ .workspace{grid-template-columns:100%}
+ .workspace aside{display:none}
+ .panel{font-size:clamp(14px,min(1.95vw,2.4vh),19px)}
+ h1{font-size:1.26em}
+ footer button{min-width:0}
+}
+@media(max-width:740px){
+ body{font-size:clamp(14px,2.1vh,17px);line-height:1.27}
+ main{padding:9px;gap:9px}
+ header h1{font-size:1.15em}
+ header span{font-size:.9em}
+ .legend{display:flex;justify-content:space-between;gap:3px}
+ .legend b{flex-direction:row;font-size:clamp(11px,3.2vw,15px)}
+ .legend svg{width:1.2em;height:1.2em}
+ .panel{font-size:clamp(13px,1.81vh,16px);padding:5px}
+ .row{grid-template-columns:minmax(0,1fr) repeat(3,12%)}
+ .head b:not(:first-child){font-size:1em}
+ .head b span{display:none}
+ .review .row{grid-template-columns:minmax(0,1fr) 24% 24%}
+ .columns{grid-template-columns:1fr}
+ .columns b{margin-bottom:.2em}
+ .columns .box{padding:.65em}
+ dialog[open]{gap:.75em}
+ footer{gap:6px}
+ footer button{font-size:clamp(13px,3.8vw,16px);padding:.85em .6em;flex:1}
+ #status{display:none}
+ footer.review button{flex:1}
+}
+@media(max-height:680px),(max-width:360px){
+ main{padding:6px;gap:5px}
+ body{--g:6px;font-size:14px;line-height:1.19}
+ dialog{padding:12px}
+ dialog[open]{gap:.6em}
+ .panel{padding:4px;gap:1px;font-size:13px}
+ .row{line-height:1.1}
+ .row>span,.row>button{padding:0 .14em}
+ .head{padding-bottom:1px}
+ .row:not(.head){padding-top:1px}
+ .row>button{border-radius:6px}
+ footer button{padding:.6em .35em}
+}
+@media(max-width:380px){
+ .review .row{grid-template-columns:minmax(0,1fr) 20% 20%}
+}
+@media(max-height:480px) and (orientation:landscape){
+ main{grid-template-rows:auto 1fr auto;gap:3px;padding:4px 8px}
+ body{font-size:13px}
+ .legend{display:none}
+ .head b:not(:first-child) svg{display:none}
+ .head b span{display:block;font-size:12px}
+ .row{grid-template-columns:minmax(0,1fr) repeat(3,16%);font-size:12px;line-height:1.04}
+ .review .row{grid-template-columns:minmax(0,1fr) 18% 18%}
+ .panel{padding:2px;gap:1px}
+ .columns{grid-template-columns:repeat(3,1fr)}
+ footer button{flex:none;padding:.43em 1em;font-size:13px}
+ dialog{padding:10px}
+ .columns b{font-size:12px}
+ .columns .box{padding:.5em}
+ #caseDialog aside{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #caseDialog h2{grid-column:1/-1}
+}
+#table .reviewItem{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:inherit;background:white;align-items:stretch;padding:0}
+.reviewItem span{display:flex;align-items:center;padding:0 .35em;font-size:inherit}
+.reviewItem span+span{justify-content:center;text-align:center;background:var(--mint);border-radius:7px;font-size:.9em}
+.wrong .reviewItem span:nth-child(2){background:#ffe3dc;color:#872d1b}
+.reviewItem:hover span:first-child{text-decoration:underline}
+@media(max-width:740px) and (orientation:portrait){
+ main:not(.checked){grid-template-rows:auto auto 1fr auto}
+ .checked .legend{display:none}
+ .reviewItem span+span,.review .head b{font-size:clamp(11px,3.05vw,14px);padding:0}
+ .review .row{grid-template-columns:minmax(0,1fr) 24% 24%}
+ .reviewItem span:first-child{padding:0 2px}
+}
+@media(max-width:740px) and (orientation:landscape){
+ .legend{display:none}
+}
+@media(min-width:971px){
+ aside{padding:1em;gap:.52em;line-height:1.23;font-size:clamp(14px,min(1.28vw,2.05vh),21px)}
+ aside .quote{padding:.55em}
+}
+@media(max-height:680px),(max-width:360px){
+ #caseDialog aside{gap:.45em;line-height:1.15}
+ .quote{display:none}
+ #guide .columns b{margin-bottom:.1em}
+ #guide .columns .box{padding:.45em}
+ #guide,#caseDialog{font-size:13px;padding:10px}
+ .panel{grid-template-rows:auto repeat(10,auto)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .review .row,.row{grid-template-columns:minmax(0,1fr) repeat(3,14%)}
+ .review .row{grid-template-columns:minmax(0,1fr) 17% 17%}
+ .head b span{font-size:11px}
+ .head b:last-child span{line-height:1}
+ .row{border-top:0!important;padding:0!important}
+ .reviewItem span+span{font-size:10.8px}
+}
+</style>
+<main>
+<header><h1 id="heading">Приоритеты найма</h1><span id="count" aria-live="polite"></span></header>
+<div class="legend" aria-hidden="true"></div>
+<div class="workspace">
+<aside id="story">
+<h2>Компания N · Логистика</h2>
+<p class="quote">«Если кандидат подходит по девяти пунктам из десяти, звать его на встречу?»</p>
+<p><b>С первой недели</b>Руководитель распределяет заявки между тремя логистами и планирует поставки на две площадки с одним краном. Заменить его некому.</p>
+<p><b>В работе с директором</b>Директор берёт срочные заказы. Только руководитель отдела видит риски для других клиентов. От него ждут возражений и согласования нового плана с участками.</p>
+<p><b>Ресурсы отдела</b>Инженеры дают параметры грузов. Отдел работает с проверенными перевозчиками. К лету в команде будет пять человек.</p>
+<p><b>Подготовка</b>Первую неделю наставник помогает вести заявки в программе. До защиты бюджета через четыре месяца финансист разберёт три пробных расчёта. К лету руководитель начнёт отбирать логистов. До этого он потренируется проводить интервью с HR.</p>
+</aside>
+<div id="table" class="panel" role="group" aria-label="Требования к руководителю логистики"></div>
+</div>
+<footer><span id="status"></span><button id="caseBtn">Кейс</button><button id="help">Подсказка</button><button class="primary" id="check" disabled>Проверить</button><button hidden id="again">Пройти ещё раз</button><button hidden id="finish" class="primary">Завершить</button></footer>
+</main>
+<dialog id="guide" aria-labelledby="title">
+<h1 id="title">Идеальный или подходящий кандидат?</h1>
+<p>Операционный директор компании N считает обязательными все десять требований к руководителю логистики.</p>
+<p>Прочитайте кейс и помогите директору решить, что действительно важно при найме.</p>
+<div class="columns" id="defs"></div>
+<p>В каждой строке отметьте один приоритет. Ответы можно менять до проверки всего списка.</p>
+<button class="primary" id="start">Читать кейс</button>
+</dialog>
+<dialog id="caseDialog" aria-label="Кейс компании N"><button id="closeCase" class="primary">К требованиям</button></dialog>
+<dialog id="tips" aria-labelledby="tipTitle">
+<h2 id="tipTitle">Если по всем остальным пунктам кандидат подходит, он справится с работой?</h2>
+<div class="columns"></div>
+<p>Сопоставьте требования между собой. Какие пробелы помешают получить результат в срок? Для каких есть время на практику и человек, который научит?</p>
+<button id="closeTips" class="primary">К требованиям</button>
+</dialog>
+<dialog id="detail" aria-labelledby="item">
+<b id="verdict"></b><h2 id="item"></h2>
+<p id="choice"></p>
+<div class="box"><b id="answer"></b><p id="why"></p></div>
+<p id="principle"></p>
+<div class="actions"><button id="prev">← Назад</button><button id="toList">К списку</button><button id="next" class="primary">Дальше →</button></div>
+</dialog>
+<dialog id="overview" aria-labelledby="resultTitle">
+<h1 id="resultTitle">Что получилось в профиле?</h1>
+<p id="assessment"></p>
+<div class="box"><b>Кого стоит пригласить?</b>Кандидат руководил семью логистами и планировал перевозки промышленного оборудования. Отсутствие опыта в модульном строительстве само по себе не повод для отказа. На встрече выясните, как он решал задачи, которые возникнут с первой недели.</div>
+<p>В таблице откройте любую строку, чтобы узнать, как условия работы влияют на приоритет.</p>
+<button class="primary" id="showList">Посмотреть разбор</button>
+</dialog>
+<div id="complete" hidden><h1 tabindex="-1">Задание завершено</h1><p>Можно продолжить изучение модуля.</p></div>
+<script>
+const $=id=>document.getElementById(id)
+const categories=['Обязательно','Желательно','Можно развить']
+const definitions=['Без этого человек не справится с задачами в нужный срок.','Преимущество при найме. Без него человек тоже справится.','Навык понадобится, и до первой задачи есть время и ресурсы на обучение.']
+const icons=['M20 3L35 9v10q0 11-15 18Q5 30 5 19V9Z M12 19l6 6 11-12','M20 3l5 11 12 1-9 9 2 12-10-6-10 6 2-12-9-9 12-1Z','M4 35h32M20 35V19Q5 20 5 6Q20 5 20 19M20 26Q20 10 36 10Q36 26 20 26']
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 40 40"><path d="'+icons[i]+'"/></svg>'
+const requirements=[
+ ['Опыт в модульном строительстве',1,'Инженеры дают параметры груза. Руководитель, который уже организовывал перевозки других крупных грузов, сможет использовать эти данные. Знакомство с отраслью ускорит старт.','Отделите нужное умение от места, где кандидат мог его приобрести.'],
+ ['Планировать поставки на разные объекты',0,'Кран один, а объекты разные. С первой недели руководитель сам составляет график. Ошибка приведёт к простою машин и бригад, а заменить руководителя некому.','Спросите себя, кто подстрахует новичка до первой самостоятельной задачи.'],
+ ['Проводить собеседования с логистами',2,'К лету руководитель будет участвовать в найме. HR успеет провести с ним учебные интервью и разобрать ошибки до первых встреч с кандидатами.','Для будущей задачи важно определить срок, к которому нужен навык.'],
+ ['Возражать директору при риске срыва поставок',0,'Только руководитель видит последствия срочного заказа. Если он промолчит, директор может дать клиентам несовместимые обещания. Это важно с первого дня.','Установка может быть столь же критичной для результата, как профессиональное умение.'],
+ ['Иметь свою базу перевозчиков',1,'Свои контакты расширят выбор подрядчиков, но компания уже работает с проверенными перевозчиками. Руководителю есть с кем организовать первые рейсы.','Проверьте, какими ресурсами компания уже располагает.'],
+ ['Вести заявки в программе компании N',2,'Сама работа с заявками начинается сразу, но в первую неделю наставник поможет освоить интерфейс. Умение организовать работу отдела нужно отличать от владения конкретной программой.','В план адаптации включайте конкретный пробел, который реально закрыть.'],
+ ['Распределять задачи между сотрудниками',0,'Директор сразу передаёт управление тремя логистами. Если никто не определит ответственных, часть заявок может остаться без исполнителя.','Численность команды и необходимость управлять ею — разные вопросы.'],
+ ['Опыт управления командой от 10 человек',1,'В команде сейчас три человека, а к лету будет пять. Опыт управления большим отделом может пригодиться, но порог в десять сотрудников не следует из задач роли.','Сопоставьте масштаб прежнего опыта с реальным планом роста.'],
+ ['Составлять и защищать бюджет перевозок',2,'Бюджет понадобится через четыре месяца. До этого финансист проведёт три пробных расчёта. Есть и время, и возможность потренироваться с обратной связью.','Навык понадобится обязательно, но отсутствие его на входе допустимо.'],
+ ['Согласовывать изменения с участками',0,'При изменении приоритетов одного возражения директору мало. Сотрудник должен договориться с участками о выполнимом графике, иначе поставки снова окажутся под угрозой.','Проверяйте, какое действие доводит задачу до нужного результата.']
+]
+let answers,idx
+const table=$('table')
+const story=$('story').cloneNode(true)
+story.removeAttribute('id')
+$('caseDialog').prepend(story)
+const heads=categories.map((c,i)=>'<b data-c="'+i+'">'+icon(i)+'<span>'+c+'</span></b>').join('')
+document.querySelector('.legend').innerHTML=heads
+document.querySelectorAll('.columns').forEach(el=>el.innerHTML=categories.map((c,i)=>'<div class="box" data-c="'+i+'"><b>'+icon(i)+c+'</b>'+definitions[i]+'</div>').join(''))
+function refresh(){
+ const n=answers.filter(a=>a!==null).length
+ $('count').textContent=n+' из '+requirements.length
+ $('check').disabled=n!==requirements.length
+ $('status').textContent='Обязательных требований — '+answers.filter(a=>a===0).length
+}
+function build(review){
+ table.classList.toggle('review',review)
+ document.querySelector('main').classList.toggle('checked',review)
+ $('heading').textContent=review?'Разбор требований':'Приоритеты найма'
+ $('help').hidden=$('check').hidden=review
+ $('again').hidden=$('finish').hidden=!review
+ table.innerHTML='<div class="row head"><b>Требования</b>'+(review?'<b>Ваш выбор</b><b>Приоритет</b>':heads)+'</div>'
+ requirements.forEach(([text,type],i)=>{
+  const row=document.createElement('div')
+  row.className='row'
+  if(review){
+   const ok=answers[i]===type
+   row.classList.toggle('wrong',!ok)
+   const btn=document.createElement('button')
+   btn.className='reviewItem'
+   btn.setAttribute('aria-label',text+'. '+(ok?'Верно':'Неверно')+'. Открыть разбор')
+   btn.innerHTML='<span>'+text+'</span><span>'+categories[answers[i]]+'</span><span>'+categories[type]+'</span>'
+   btn.onclick=()=>explain(i)
+   row.append(btn)
+  }else{
+   row.setAttribute('role','radiogroup')
+   row.setAttribute('aria-label',text)
+   const name=document.createElement('span')
+   name.textContent=text
+   row.append(name)
+   categories.forEach((c,j)=>{
+    const label=document.createElement('label')
+    label.dataset.c=j
+    label.title=c
+    const input=document.createElement('input')
+    input.type='radio'
+    input.name='item'+i
+    input.setAttribute('aria-label',c)
+    input.onchange=()=>{answers[i]=j;refresh()}
+    label.append(input,document.createElement('span'))
+    row.append(label)
+   })
+  }
+  table.append(row)
+ })
+}
+function reset(){
+ answers=requirements.map(()=>null)
+ build(false)
+ refresh()
+ $('guide').showModal()
+}
+$('start').onclick=()=>{$('guide').close();$('caseDialog').showModal()}
+$('caseBtn').onclick=()=>$('caseDialog').showModal()
+$('closeCase').onclick=()=>$('caseDialog').close()
+$('help').onclick=()=>$('tips').showModal()
+$('closeTips').onclick=()=>$('tips').close()
+$('check').onclick=()=>{
+ const essential=requirements.filter(r=>r[1]===0).length
+ const extra=answers.filter((a,i)=>a===0&&requirements[i][1]!==0).length
+ const missed=answers.filter((a,i)=>a!==0&&requirements[i][1]===0).length
+ const count=answers.filter(a=>a===0).length
+ $('assessment').textContent='В вашем списке обязательных требований — '+count+'. По условиям кейса — '+essential+'. '+(extra?'Проверьте, не отсеиваете ли вы тех, кто справится с работой. ':'')+(missed?'Среди остальных пунктов есть задачи, которые некому подхватить на старте.':extra?'':'Вы выделили все требования, без которых руководитель не справится на старте.')
+ $('overview').showModal()
+}
+function reviewList(){
+ build(true)
+ $('count').textContent='Откройте строку'
+ $('status').textContent='Нажмите на требование, чтобы прочитать объяснение.'
+}
+$('overview').onclose=reviewList
+$('showList').onclick=()=>$('overview').close()
+function explain(i){
+ idx=i
+ const [text,type,why,principle]=requirements[i]
+ const ok=type===answers[i]
+ $('verdict').textContent=(i+1)+' из '+requirements.length+' · '+(ok?'Верно':'Неверно')
+ $('verdict').classList.toggle('miss',!ok)
+ $('item').textContent=text
+ $('choice').textContent='Ваш выбор — «'+categories[answers[i]]+'»'
+ $('answer').textContent='По условиям кейса — «'+categories[type]+'»'
+ $('why').textContent=why
+ $('principle').textContent=principle
+ $('prev').hidden=i===0
+ $('next').hidden=i===requirements.length-1
+ if(!$('detail').open)$('detail').showModal()
+ $('item').focus()
+}
+$('item').tabIndex=-1
+$('prev').onclick=()=>explain(idx-1)
+$('next').onclick=()=>explain(idx+1)
+$('toList').onclick=()=>$('detail').close()
+$('again').onclick=reset
+$('finish').onclick=()=>{
+ document.querySelector('main').hidden=true
+ $('complete').hidden=false
+ $('complete').querySelector('h1').focus()
+}
+reset()
+</script>
+</html>
