@@ -267,6 +267,93 @@ body{font-size:clamp(11px,2.9vh,13px)}
  .long h1{font-size:1.3em}
 }
 @media(max-height:530px){.long .salons{position:static}}
+.bouquet{display:flex;justify-content:center;align-items:end;color:#fff}
+.bouquet span{display:flex;margin:0 -.22em}
+.bouquet span:first-child{transform:rotate(-27deg) translateY(.24em)}
+.bouquet span:last-child{transform:rotate(27deg) translateY(.24em)}
+.bouquet span:nth-child(2){transform:translateY(-.4em)}
+.bouquet svg{width:2.6em;height:2.6em}
+.confirm,.analysis{font-size:clamp(14px,min(1.35vw,2.18vh),21px);gap:.8em;padding:1.3em 3vw}
+.confirm{max-width:930px}
+.banner{background:#d8eee2;padding:1.25em 1.6em;border-radius:22px}
+.banner p{margin-top:.6em}
+.banner .bouquet{font-size:1.4em}
+.decisions{display:grid;gap:.42em}
+.decision{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:1em;text-align:left;padding:.4em 1.2em}
+.decision>span:last-child{font-size:1.5em;color:#387961}
+.badge{display:inline-block;min-width:6.3em;border-radius:.8em;background:var(--t);padding:.42em .7em;font-weight:bold;text-align:center;white-space:nowrap}
+.confirm footer button,.analysis footer button{width:15em}
+dialog.result{width:min(94%,540px);text-align:center;padding:1.75em;gap:1.25em;background:linear-gradient(#e0f3e9 0%,white 65%);font-size:clamp(16px,2.4vmin,21px)}
+.result .bouquet{grid-row:1;font-size:1.15em;margin-top:.35em}
+.ring{display:grid;place-items:center;background:conic-gradient(#087b52 var(--angle),#e1e8df 0);border-radius:50%;width:8.6em;aspect-ratio:1;justify-self:center}
+.ring div{width:86%;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;background:white}
+.ring strong{font-size:1.8em;line-height:1.25}
+.result footer button{width:100%}
+.analysis{max-width:1580px;line-height:1.38}
+.analysis header b{border-radius:2em;background:#d9eee4;padding:.55em 1em;white-space:nowrap}
+.analysis table{border-spacing:0 .32em;text-align:left;width:100%;font-size:inherit}
+.analysis th,.analysis td{padding:.52em .85em;background:white}
+.analysis tr>:first-child{border-radius:14px 0 0 14px}
+.analysis tr>:last-child{border-radius:0 14px 14px 0}
+.analysis thead th{color:white;background:#174b3d;padding-block:.8em;white-space:nowrap}
+.analysis tbody th span{display:flex;align-items:center;gap:.65em}
+.analysis td:last-child{width:100%}
+.answer{white-space:nowrap;font-weight:bold}
+.yes{color:#096444}
+.no{color:#a13724}
+.answer span{display:inline-grid;place-items:center;border-radius:50%;width:1.5em;height:1.5em;background:#e0f3e9}
+.no span{background:#ffe2d7}
+.finished{max-width:840px}
+.finished article{background:#e0f3e9;padding:2em;line-height:1.55}
+.finished h1{text-align:center;font-size:1.6em}
+@media(max-height:710px),(max-width:1050px){
+ .analysis,.confirm{font-size:14px;gap:.5em;padding:.7em 1.5vw}
+ .analysis td,.analysis th{padding:.35em .55em}
+ .analysis .face,.confirm .face{width:2.35em;height:2.35em}
+ .decision{padding:.3em .8em}
+ .banner{padding:1em}
+ .result[open]{gap:.85em;padding:1.25em}
+}
+@media(max-width:800px){
+ .analysis,.confirm{padding:1em 3vw}
+ .analysis h1,.confirm h1{font-size:1.45em}
+ .analysis header b{font-size:.86em}
+ .analysis table,.analysis tbody{display:grid;gap:.7em}
+ .analysis thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .analysis tr{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.7em;background:white;padding:1em;border-radius:16px}
+ .analysis td,.analysis th{padding:0}
+ .analysis td:nth-child(2):before,.analysis td:nth-child(3):before{content:'Ваш выбор';display:block;color:#536961;font-size:.82em;margin-bottom:.3em;font-weight:400}
+ .analysis td:nth-child(3):before{content:'Верно'}
+ .analysis td:last-child{grid-column:1/-1;line-height:1.5}
+ .analysis tbody th span{gap:.38em}
+ .analysis .badge{padding:.2em .38em;min-width:5em}
+ .analysis footer{position:sticky;bottom:0;background:#f7f5ef;padding:.7em 0}
+ .banner .bouquet{font-size:.85em}
+ .decision{gap:.65em}
+}
+@media(max-width:365px){
+ .analysis tr{padding:.75em;gap:.55em;font-size:13px}
+ .analysis .face,.banner .bouquet{display:none}
+}
+@media(max-height:520px){
+ .result[open]{grid-template-columns:auto 1fr;align-items:center;width:min(96%,720px)}
+ .result .bouquet{display:none}
+ .result .ring{grid-row:1/4;grid-column:1}
+ .result h2,.result p,.result footer{grid-column:2}
+ .decisions{grid-template-columns:1fr 1fr}
+ .confirm .bouquet{display:none}
+ .confirm .banner{padding:.5em}
+ .confirm .banner p{margin-top:.1em}
+ .confirm h1{font-size:1.25em}
+ .decision{padding:.18em .5em;gap:.4em}
+ .confirm .badge{padding:.25em}
+}
+@media(max-width:800px){
+ .analysis{grid-template-columns:minmax(0,1fr)}
+ .analysis footer button{width:auto;flex:1;min-width:0;padding:.85em .25em}
+ .analysis tr{grid-template-columns:minmax(0,1fr) auto auto}
+ .analysis td:nth-child(3):before{content:'Решение'}
+}
 </style>
 <main></main><dialog aria-labelledby="heading"></dialog>
 <script>
@@ -293,13 +380,13 @@ const people=[
   "Игорь, 37 лет",
   "Шесть лет работал в оформительской компании: монтаж выставочных стендов и интерьерные инсталляции. С живыми цветами работал мало и только как с декором. Хочет перейти во флористику. Хорошо чертит, умеет рассчитывать конструкции, любит точные технические задачи. На собеседовании говорит: «Цветы — это просто материал, как дерево».",
   3,
-  "Игорь умеет монтировать конструкции. Для салона Б ещё нужно самостоятельно создавать цветочные композиции. В анкете мало примеров работы с живыми цветами, чтобы доверить ему и повседневные заказы в А или В."
+  "Нет опыта работы с живыми цветами, воспринимает их как материал. Для Б не хватает флористического вкуса, для А и В нет базовых навыков."
  ],
  [
   "Мария, 26 лет",
   "Два года работала помощницей флориста. Собирает красивые букеты, но только когда есть время: при спешке теряется, нервничает и может отказаться от заказа. Просит заранее знать, сколько заказов будет на неделе, и не любит срочных изменений. Говорит: «Мне важен спокойный и предсказуемый график, без сюрпризов».",
   3,
-  "Мария теряется при спешке. В салоне А бывают срочные заказы, в Б планы меняются перед мероприятием, а в В перед праздниками выстраивается очередь."
+  "Теряется при спешке и просит предсказуемый график. Для А и Б это критично, а в В не хватает опыта работы с ночными сменами и предпраздничными пиками."
  ],
  [
   "Сергей, 45 лет",
@@ -311,10 +398,9 @@ const people=[
   "Ольга, 31 год",
   "Работала флористом в салоне, где каждый день были заказы по готовым образцам. Не любит общаться с клиентами и спорить с ними, отвечает односложно. Говорит, что концепции и идеи не её сильная сторона, а мероприятия выматывают. Хочет работать днём в тихом месте по фиксированному графику без пиков.",
   3,
-  "Ольге подходит сборка по образцу. Но в салоне В нужны ещё ночные смены и консультации покупателей. В А важно общение с клиентами, в Б — разработка идей и выезды."
+  "Не любит клиентов, концепции и мероприятия, ищет фиксированный график. В А и Б это основные задачи, в В нужны ночные смены и консультации."
  ]
 ]
-const profiles=["Нужен надежный исполнитель, который держит стандарт и сроки. Может сделать много и качественно и успеть в очень ограниченное время. Умеет хорошо общаться с заказчиками, прояснять их пожелания и находить нестандартные решения. ", "Нужен автор с сильным вкусом и умением продавать идею. Он должен работать на выезде, быстро договариваться с подрядчиками и переносить физическую нагрузку в день мероприятия. Ему необходима высокая психологическая устойчивость.", "Нужен доброжелательный, выносливый универсал, который стабильно собирает простые букеты и спокойно работает ночью. Настроен сохранять отношения с постоянными клиентами, общается доброжелательно, находит подход к любому и может придумать хорошее решение с минимальными ресурсами."]
 const labels=['Салон А','Салон Б','Салон В','Отказ']
 const tasks=["Бутик в бизнес-центре", "Авторский цветочный салон, работа на свадьбах", "Круглосуточный магазин цветов в спальном районе города"]
 const criteria=[
@@ -464,31 +550,44 @@ function save(k){
  }
  show(detail?answers.indexOf(null):pos)
 }
-function review(checked=false){
- const score=order.filter((c,i)=>c[2]===answers[i]).length
+function bouquet(){
+ return '<div class="bouquet" aria-hidden="true">'+[1,2,0].map(i=>'<span class="a'+i+'">'+flower(i)+'</span>').join('')+'</div>'
+}
+function badge(k){
+ return '<span class="badge a'+k+'">'+labels[k]+'</span>'
+}
+function review(){
  const missing=labels.slice(0,3).filter((_,i)=>!answers.includes(i))
- const valid=!missing.length&&!answers.includes(null)
- const rows=order.map(([name,,key],i)=>{
-  const ok=key===answers[i]
-  const state=checked?(ok?'Верно':'Неверно')+' · ':''
-  return '<button class="row" onclick="'+(checked?'explain('+i+')':'show('+i+',true)')+'"><span>'+name.split(',')[0]+'</span><span class="'+(checked&&!ok?'bad':'')+'">'+state+(labels[answers[i]]||'Выбрать')+' ›</span></button>'
+ const rows=order.map(([name],i)=>`<button class="decision" onclick="show(${i},true)">
+  ${portrait(i)}<strong>${name.split(',')[0]}</strong>${badge(answers[i])}<span aria-hidden="true">›</span></button>`).join('')
+ const message=missing.length?'Остались вакансии — '+missing.join(', ')+'. ':''
+ page(`<header class="banner"><div><h1>Ваши решения</h1><p>${message}Нажмите на имя, чтобы изменить решение.</p></div>${bouquet()}</header>
+ <div class="decisions">${rows}</div><footer>${missing.length?btn('К анкетам','show(0,true)',true):btn('Проверить','result()',true)}</footer>`,'confirm')
+}
+function score(){
+ return order.filter((c,i)=>c[2]===answers[i]).length
+}
+function result(){
+ const n=score()
+ const line=n===7?'Вы нашли флориста для каждого салона и верно определили, кому отказать.':'Сравните свой выбор с задачами салонов. В разборе видно, какой опыт и какие условия повлияли на каждое решение.'
+ popup('Ваш результат',`${bouquet()}<div class="ring" style="--angle:${n/7*360}deg"><div><strong>${n} из 7</strong>верно</div></div><p>${line}</p>`,btn('Перейти к разбору','breakdown()',true),'result')
+}
+function breakdown(){
+ modal.close()
+ const rows=people.map(person=>{
+  const i=order.indexOf(person), choice=answers[i], [name,,key,why]=person
+  const ok=choice===key
+  return `<tr><th scope="row"><span>${portrait(i)}${name.split(',')[0]}</span></th>
+  <td class="answer ${ok?'yes':'no'}"><span aria-label="${ok?'Верно':'Неверно'}">${ok?'✓':'×'}</span> ${labels[choice]}</td>
+  <td>${badge(key)}</td><td>${why}</td></tr>`
  }).join('')
- const hint=checked?'Нажмите на имя, чтобы узнать, почему подходит именно это решение.':(answers.includes(null)?'Остались анкеты без решения. ':missing.length?'Остались вакансии — '+missing.join(', ')+'. ':'')+'Нажмите на имя, чтобы изменить решение.'
- page('<h1>'+(checked?'Верно — '+score+' из 7':'Ваши решения')+'</h1><p>'+hint+'</p><div class="list">'+rows+'</div><footer>'+(checked?btn('Профили трёх ролей','summary()',true):valid?btn('Проверить','review(true)',true):btn('К анкетам','show('+Math.max(0,answers.indexOf(null))+',true)',true))+'</footer>')
-}
-function explain(i){
- const [name,,key,why]=order[i]
- popup(name+' · '+(key===answers[i]?'Верно':'Неверно'),'<p>Ваш выбор — '+labels[answers[i]]+'</p><div class="note"><b>Наше решение — '+labels[key]+'</b><p>'+why+'</p></div>',btn('К результатам','modal.close()',true))
-}
-function profile(i){
- const person=people.find(c=>c[2]===i)[0].split(',')[0]
- popup(labels[i]+' · '+person,'<p>'+profiles[i]+'</p>',btn('К профилям','modal.close()',true))
-}
-function summary(){
- page('<h1>Одна профессия, три разных профиля</h1><p class="compact">Откройте каждый салон, чтобы сравнить требования к флористам.</p><div class="grid">'+profiles.map((t,i)=>tile(i,'<b>'+people.find(c=>c[2]===i)[0].split(',')[0]+'</b><span class="full">. '+t+'</span><span class="compact"> ›</span>','onclick="profile('+i+')"')).join('')+'</div><p><b>Профиль роли</b> описывает задачи, условия работы, компетенции и ценности, которые важны именно в этих обстоятельствах.</p><footer>'+btn('К разбору','review(true)')+btn('Завершить','finish()',true)+'</footer>','profiles')
+ page(`<header><h1>Разбор решений</h1><b>Верно · ${score()} из 7</b></header>
+ <table aria-label="Разбор решений по всем кандидатам"><thead><tr><th>Кандидат</th><th>Ваш выбор</th><th>Верное решение</th><th>Почему</th></tr></thead><tbody>${rows}</tbody></table>
+ <footer>${btn('Пройти ещё раз','start()')}${btn('Завершить','finish()',true)}</footer>`,'analysis')
+ window.scrollTo(0,0)
 }
 function finish(){
- page('<article><h1>Задание завершено</h1><p>Вспомните операционного директора компании N. Он выбрал кандидата за опыт в крупной компании. А у него в отделе нужно было с нуля выстроить процессы и договориться с командой о новых правилах.</p><p>Какие примеры из опыта кандидата помогли бы вам проверить, справится ли он с этими задачами?</p><footer>'+btn('Пройти ещё раз','start()',true)+'</footer></article>')
+ page('<article><h1>Задание завершено</h1></article>','finished')
 }
 start()
 </script></html>
