@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Превратите абстрактное качество в конкретную компетенцию</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16382d;font:clamp(16px,2.35vmin,21px)/1.35 Arial,sans-serif;--g:clamp(10px,2vmin,22px);--green:#01623c;--sand:#f6f2ed}
+main{height:100vh;height:100dvh;padding:var(--g);display:grid;grid-template-rows:1fr auto;gap:var(--g)}
+h2,h3,p{margin:0;text-wrap:pretty}
+h2{font-size:1.38em;line-height:1.15;letter-spacing:-.025em}
+h3,label{font-size:1em;font-weight:bold}
+header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:var(--g)}
+small{white-space:nowrap;font-weight:bold}
+nav i{height:5px;border-radius:6px;flex:1;background:#dedad4}
+nav .past{background:var(--green)}nav .current{background:#49b997}
+section,.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+article,aside,.box{display:flex;flex-direction:column;gap:var(--g);border-radius:20px;padding:clamp(14px,3vmin,38px);justify-content:center;min-width:0}
+aside,.box,button{background:var(--sand)}
+button,textarea{font:inherit;border:0;border-radius:14px;color:inherit}
+button{cursor:pointer;font-weight:bold;padding:.7em 1em}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:hover,button:focus-visible,textarea:focus{outline:2px solid #49b997;outline-offset:2px}
+.primary{background:var(--green);color:white}
+textarea{resize:none;flex:1;width:100%;min-height:4em;padding:.7em;border:1px solid var(--green);font-size:max(16px,1em)}
+dialog{border:0;padding:clamp(14px,3vmin,32px);color:inherit;border-radius:22px;width:min(96%,1020px)}
+dialog[open]{display:grid;gap:var(--g)}
+dialog::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
+.box{padding:1em;gap:.4em;justify-content:start;border-radius:14px}
+.box b,.box label,#questions{color:var(--green)}
+#review .box:last-child{background:#e6f4ec}
+#review textarea{min-height:6em}
+#end{width:min(95%,580px)}
+main{grid-template-rows:auto 1fr;padding:clamp(12px,3.6vmin,44px) clamp(14px,3.3vw,68px)}
+.top{display:flex;align-items:center;gap:1em;font-size:clamp(14px,2vmin,18px)}
+nav{flex:1;gap:5px}
+section{--pad:clamp(12px,2.8vmin,32px);font-size:clamp(16px,min(1.86vw,3.12vh),32px);line-height:1.35}
+/* Все ситуации занимают одну ячейку. Самая высокая задаёт высоту ряда. */
+article[aria-hidden="true"]{visibility:hidden}
+article{grid-area:1/1;padding:0;display:grid;grid-auto-rows:1fr}
+article>div,aside{padding:var(--pad);border-radius:20px}
+article>div{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.45em;background:var(--sand)}
+article b,aside label{display:flex;align-items:center;gap:.55em;font-size:.94em;color:var(--green);line-height:1.18}
+aside{background:white;border:1px solid #d6dfd9}
+#draft{background:#fafbf9;border-color:#b2c5ba;line-height:1.5}
+#draft::placeholder{color:#66796f}
+aside footer{justify-content:center;font-size:clamp(17px,1.65vw,26px);--spacing:.8em;gap:var(--spacing)}
+aside button{padding:.8em 1.45em;white-space:nowrap;min-height:44px}
+aside button:enabled:active{transform:translateY(2px)}
+#compare:enabled{box-shadow:0 3px #00492c}
+#compare:disabled{opacity:1;background:#668e7e}
+#help{color:var(--green);background:white;box-shadow:inset 0 0 0 2px var(--green)}
+#questions{font-size:.94em;margin-top:.35em}
+#guide.hint :is(h2,p),#guide.hint .box:not(.relevant){display:none}
+#guide.hint .pair{grid-template-columns:1fr;grid-template-rows:auto}
+#guide.hint{max-width:620px}
+#guide{line-height:1.57;gap:3vmin;width:min(96%,1120px);padding:3vmin;font-size:clamp(15px,2.36vmin,21px);max-height:98dvh}
+#guide h2{margin-bottom:.48em}
+#guide h3{margin-top:.45em;font-size:1.1em}
+#guide .pair{gap:3vmin}
+#guide .box{gap:.85em}
+#start{margin-top:.9em}
+#review{max-width:1150px}
+article>div{border:1px solid #dedad4}
+article>div:nth-child(2){background:#def2e9;border-color:#bedfce}
+article>div:last-child{background:#ffe0c4;border-color:#f1c6a3}
+aside{background:radial-gradient(#01623c26 1px,transparent 1.3px) center/16px 16px,var(--sand);border:1px solid #dedad4}
+#draft{background:white;border-color:var(--green)}
+#back{background:white;box-shadow:inset 0 0 0 2px #aec6bc}
+@media(min-width:800px) and (min-height:500px){
+ section{grid-template-columns:1fr;grid-template-rows:auto 1fr;font-size:clamp(16px,min(1.68vw,2.94vh),30px)}
+ article{grid-template-columns:repeat(3,minmax(0,1fr))}
+ article>div{justify-content:start;padding:clamp(10px,1.9vmin,24px) clamp(12px,1.55vw,28px)}
+
+}
+@media(max-width:900px),(max-height:570px){
+ section{--pad:12px;font-size:clamp(14px,2vw,17px)}
+ aside footer{font-size:16px;--spacing:8px;gap:var(--spacing)}
+ aside button{padding:11px 10px}
+ #guide{font-size:14px;line-height:1.23;gap:7px;padding:12px}
+ #guide .box{padding:.6em;gap:.3em}
+}
+@media(max-width:680px) and (orientation:portrait){
+ section,.pair{grid-template-columns:100%;grid-template-rows:auto 1fr}
+ section{font-size:clamp(14px,2vh,18px);line-height:1.25}
+ article>div,aside{border-radius:14px}
+ article>div{gap:.3em}
+ #review .pair{grid-template-rows:auto auto}
+ #guide{font-size:clamp(13px,1.94vh,17px);line-height:1.29}
+}
+@media(max-height:680px),(max-width:360px){
+ body{--g:6px;font-size:14px}dialog{padding:12px}.box{padding:.6em}
+ section{--pad:8px;line-height:1.18}
+ article>div{gap:.22em}
+ aside footer{font-size:16px;--spacing:7px;gap:var(--spacing)}
+ aside button{padding:10px 12px}
+ #review textarea{min-height:4em}
+ h2{font-size:1.18em}
+ #guide{line-height:1.19;gap:5px;padding:9px}
+ #guide .box{padding:.45em}
+ #start{margin-top:0;padding:.6em}
+}
+@media(max-height:440px){
+ article>div{padding:5px 7px}
+ section{font-size:14px}
+ article>div{display:block}
+ article b{display:inline;margin-right:.4em}
+ article p{display:inline}
+ #review textarea{height:4em;flex-basis:4em}
+ #guide{font-size:13px;line-height:1.12}
+}
+@media(min-height:740px){#review textarea{min-height:9em}}
+@media(max-height:680px),(max-width:900px){
+ #guide .pair{gap:10px}
+}
+@media(min-width:901px) and (min-height:560px) and (max-height:680px){
+ #guide{line-height:1.45;gap:2.5vh;padding:2.6vh}
+ #guide .pair{gap:2.6vh}
+ #guide .box{padding:.7em;gap:.55em}
+ #start{margin-top:.45em}
+}
+@media(max-height:580px){
+ #guide h2,#guide h3{margin:0}
+ #guide .pair{gap:5px}
+}
+@media(max-width:680px) and (min-height:760px) and (min-width:375px){
+ #guide{gap:10px;line-height:1.32}
+ #guide .box{gap:.5em}
+}
+@media(max-width:799px),(max-height:499px){
+ section{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ article{grid-template-rows:repeat(3,1fr)}
+ article>div{padding:8px 12px}
+ article p{line-height:1.22}
+}
+@media(max-width:680px){
+ section{font-size:clamp(14px,1.9vh,18px)}
+ main{padding:12px 14px}
+}
+@media(max-height:740px) and (max-width:799px){
+ main{padding:9px 10px;gap:6px}
+ article>div{padding:6px 8px}
+ article b,article p{display:inline}
+ article b{margin-right:.4em}
+ article>div{display:block}
+}
+@media(max-height:499px){
+ main{padding:8px 10px}
+ section{grid-template-columns:56fr 44fr;grid-template-rows:1fr;font-size:14px}
+ article{grid-template-rows:repeat(3,1fr)}
+ article>div{display:block}
+ article b,article p{display:inline;line-height:1.14}
+ article b{margin-right:.3em}
+ aside button{padding:8px 4px;font-size:13px}
+ article>div{padding:3px 7px;line-height:1.14}
+}
+@media(max-width:410px){
+ aside footer{font-size:clamp(13px,4vw,16px);--spacing:5px;gap:var(--spacing)}
+ aside button{padding:10px 2vw}
+}
+@media(max-height:499px) and (max-width:730px){
+ aside footer{--spacing:4px;gap:var(--spacing)}
+ aside button{min-height:38px}
+}
+aside footer button{
+ flex:0 0 min(8.5em,calc((100% - 2 * var(--spacing)) / 3));
+ min-width:0;
+ padding-inline:2px;
+}
+</style>
+<main>
+<div class="top"><small aria-live="polite"></small><nav aria-hidden="true"><i></i><i></i><i></i></nav></div>
+<section>
+<template id="situation"><article>
+<div><b>Типичная ситуация</b><p data-field="context"></p></div>
+<div><b>Задача</b><p data-field="goal"></p></div>
+<div><p>Необходимое качество для руководителя, которое сформулировал операционный директор — <strong data-field="quality"></strong>.</p></div>
+</article></template>
+<aside>
+<label for="draft">Сформулируйте требование к кандидату</label>
+<textarea rows="3" id="draft" placeholder="Ваша формулировка"></textarea>
+<footer><button id="back">← Назад</button><button id="help">Подсказка</button><button class="primary" id="compare">Сравнить</button></footer>
+</aside>
+</section>
+
+</main>
+<dialog id="guide" aria-labelledby="title">
+<h2 id="title">Превратите абстрактное качество в конкретную компетенцию</h2>
+<p>Операционный директор компании N описал типичные ситуации, с которыми придется иметь дело руководителю отдела логистики, и определил качества будущего сотрудника. Но сформулировал их абстрактно. Помогите ему сформулировать конкретное требование, которое важно для этой работы.</p>
+<p>Прочитайте описание рабочих ситуаций и задач и самостоятельно сформулируйте компетенции так, чтобы было понятно, чего именно вы ожидаете от человека на этом месте. Затем сравните свою формулировку с нашей версией.</p>
+<h3 id="formulas">Используйте формулы из памятки</h3>
+<div class="pair">
+<div class="box"><b>Компетенция</b>Что делает + в какой ситуации + насколько хорошо / с каким результатом.</div>
+<div class="box"><b>Установка</b>Что считает важным или допустимым + как это проявляется в выборе действий.</div>
+</div>
+<button id="start" class="primary">Начать</button>
+</dialog>
+<dialog id="review" aria-labelledby="heading">
+<h2 id="heading"></h2>
+<div class="pair">
+<div class="box"><label for="revision">Ваша формулировка</label><textarea rows="3" id="revision"></textarea><p id="questions"></p></div>
+<div class="box"><b>Наш вариант</b><p id="example"></p></div>
+</div>
+
+<footer><button autofocus id="edit">К ситуации</button><button class="primary" id="next"></button></footer>
+</dialog>
+<dialog id="end" aria-labelledby="done">
+<h2 id="done">Практика завершена</h2>
+<p>Вы сформулировали две компетенции и одну установку. Проверьте так же требования к своей вакансии. Понятно ли из каждого, как человек поступит в конкретной ситуации?</p>
+<footer><button id="return">К ответам</button><button id="again" class="primary">Пройти ещё раз</button></footer>
+</dialog>
+<script>
+const $=id=>document.getElementById(id)
+const skillCheck='Понятно ли, что умеет делать руководитель, в каких условиях и с каким результатом?'
+const tasks=[
+ {
+  quality:'Предусмотрительность',
+  context:'Для разгрузки модулей нужен кран. Он у компании один, а площадок две. Бывает, что машины приезжают одновременно на оба объекта и компания несёт убытки.',
+  goal:'Развести рейсы по времени так, чтобы к приезду каждой машины кран уже был на нужной площадке.',
+  example:'Умеет планировать поставки на несколько объектов так, чтобы машины не ждали разгрузки, даже когда все площадки обслуживает один кран.',
+  check:skillCheck
+ },
+ {
+  quality:'Коммуникабельность',
+  context:'Начальники двух участков требуют машину к восьми утра. Свободна только одна. Каждый настаивает, что его груз важнее. Оба уже звонят операционному директору.',
+  goal:'Договориться с обоими начальниками об очерёдности поставок без участия директора.',
+  example:'Умеет согласовывать приоритеты поставок так, чтобы обе стороны приняли общее решение, даже когда их интересы расходятся.',
+  check:skillCheck
+ },
+ {
+  quality:'Ответственность',
+  context:'Перевозчик отменил рейс. Отдел ищет замену. Один логист предлагает сразу предупредить участок, другой считает, что незачем тревожить коллег, пока есть шанс успеть.',
+  goal:'Решить, чем руководствоваться в такой ситуации и когда предупредить коллег, чтобы они успели изменить планы.',
+  example:'Считает, что коллеги вправе знать о рисках, которые влияют на их работу. Поэтому сразу сообщает им о возможной задержке, даже если ещё надеется успеть в срок.',
+  check:'Понятно ли, что руководитель считает важным и как этот принцип влияет на выбор действий?'
+ }
+]
+const situations=tasks.map(task=>{
+ const card=$('situation').content.firstElementChild.cloneNode(true)
+ card.querySelectorAll('[data-field]').forEach(field=>field.textContent=task[field.dataset.field])
+ $('situation').before(card)
+ return card
+})
+const drafts=tasks.map(()=>'')
+let step=0
+function render(){
+ situations.forEach((card,i)=>card.setAttribute('aria-hidden',i!==step))
+ document.querySelector('small').textContent=(step+1)+' из '+tasks.length
+ document.querySelectorAll('nav i').forEach((item,i)=>item.className=i<step?'past':i===step?'current':'')
+ $('back').hidden=step===0
+ save(drafts[step])
+}
+function save(text){
+ drafts[step]=text
+ if($('draft').value!==text)$('draft').value=text
+ $('compare').disabled=$('next').disabled=!text.trim()
+}
+$('draft').oninput=e=>save(e.target.value)
+$('revision').oninput=e=>save(e.target.value)
+$('start').onclick=()=>$('guide').close()
+$('help').onclick=()=>{
+ $('guide').classList.add('hint')
+ $('guide').setAttribute('aria-labelledby','formulas')
+ $('start').textContent='Вернуться к заданию'
+ $('guide').querySelectorAll('.box').forEach((box,i)=>box.classList.toggle('relevant', i===(step===2?1:0)))
+ $('guide').showModal()
+}
+$('back').onclick=()=>{step--;render()}
+$('compare').onclick=()=>{
+ $('heading').textContent=tasks[step].quality
+ $('revision').value=drafts[step]
+ $('example').textContent=tasks[step].example
+ $('questions').textContent=tasks[step].check
+ $('next').textContent=step===tasks.length-1?'Завершить':'Дальше →'
+ $('review').showModal()
+}
+$('edit').onclick=()=>$('review').close()
+$('next').onclick=()=>{
+ $('review').close()
+ if(step===tasks.length-1)$('end').showModal()
+ else{step++;render()}
+}
+$('return').onclick=()=>$('end').close()
+$('again').onclick=()=>{
+ $('end').close()
+ drafts.fill('')
+ $('revision').value=''
+ step=0
+ render()
+}
+render()
+$('guide').showModal()
+</script>
+</html>
