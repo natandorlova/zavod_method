@@ -218,6 +218,35 @@ dialog::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
  #guide .columns .box{padding:.5em}
  #guide .columns b{display:inline;margin-right:.3em}
 }
+@media(min-width:741px) and (min-height:701px){
+ #guide[open]{gap:1.55em;line-height:1.65}
+ #guide .columns b{margin-bottom:.85em}
+ #guide .columns .box{padding:1.25em}
+}
+#caseDialog[open]{width:min(96%,1120px);font-size:clamp(15px,min(2.2vh,1.65vw),21px);gap:1.5em;padding:1.7em}
+#caseDialog aside{line-height:1.55;gap:1.05em}
+#caseDialog aside b{margin-bottom:.42em}
+#caseDialog h2{line-height:1.25}
+@media(max-height:740px),(max-width:940px){
+ #caseDialog[open]{font-size:14px;gap:1em;padding:1em}
+ #caseDialog aside{line-height:1.45;gap:.8em}
+}
+@media(max-width:740px),(max-height:550px){
+ #caseDialog[open]{font-size:13px;gap:.9em;padding:.85em}
+ #caseDialog aside{line-height:1.4;gap:.75em}
+ #caseDialog aside b{margin-bottom:.25em}
+}
+@media(max-width:740px) and (min-height:750px){
+ #caseDialog[open]{font-size:clamp(14px,1.78vh,17px);gap:1.3em;padding:1.1em}
+ #caseDialog aside{line-height:1.5;gap:.95em}
+ #caseDialog aside b{margin-bottom:.4em}
+}
+@media(max-height:380px) and (orientation:landscape){
+ #caseDialog[open]{padding:.5em;font-size:12px;gap:.65em}
+ #caseDialog aside{display:flex;gap:.5em;line-height:1.35}
+ #caseDialog aside b{display:inline;margin-right:.45em}
+ #closeCase{padding:.5em}
+}
 </style>
 <main>
 <header><h1 id="heading">Приоритеты найма</h1><span id="count" aria-live="polite"></span></header>
