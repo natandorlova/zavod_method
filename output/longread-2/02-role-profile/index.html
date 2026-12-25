@@ -49,9 +49,9 @@ dialog>.primary{margin-top:.3em}
 .box{background:var(--mint);padding:1.15em;border-radius:16px}
 #profile{font-size:clamp(14px,min(1.45vw,2.12vh),20px);width:min(96%,1150px);line-height:1.45}
 #profile .sheet{padding:0;background:white}
-#profile .sheet h2{margin:0 0 .55em}
+#profile :is(.sheet,.role) h2{margin:0 0 .55em}
 #profile .sheet div:last-child{background:var(--sand);border-radius:14px;padding:1em}
-#profile .sheet li+li{margin-top:.48em}
+#profile .sheet li+li{margin-top:.39em}
 #review{grid-template-columns:1fr;grid-template-rows:auto repeat(5,auto);gap:.55em}
 .feedback{display:grid;grid-template-columns:1.1fr 1fr;gap:1.3em;background:#f2f7f4;border:0;padding:.8em 1em}
 .feedback b{color:#00683f}
@@ -134,10 +134,9 @@ main{grid-template-rows:auto auto auto 1fr auto;gap:clamp(8px,1.3vh,20px)}
 #profile[open]{gap:1.1em}
 #profile .sheet{gap:1em}
 #profile .sheet div:only-child:first-child:has(ol){padding:0;background:white}
-#stats{display:flex;gap:.7em}
-#stats b{background:var(--sand);border-radius:12px;padding:.65em 1em;flex:1;text-align:center}
-#stats b:first-child{background:var(--mint)}
-#stats .error{color:#8a3616;background:#ffecdd}
+#stats{display:flex;align-items:center;background:#01623c;color:white;border-radius:14px;padding:.65em 0}
+#stats b{flex:1;text-align:center;padding:0 .35em}
+#stats b+b{border-left:1px solid #ffffff70}
 .results nav small{font-size:.85em}
 .results .rule{padding:.6em 1em}
 .results .feedback{padding:.55em .85em}
@@ -152,8 +151,8 @@ main{grid-template-rows:auto auto auto 1fr auto;gap:clamp(8px,1.3vh,20px)}
 }
 @media(max-width:740px){
  #instruction{line-height:1.38;font-size:.96em}
- #stats{font-size:.9em;gap:.35em}
- #stats b{padding:.5em .3em}
+ #stats{font-size:.9em}
+ #stats b{padding:0 .18em;overflow-wrap:anywhere}
  header b{white-space:normal;text-align:right}
  .results nav button{flex-direction:column}
  .results nav small{font-weight:normal}
@@ -235,10 +234,10 @@ dialog.startScreen:is(#intro,#guide) button:focus-visible{outline:2px solid #49b
 }
 /* Профиль и условия */
 :root{--text:#16382d;--paper:#f6f2ed;--accent:#01623c;--work-size:clamp(14px,min(1.39vw,2.14vh),22px)}
-dialog.brief:is(#profile,#caseDialog)[open],dialog#tips[open]{width:min(96%,1120px);max-width:96vw;max-height:98dvh;color:var(--text);padding:1.55em;border:0;border-radius:20px;display:grid;gap:1.1em;font:clamp(14px,min(1.5vw,2.12vh),21px)/1.5 Arial,sans-serif}
+dialog.brief:is(#profile,#caseDialog)[open],dialog#tips[open]{width:min(96%,1120px);max-width:96vw;max-height:98dvh;color:var(--text);padding:1.55em;border:0;border-radius:20px;display:grid;gap:1.1em;font:clamp(14px,min(1.5vw,2.05vh),21px)/1.5 Arial,sans-serif}
 dialog.brief:is(#profile,#caseDialog)::backdrop,dialog#tips::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
-dialog.brief:is(#profile,#caseDialog) .role h1,dialog.brief:is(#profile,#caseDialog) .sheet h2,dialog.brief:is(#profile,#caseDialog) aside h2,dialog.brief:is(#profile,#caseDialog) aside b{font-size:1.12em;line-height:1.25;letter-spacing:normal;display:block;color:var(--accent);margin:0 0 .65em}
-dialog.brief:is(#profile,#caseDialog) .role h1,dialog.brief:is(#profile,#caseDialog) aside h2{color:var(--text)}
+dialog.brief:is(#profile,#caseDialog) .role h1,dialog.brief:is(#profile,#caseDialog) :is(.sheet,.role) h2,dialog.brief:is(#profile,#caseDialog) aside h2,dialog.brief:is(#profile,#caseDialog) aside b{font-size:1.12em;line-height:1.25;letter-spacing:normal;display:block;color:var(--accent);margin:0 0 .65em}
+dialog.brief#profile .role h1{font-size:1.55em;color:var(--text)}
 dialog.brief#caseDialog aside,dialog.brief#profile .sheet{padding:0;background:transparent;font-size:inherit;line-height:inherit;gap:1em}
 dialog.brief#profile .sheet div:last-child:not(:only-child){background:var(--paper);padding:1em;border-radius:14px}
 dialog.brief#caseDialog aside p:last-child{background:var(--paper);padding:1em;border-radius:14px}
@@ -255,7 +254,7 @@ dialog#tips .box{background:#def2e9}
 @media(max-height:680px),(max-width:380px){
  dialog.brief:is(#profile,#caseDialog)[open]{font-size:13px;line-height:1.34;padding:.85em}
  dialog.brief#caseDialog aside,dialog.brief#profile .sheet{gap:.7em}
- dialog.brief:is(#profile,#caseDialog) .role h1,dialog.brief:is(#profile,#caseDialog) .sheet h2,dialog.brief:is(#profile,#caseDialog) aside b{margin-bottom:.43em}
+ dialog.brief:is(#profile,#caseDialog) .role h1,dialog.brief:is(#profile,#caseDialog) :is(.sheet,.role) h2,dialog.brief:is(#profile,#caseDialog) aside b{margin-bottom:.43em}
 }
 @media(max-height:510px){
  dialog#tips[open]{font-size:14px;gap:.65em;line-height:1.3}
@@ -264,8 +263,8 @@ dialog#tips .box{background:#def2e9}
 main:not(.results):not(.checked){font:var(--work-size)/1.4 Arial,sans-serif;color:var(--text);padding:1.5vmin 2vw;gap:1.3vmin;max-width:1700px}
 main:not(.results):not(.checked) header h1{font-size:1.55em;line-height:1.22;letter-spacing:-.025em}
 main:not(.results):not(.checked) #count{background:#def2e9;color:var(--accent);padding:.48em .8em;border-radius:2em;font-size:.87em;white-space:nowrap}
-main:not(.results):not(.checked) :is(#work,.workspace){grid-template-columns:1fr 1.19fr;gap:1.65vmin}
-main:not(.results):not(.checked) :is(#context,#story){display:grid;background:var(--paper);align-content:space-evenly;font-size:clamp(13px,min(1.15vw,1.79vh),19px);line-height:1.34;padding:1em;gap:.85em;border-radius:18px}
+main:not(.results):not(.checked) :is(#work,.workspace){grid-template-columns:1.05fr 1fr;gap:1.65vmin}
+main:not(.results):not(.checked) :is(#context,#story){display:grid;background:var(--paper);align-content:space-evenly;font-size:clamp(13px,min(1.25vw,1.95vh),21px);line-height:1.29;padding:.9em;gap:.85em;border-radius:18px}
 #story .quote{display:none}
 #story h2,#story b,#context h2{display:block;font-size:1.12em;line-height:1.25;letter-spacing:normal;color:var(--accent);margin:0 0 .7em}
 #story h2{margin:0;color:var(--text)}
@@ -349,8 +348,8 @@ dialog.brief#caseDialog aside{display:grid}
 <p>Прочитайте описание ожиданий от кандидата и помогите скорректировать список, который у него получился.</p>
 <h3>Напоминание:</h3>
 <div><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M4 11h32v22H4ZM14 11V6h12v5M4 18l16 4 16-4M20 19v6"/></svg><b>Hard skills</b> отвечают на вопрос «Что нужно уметь для этих задач?»</div>
-<div><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 5h24v17H15l-8 6v-6H5ZM29 13h7v17h-4v6l-8-6h-9v-8"/></svg><b>Soft skills</b> — на вопрос «Как действовать в этих условиях?»</div>
-<div><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 4a16 16 0 1 1 0 32a16 16 0 1 1 0-32M28 12l-5 11-11 5 5-11Z"/></svg><b>Установки</b> — на вопрос «Что человек считает важным и допустимым?»</div>
+<div><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 5h24v17H15l-8 6v-6H5ZM29 13h7v17h-4v6l-8-6h-9v-8"/></svg><b>Soft skills</b> отвечают на вопрос «Как действовать в этих условиях?»</div>
+<div><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 4a16 16 0 1 1 0 32a16 16 0 1 1 0-32M28 12l-5 11-11 5 5-11Z"/></svg><b>Установки</b> отвечают на вопрос «Что человек считает важным и допустимым?»</div>
 <form><button type="button" class="primary" id="read">НАЧАТЬ</button></form>
 </dialog>
 <dialog id="tips" aria-labelledby="tipTitle">
@@ -361,7 +360,7 @@ dialog.brief#caseDialog aside{display:grid}
 </dialog>
 <dialog class="brief" id="profile" aria-label="Профиль руководителя отдела логистики">
 <div class="role"><h1>Профиль роли</h1>
-<p><strong>Роль:</strong> руководитель отдела логистики в компании, которая строит модульные дома.</p></div>
+<h2>Роль:</h2><p>Руководитель отдела логистики в компании, которая строит модульные дома.</p></div>
 <div class="sheet"></div>
 <button class="primary" id="close">К заданию</button>
 </dialog>
@@ -570,7 +569,7 @@ $('next').onclick=()=>{
   if(!key&&answers[g][i])extra++
  }))
  const total=data.flat().filter(([,key])=>key).length
- $('stats').innerHTML=`<b>Выбрано нужных · ${total-missed} из ${total}</b><b class="${missed?'error':''}">Пропущено · ${missed}</b><b class="${extra?'error':''}">Лишних · ${extra}</b>`
+ $('stats').innerHTML=`<b>Выбрано нужных · ${total-missed} из ${total}</b><b>Пропущено · ${missed}</b><b>Лишних · ${extra}</b>`
  checked=true
  display(Math.max(0,groups.findIndex((_,i)=>mistakes(i)>0)))
  $('title').tabIndex=-1
