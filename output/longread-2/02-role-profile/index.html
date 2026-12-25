@@ -496,7 +496,7 @@ const letters='АБВГД'
 const main=document.querySelector('main')
 const nav=document.querySelector('nav')
 const list=(items,tag)=>'<'+tag+'>'+items.map(x=>'<li>'+x+'</li>').join('')+'</'+tag+'>'
-const parts=['<div><h2>Задачи</h2>'+list(tasks,'ol')+'</div>','<div><h2>Ожидания и условия</h2>'+list(conditions,'ul')+'</div>']
+const parts=['<div><h2>Что нужно делать</h2>'+list(tasks,'ol')+'</div>','<div><h2>Ожидания и условия</h2>'+list(conditions,'ul')+'</div>']
 $('context').innerHTML=parts.join('')
 let group,answers,checked,profilePages
 const sheet=document.querySelector('.sheet')
@@ -510,8 +510,8 @@ function openProfile(){
   sheet.innerHTML=parts[0]
   $('close').textContent='Ожидания и условия →'
   if($('profile').scrollHeight>$('profile').clientHeight+1){
-   sheet.innerHTML='<div><h2>Задачи</h2>'+list(tasks.slice(0,4),'ol')+'</div>'
-   profilePages=['<div><h2>Задачи</h2>'+list(tasks.slice(4),'ol').replace('<ol>','<ol start="5">')+'</div>',parts[1]]
+   sheet.innerHTML='<div><h2>Что нужно делать</h2>'+list(tasks.slice(0,4),'ol')+'</div>'
+   profilePages=['<div><h2>Что нужно делать</h2>'+list(tasks.slice(4),'ol').replace('<ol>','<ol start="5">')+'</div>',parts[1]]
    $('close').textContent='Дальше →'
   }
  }
