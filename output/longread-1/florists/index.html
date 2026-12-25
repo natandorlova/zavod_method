@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Три салона, семь флористов</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#163d32;font:clamp(16px,min(1.65vw,2.55vh),24px)/1.5 Arial,sans-serif;--g:clamp(12px,2.6vmin,34px)}
+main,dialog[open],article,.stack{display:grid;gap:var(--g);align-content:center}
+main{min-height:100vh;min-height:100dvh;max-width:1400px;margin:auto;padding:var(--g) 4vw}
+h1:focus{outline:none}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1,h2{letter-spacing:-.035em;line-height:1.22}
+h1{font-size:2em}h2{font-size:1.45em}
+small{color:#24624e;font-size:.78em;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+button{font:inherit;font-weight:bold;color:inherit;cursor:pointer;background:#fff;border:none;border-radius:14px;padding:.75em 1em;box-shadow:0 2px 0 #123c3012}
+button:hover,button:focus-visible,[aria-pressed=true]{outline:3px solid #067653;outline-offset:-3px}
+.primary{background:#01623c;color:white;min-width:11em}
+.primary:hover,.primary:focus-visible{background:#104937;outline-color:#90d1ad}
+header,footer,.row,.title{display:flex;gap:.7em;align-items:center;justify-content:space-between}
+footer{justify-content:center}
+article,dialog,.tile{border-radius:22px;padding:1.5em;background:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.tile{padding:1.2em;background:var(--t);text-align:left;font-weight:normal;line-height:1.5}
+.a0{--t:#d9eee4;--flower:#157652}
+.a1{--t:#fbe1db;--flower:#cd5a4e}
+.a2{--t:#f9eaca;--flower:#de9321}
+.title{font-size:1.14em;font-weight:bold;justify-content:flex-start;margin-bottom:.7em}
+svg{width:2.4em;height:2.4em;flex:none;color:var(--flower)}
+.intro{line-height:1.62;gap:1.3em}
+.intro h1,.intro footer{margin:.2em 0}
+.work{display:grid;grid-template-columns:1.22fr 1fr;gap:var(--g)}
+.work article{font-size:1.12em;line-height:1.6}
+.stack{gap:.7em}
+.stack .tile{padding:.8em 1em;line-height:1.35}
+.stack .title{font-size:1em;margin-bottom:.3em}
+.stack svg{width:1.65em;height:1.65em}
+.track{display:flex;gap:5px;flex:1;max-width:50%}
+i{flex:1;height:7px;border-radius:5px;background:#dedfd8}
+.done{background:#198162}
+.row{font-size:.94em;padding:.6em 1em}
+.list{display:grid;gap:.45em}
+.row span:last-child{color:#176447}
+.row .bad:last-child,.bad{color:#a03925}
+dialog{width:min(94%,760px);border:0;color:inherit;max-height:98dvh}
+dialog::backdrop{background:#0e302bbb;backdrop-filter:blur(4px)}
+.note{background:#e0efe6;border-radius:14px;padding:1em}
+@media(max-width:760px) and (orientation:portrait){
+body{font-size:clamp(14px,1.95vh,18px);--g:1em}
+.grid,.work{grid-template-columns:1fr}
+h1{font-size:1.65em}
+.intro{gap:1em;line-height:1.5}
+.tile,article,dialog{padding:1em}
+.title{margin-bottom:.3em;font-size:1.05em}
+svg{width:1.7em;height:1.7em}
+.work article{font-size:1em;line-height:1.48;gap:.6em}
+.stack .tile{padding:.65em .9em}
+.stack .title{display:inline;margin-right:.4em}
+.stack svg{vertical-align:middle;margin-right:.35em;width:1.3em;height:1.3em}
+footer button{flex:1;padding:.75em .45em;min-width:0!important}
+}
+@media(max-height:710px){
+body{font-size:14px;--g:10px}
+.intro{gap:1em}
+article,.tile,dialog{padding:1em}
+button{padding:.55em .8em}
+}
+@media(max-height:610px),(max-width:350px){
+body{font-size:13px;--g:7px}
+main{padding:7px 2vw}
+.intro,.stack,.list{gap:.55em}
+.intro,.tile,.work article{line-height:1.36}
+.tile,article,.stack .tile,dialog{padding:.6em .8em}
+.title,.stack .title{display:inline;margin-right:.4em}
+svg,.stack svg{width:1.35em;height:1.35em;vertical-align:middle;margin-right:.35em}
+h1{font-size:1.45em}
+.row{padding:.46em .75em}
+}
+@media(max-height:460px){
+body{font-size:clamp(11px,2.9vh,13px)}
+.work{grid-template-columns:1fr 1fr}
+.work article{font-size:1em}
+.list{grid-template-columns:1fr 1fr}
+.stack .tile{padding:.4em .55em}
+.stack,main{gap:5px}
+}
+
+.compact{display:none}
+@media(max-width:760px) and (orientation:portrait), (max-height:410px){
+ .compact{display:inline}
+ .full{display:none}
+
+ .intro .title{display:inline;margin-right:.5em}
+ .intro svg{vertical-align:middle;margin-right:.35em}
+ .intro .tile{padding:.8em 1em}
+ .work article{font-size:1em}
+ .profiles .tile{padding:.8em}
+ .profiles .title{margin:0}
+ .profiles .grid{gap:.65em}
+}
+@media(max-width:370px) and (max-height:670px){
+ body{font-size:13px}
+ .intro,.work article{line-height:1.4}
+ .intro{gap:.75em}
+ .intro .tile,.stack .tile{padding:.55em .75em}
+}
+
+.conditions{background:#d9eee4;color:#005334}
+.comparison{width:min(96%,1200px);padding:1.4em}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:.55em}
+.filters button{background:#f4f2eb;padding:.65em .25em}
+.filters [aria-pressed=true]{background:#01623c;color:white}
+.filters button:focus-visible{outline:2px solid #163d32;outline-offset:2px}
+.comparison .tile{line-height:1.5;padding:1em}
+@media(max-width:760px) and (orientation:portrait){
+ .comparison{font-size:clamp(14px,1.9vh,18px);padding:1em}
+ .comparison .tile{padding:.8em;line-height:1.42}
+ .comparison .title{display:inline;margin-right:.4em;font-size:1em}
+ .comparison svg{vertical-align:middle;margin-right:.3em}
+ .filters{grid-template-columns:1fr 1fr}
+ footer .conditions{flex:1.6}
+}
+@media(max-height:720px) and (orientation:portrait){
+ .comparison{font-size:13px;padding:.7em}
+ .comparison .tile{padding:.55em;line-height:1.35}
+ .comparison .grid,.comparison[open]{gap:.55em}
+ .filters button{padding:.45em .2em}
+}
+@media(max-height:470px) and (orientation:landscape){
+ .comparison{padding:.7em;width:99%}
+ .comparison .tile{line-height:1.3;padding:.5em}
+}
+.board{font-size:clamp(14px,min(1.22vw,1.94vh),20px);padding:1em 2vw;gap:.8em;max-width:1650px;grid-template-rows:auto auto auto 1fr;line-height:1.42}
+.board h1{font-size:1.8em}
+.board small{white-space:nowrap}
+.salons,.salon,.roster,.person,.panel,.picks,.panel nav{display:grid;gap:.6em}
+.salons{grid-template-columns:repeat(3,1fr)}
+.salon{grid-template-columns:auto 1fr;align-items:center;background:var(--t);border-radius:16px;padding:.65em 1em;line-height:1.25}
+.salon b,.salon span{display:block}
+.salon button{grid-column:1/-1;background:#ffffffa6;padding:.42em;box-shadow:none;border-radius:9px}
+.salon svg{width:2.6em;height:2.6em}
+.roster,.panel nav{grid-template-rows:repeat(7,1fr);gap:.36em}
+.person{grid-template-columns:10.5em 1fr 21em;align-items:center;background:white;border-radius:14px;padding:.35em .7em;gap:1em}
+.name{display:flex;align-items:center;gap:.7em;padding:0;box-shadow:none}
+.name span{white-space:nowrap}
+.face{width:2.85em;height:2.85em;border-radius:50%;flex:none}
+.picks{grid-template-columns:repeat(3,1fr) 1.45fr;gap:.38em}
+.picks button,.name b{background:var(--t);padding:.65em .25em;box-shadow:none;border-radius:10px}
+.a3{--t:#e6e3ef}
+.picks [aria-pressed=true]{outline:none;background:#01623c;color:white}
+.picks [aria-pressed=true]:before{content:'✓ '}
+.picks button:focus-visible{outline:2px solid #193d33;outline-offset:2px}
+.active{outline:2px solid #01623c}
+.panel{grid-template-columns:29% 1fr;gap:1em}
+.panel .name{padding:.35em .8em}
+.name b{margin-left:auto;font-size:.86em;min-width:6em}
+.panel article{font-size:1.34em;line-height:1.55;gap:1.1em;padding:1.6em}
+.panel .picks button:not(:last-child):after{content:''}
+.hint{padding:1.35em;gap:.85em;font-size:clamp(14px,2.22vmin,20px);background:var(--t)}
+.hint h2{padding-right:2em;font-size:1.2em}
+.hint footer{display:none}
+.close{position:absolute;right:.5em;top:.5em;padding:0;font-size:1.5em;width:1.65em;height:1.65em;border-radius:50%}
+.hint::backdrop{background:#10261c44;backdrop-filter:none}
+@media(max-height:800px),(max-width:1050px){
+.board{gap:.55em;padding:.65em 1.5vw}
+.person{line-height:1.3;grid-template-columns:9em 1fr 18em;gap:.65em}
+.salon{padding:.5em .7em;gap:.4em}
+.panel article{font-size:1.2em}
+}
+@media(max-width:960px),(max-height:675px){
+.board{font-size:13px}
+.person{grid-template-columns:8em 1fr 15em;padding:.25em .45em}
+.face{width:2.3em;height:2.3em}
+.panel article{padding:1em}
+.salon svg{display:none}
+.salon{grid-template-columns:1fr}
+.salon b,.salon span{display:inline}
+.salon b{margin-right:.4em}
+}
+@media(max-width:760px) and (orientation:portrait){
+.board{font-size:clamp(13px,1.75vh,17px);gap:.65em;padding:.75em 2.5vw}
+.board h1{font-size:1.28em}
+.salons{gap:.35em}
+.salon{padding:.48em .25em;text-align:center;align-content:space-between;gap:.55em;font-size:.91em}
+.salon b{display:block;margin:0 0 .3em}
+.salon button{padding:.45em .1em}
+.person{grid-template-columns:1fr 1.8fr;gap:.35em;padding:.42em .55em}
+.person p{grid-column:1/-1;grid-row:2;font-size:.94em}
+.picks{gap:.25em}
+.picks button{padding:.65em 0;border-radius:8px}
+.picks [aria-pressed=true]:before{content:''}
+.name{gap:.35em}
+.panel{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:.6em}
+.panel nav{grid-template-columns:repeat(7,1fr);grid-template-rows:auto;gap:.2em}
+.panel .name{display:grid;justify-items:center;padding:.5em 0;gap:.3em;border-radius:9px;min-width:0}
+.panel .name span{font-size:.68em}
+.name b{min-width:0;width:100%;font-size:.68em;padding:.25em 0}
+.panel article{font-size:1.05em;gap:.85em}
+}
+@media(max-height:650px){
+.hint{gap:.45em;font-size:13px;line-height:1.3}
+.panel article{font-size:1em;gap:.55em;line-height:1.4}
+}
+.person em{display:none;font-style:normal}
+.person .name span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#78a699}
+@media(max-width:760px),(max-height:510px){
+ .person p span{display:none}
+ .person em{display:inline}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:740px){
+ .board{padding:.4em 2vw;line-height:1.25;gap:.4em}
+ .person{padding:.22em .45em;gap:.15em}
+ .person p{font-size:.9em}
+ .salon{gap:.3em}
+ .panel article{padding:.75em}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:615px){
+ .salon span,.person p{display:none}
+ .board h1{font-size:1.17em}
+ .panel article{line-height:1.35}
+ .panel h2{font-size:1.15em}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .board{font-size:12px;gap:4px;line-height:1.2;padding:4px 1vw}
+ .board h1{font-size:1.3em}
+ .salon{display:flex;align-items:center;justify-content:space-between;padding:.3em .6em}
+ .salon span{display:none}
+ .person,.panel .name{padding:.12em .45em}
+ .picks button,.name b{padding:.35em .1em}
+ .face{width:2em;height:2em}
+ .hint{padding:.7em;font-size:12px}
+ .hint div b,.hint div p{display:inline;margin-right:.5em}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .person{padding:.24em .48em;gap:.15em}
+ .board{gap:.45em}
+ .board small{font-size:.72em}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:750px){
+ .person{padding:.14em .45em}
+ .salon span{display:none}
+}
+.board header button{font-size:.85em;padding:.45em}
+.board.long{font-size:clamp(13px,min(1.08vw,1.86vh),18px);gap:.55em;padding:.6em 1.35vw;max-width:1900px}
+.long .roster{grid-template-rows:repeat(7,auto);gap:.4em}
+.long .person{grid-template-columns:9em 1fr 16.5em;gap:.9em;padding:.45em .75em;line-height:1.38}
+.long .person p{display:block;font-size:1em;grid-area:auto;text-wrap:wrap}
+.long .name{font-weight:bold;gap:.6em}
+.long .name span{text-decoration:none}
+.long .name small{display:block;font-size:.9em;font-weight:400;text-transform:none;letter-spacing:0}
+.long .face{width:2.65em;height:2.65em}
+.long .picks [aria-pressed=true]:before{content:''}
+.long .salon{padding:.5em .8em;gap:.35em}
+@media(max-width:1050px){
+ .long .person{grid-template-columns:8.2em 1fr 10em}
+ .long .picks{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .board.long{font-size:15px;padding:.75em 2.5vw;gap:.75em}
+ .long .roster{gap:.75em}
+ .long .person{grid-template-columns:1fr;padding:1em;line-height:1.5}
+ .long .name small{display:inline;margin-left:.5em}
+ .long .picks{grid-template-columns:repeat(3,1fr) 1.45fr}
+ .long .picks button{min-height:44px}
+ .long .salon{font-size:clamp(11px,3.2vw,14px);padding:.6em .25em}
+ .long .salon span{display:block}
+ .long .salons{position:sticky;top:0;background:#f7f5ef;padding:.35em 0;z-index:1}
+ .long .person{scroll-margin-top:13em}
+ .long h1{font-size:1.3em}
+}
+@media(max-height:530px){.long .salons{position:static}}
+.bouquet{display:flex;justify-content:center;align-items:end;color:#fff}
+.bouquet span{display:flex;margin:0 -.22em}
+.bouquet span:first-child{transform:rotate(-27deg) translateY(.24em)}
+.bouquet span:last-child{transform:rotate(27deg) translateY(.24em)}
+.bouquet span:nth-child(2){transform:translateY(-.4em)}
+.bouquet svg{width:2.6em;height:2.6em}
+.confirm,.analysis{font-size:clamp(14px,min(1.35vw,2.18vh),21px);gap:.8em;padding:1.3em 3vw}
+.confirm{max-width:930px}
+.banner{background:#d8eee2;padding:1.25em 1.6em;border-radius:22px}
+.banner p{margin-top:.6em}
+.banner .bouquet{font-size:1.4em}
+.decisions{display:grid;gap:.42em}
+.decision{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:1em;text-align:left;padding:.4em 1.2em}
+.decision>span:last-child{font-size:1.5em;color:#387961}
+.badge{display:inline-block;min-width:6.3em;border-radius:.8em;background:var(--t);padding:.42em .7em;font-weight:bold;text-align:center;white-space:nowrap}
+.confirm footer button,.analysis footer button{width:15em}
+dialog.result{width:min(94%,540px);text-align:center;padding:1.75em;gap:1.25em;background:linear-gradient(#e0f3e9 0%,white 65%);font-size:clamp(16px,2.4vmin,21px)}
+.result .bouquet{grid-row:1;font-size:1.15em;margin-top:.35em}
+.ring{display:grid;place-items:center;background:conic-gradient(#087b52 var(--angle),#e1e8df 0);border-radius:50%;width:8.6em;aspect-ratio:1;justify-self:center}
+.ring div{width:86%;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;background:white}
+.ring strong{font-size:1.8em;line-height:1.25}
+.result footer button{width:100%}
+.analysis{max-width:1580px;line-height:1.38}
+.analysis header b{border-radius:2em;background:#d9eee4;padding:.55em 1em;white-space:nowrap}
+.analysis table{border-spacing:0 .32em;text-align:left;width:100%;font-size:inherit}
+.analysis th,.analysis td{padding:.52em .85em;background:white}
+.analysis tr>:first-child{border-radius:14px 0 0 14px}
+.analysis tr>:last-child{border-radius:0 14px 14px 0}
+.analysis thead th{color:white;background:#174b3d;padding-block:.8em;white-space:nowrap}
+.analysis tbody th span{display:flex;align-items:center;gap:.65em}
+.analysis td:last-child{width:100%}
+.answer{white-space:nowrap;font-weight:bold}
+.yes{color:#096444}
+.no{color:#a13724}
+.answer span{display:inline-grid;place-items:center;border-radius:50%;width:1.5em;height:1.5em;background:#e0f3e9}
+.no span{background:#ffe2d7}
+.finished{max-width:840px}
+.finished article{background:#e0f3e9;padding:2em;line-height:1.55}
+.finished h1{text-align:center;font-size:1.6em}
+@media(max-height:710px),(max-width:1050px){
+ .analysis,.confirm{font-size:14px;gap:.5em;padding:.7em 1.5vw}
+ .analysis td,.analysis th{padding:.35em .55em}
+ .analysis .face,.confirm .face{width:2.35em;height:2.35em}
+ .decision{padding:.3em .8em}
+ .banner{padding:1em}
+ .result[open]{gap:.85em;padding:1.25em}
+}
+@media(max-width:800px){
+ .analysis,.confirm{padding:1em 3vw}
+ .analysis h1,.confirm h1{font-size:1.45em}
+ .analysis header b{font-size:.86em}
+ .analysis table,.analysis tbody{display:grid;gap:.7em}
+ .analysis thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .analysis tr{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.7em;background:white;padding:1em;border-radius:16px}
+ .analysis td,.analysis th{padding:0}
+ .analysis td:nth-child(2):before,.analysis td:nth-child(3):before{content:'Ваш выбор';display:block;color:#536961;font-size:.82em;margin-bottom:.3em;font-weight:400}
+ .analysis td:nth-child(3):before{content:'Верно'}
+ .analysis td:last-child{grid-column:1/-1;line-height:1.5}
+ .analysis tbody th span{gap:.38em}
+ .analysis .badge{padding:.2em .38em;min-width:5em}
+ .analysis footer{position:sticky;bottom:0;background:#f7f5ef;padding:.7em 0}
+ .banner .bouquet{font-size:.85em}
+ .decision{gap:.65em}
+}
+@media(max-width:365px){
+ .analysis tr{padding:.75em;gap:.55em;font-size:13px}
+ .analysis .face,.banner .bouquet{display:none}
+}
+@media(max-height:520px){
+ .result[open]{grid-template-columns:auto 1fr;align-items:center;width:min(96%,720px)}
+ .result .bouquet{display:none}
+ .result .ring{grid-row:1/4;grid-column:1}
+ .result h2,.result p,.result footer{grid-column:2}
+ .decisions{grid-template-columns:1fr 1fr}
+ .confirm .bouquet{display:none}
+ .confirm .banner{padding:.5em}
+ .confirm .banner p{margin-top:.1em}
+ .confirm h1{font-size:1.25em}
+ .decision{padding:.18em .5em;gap:.4em}
+ .confirm .badge{padding:.25em}
+}
+@media(max-width:800px){
+ .analysis{grid-template-columns:minmax(0,1fr)}
+ .analysis footer button{width:auto;flex:1;min-width:0;padding:.85em .25em}
+ .analysis tr{grid-template-columns:minmax(0,1fr) auto auto}
+ .analysis td:nth-child(3):before{content:'Решение'}
+}
+@media(min-width:961px) and (max-width:1050px){
+ .long .person{padding:.32em .55em;gap:.6em}
+ .long .picks button{padding:.4em .2em}
+}
+@media(max-width:650px) and (orientation:landscape){
+ .focus .panel .name{padding:0 .35em}
+ .focus .panel nav{gap:.18em}
+ .focus .panel article{padding:.65em}
+}
+</style>
+<main></main><dialog aria-labelledby="heading"></dialog>
+<script>
+const people=[
+ [
+  "Анна, 34 года",
+  "Восемь лет в цветочной студии, где оформляла свадьбы и банкеты. В портфолио авторские концепции. Умеет работать с декораторами и светом. Рассказывает, как на свадьбе в загородном клубе за три часа до церемонии сменила композиции из-за сломанной системы охлаждения, и всё прошло без сбоев. Не любит повторяющиеся простые заказы: «Мне важно, чтобы это было про идею».",
+  1,
+  "Опыт свадеб и авторских концепций, работа с подрядчиками, устойчивость в кризисе перед дедлайном."
+ ],
+ [
+  "Дмитрий, 41 год",
+  "Пять лет работал флористом в магазине у метро и ещё четыре года в круглосуточном киоске. Собирает аккуратные букеты быстро, подбирает варианты под небольшой бюджет. Спокойно общается с нетрезвыми посетителями, не принимает на личный счёт грубость. Ночные смены переносит нормально. Любит наставничество: обучил нескольких стажёров.",
+  2,
+  "Опыт круглосуточного формата, простые букеты, спокойствие с нетрезвыми посетителями, ночные смены, наставничество."
+ ],
+ [
+  "Елена, 29 лет",
+  "Работала флористом-менеджером в бутике при отеле и обслуживала корпоративных и VIP-клиентов. Привыкла к поздним крупным заказам и сжатым срокам, не спорит о вкусе, если задача поставлена ясно. Вежливо общается с секретарями и офис-менеджерами, ведёт подписки на цветы для офисов. Выезжает на корпоративные мероприятия, в том числе вечером и в выходные.",
+  0,
+  "Опыт с корпоративными и VIP-клиентами, привыкла к поздним крупным заказам, готова к выездам и ненормированному графику."
+ ],
+ [
+  "Игорь, 37 лет",
+  "Шесть лет работал в оформительской компании: монтаж выставочных стендов и интерьерные инсталляции. С живыми цветами работал мало и только как с декором. Хочет перейти во флористику. Хорошо чертит, умеет рассчитывать конструкции, любит точные технические задачи. На собеседовании говорит: «Цветы — это просто материал, как дерево».",
+  3,
+  "Нет опыта работы с живыми цветами, воспринимает их как материал. Для Б не хватает флористического вкуса, для А и В нет базовых навыков."
+ ],
+ [
+  "Мария, 26 лет",
+  "Два года работала помощницей флориста. Собирает красивые букеты, но только когда есть время: при спешке теряется, нервничает и может отказаться от заказа. Просит заранее знать, сколько заказов будет на неделе, и не любит срочных изменений. Говорит: «Мне важен спокойный и предсказуемый график, без сюрпризов».",
+  3,
+  "Теряется при спешке и просит предсказуемый график. Для А и Б это критично, а в В не хватает опыта работы с ночными сменами и предпраздничными пиками."
+ ],
+ [
+  "Сергей, 45 лет",
+  "Много лет руководил цветочным магазином и привык принимать решения единолично. Отлично разбирается в закупках и ценах. Прямо говорит, что не хочет работать руками и ночью, но готов «руководить флористами». Учить новичков не любит: «Пусть смотрят и сами учатся».",
+  3,
+  "Не хочет работать руками и ночью, не готов обучать. Для всех трёх салонов нужен практикующий флорист."
+ ],
+ [
+  "Ольга, 31 год",
+  "Работала флористом в салоне, где каждый день были заказы по готовым образцам. Не любит общаться с клиентами и спорить с ними, отвечает односложно. Говорит, что концепции и идеи не её сильная сторона, а мероприятия выматывают. Хочет работать днём в тихом месте по фиксированному графику без пиков.",
+  3,
+  "Не любит клиентов, концепции и мероприятия, ищет фиксированный график. В А и Б это основные задачи, в В нужны ночные смены и консультации."
+ ]
+]
+const labels=['Салон А','Салон Б','Салон В','Отказ']
+const tasks=["Бутик в бизнес-центре", "Авторский цветочный салон, работа на свадьбах", "Круглосуточный магазин цветов в спальном районе города"]
+const criteria=[
+ [
+  "Что делать",
+  "Ежедневные заказы корпоративных клиентов, подписки на цветы для офисов, работа с вип-клиентами, оформление мероприятий, работа с заказчиками",
+  "Создание уникальной ценности: авторские композиции, концепции оформления, работа с декораторами",
+  "Сборка простых букетов, консультации посетителей, подбор букетов под небольшой бюджет"
+ ],
+ [
+  "Темп",
+  "Неровный, зависит от заказчиков, часто очень мало времени на подготовку, поздние большие заказы. Заказы нужно выполнять в срок",
+  "Волнообразный: недели подготовки, затем 2–3 дня на площадке. Дедлайн жёсткий и неподвижный",
+  "Спокойный, с пиковой нагрузкой перед праздничными днями (1 сентября, 14 февраля, 8 марта, выпускные и т.д.)"
+ ],
+ [
+  "С кем",
+  "Секретари и офис-менеджеры заказчиков, курьеры, работа с другими флористами, работа с поставщиками",
+  "Невесты и организаторы, декораторы, свет, подрядчики площадки, помощники-подмастерья на мероприятии",
+  "Работа с регулярными поставщиками, работа с другими флористами, обучение новичков"
+ ],
+ [
+  "Особенности",
+  "Работа на мероприятиях, с ненормированным графиком, работа со сложными вип-заказами, работа с корпоративными заказчиками",
+  "Работа на мероприятиях, с ненормированным графиком",
+  "Ночные смены, неспокойная обстановка ночью"
+ ]
+]
+const main=document.querySelector('main'), modal=document.querySelector('dialog')
+let order,answers,pos,editing
+function flower(i){
+ const n=[6,5,10][i]
+ return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 55V32Q30 51 49 40Q46 54 30 52Q13 53 9 39Q26 39 30 50" fill="#27654d" stroke="#27654d" stroke-width="2"/>'+
+ Array.from({length:n},(_,j)=>'<ellipse fill="currentColor" cx="30" cy="12" rx="'+[7,10,4][i]+'" ry="11" transform="rotate('+j*360/n+' 30 22)"/>').join('')+'<circle cx="30" cy="22" r="7" fill="'+(i===2?'#6e4520':'#ffda78')+'"/></svg>'
+}
+function tile(i,text,action){
+ const tag=action?'button':'div'
+ return '<'+tag+' class="tile a'+i+'" '+(action||'')+'><span class="title">'+flower(i)+labels[i]+'</span>'+text+'</'+tag+'>'
+}
+function btn(label,fn,primary=false){
+ return '<button class="'+(primary?'primary':'')+'" onclick="'+fn+'">'+label+'</button>'
+}
+function page(html,style=''){
+ main.className=style
+ main.innerHTML=html
+ const title=main.querySelector('h1')
+ title.tabIndex=-1
+ title.focus()
+}
+function popup(title,body,actions,style=''){
+ modal.className=style
+ modal.innerHTML='<h2 id="heading">'+title+'</h2>'+body+'<footer>'+actions+'</footer>'
+ modal.showModal()
+}
+function start(){
+ order=people.slice()
+ for(let i=6;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[order[i],order[j]]=[order[j],order[i]]
+ }
+ answers=Array(7).fill(null)
+ show(0)
+}
+// При изменении размера области LMS сохраняем анкету и ответы.
+const compactScreen=window.matchMedia('(max-width: 960px), (max-width: 1050px) and (max-height: 755px)')
+compactScreen.addEventListener('change',()=>{
+ if(main.classList.contains('board'))show(pos,editing)
+})
+function portrait(j){
+ const id=people.indexOf(order[j])
+ const hair=['#863e2a','#473b36','#472b24','#b7743e','#643428','#655f59','#b07535'][id]
+ const shirt=['#ca6354','#28566a','#81558e','#557968','#cf8257','#514e75','#42847b'][id]
+ const long=[0,2,4,6].includes(id)
+ return `<svg class="face" aria-hidden="true" viewBox="0 0 64 64">
+ <rect width="64" height="64" fill="${['#f6dbc9','#dbe5f3','#eadff4','#d7efdc','#faead6','#e2e0ef','#f5ddd8'][id]}"/>
+ <rect x="13" y="9" width="38" height="${long?45:25}" rx="17" fill="${hair}"/>
+ ${id===4?'<circle cx="32" cy="10" r="10" fill="'+hair+'"/>':''}
+ <path d="M7 65Q8 47 32 47T57 65" fill="${shirt}"/>
+ <rect x="26" y="37" width="12" height="16" rx="6" fill="#e9a981"/>
+ <rect x="17" y="14" width="30" height="31" rx="14" fill="#fac7a1"/>
+ <path d="${id%2?'M15 27Q13 5 33 8Q51 9 49 27L42 18Q29 24 20 19Z':'M14 30Q10 8 32 8Q52 8 50 30Q39 26 35 17Q24 28 14 30'}" fill="${hair}"/>
+ <g fill="#42302a"><circle cx="25" cy="30" r="1.6"/><circle cx="39" cy="30" r="1.6"/></g>
+ ${[2,5].includes(id)?'<path d="M19 27h11v4a5 5 0 0 1-11 0zM34 27h11v4a5 5 0 0 1-11 0zM30 29h4" stroke="#4c3936" fill="none"/>':''}
+ <path d="M28 37q4 4 8 0" fill="none" stroke="#973f35" stroke-width="1.7" stroke-linecap="round"/></svg>`
+}
+function hint(i){
+ popup(labels[i]+' · '+tasks[i],criteria.map(row=>'<div><b>'+row[0]+'</b><p>'+row[i+1]+'</p></div>').join(''),'','hint a'+i)
+ modal.insertAdjacentHTML('afterbegin','<button class="close" aria-label="Закрыть" onclick="modal.close()">×</button>')
+ modal.querySelector('.close').focus()
+}
+function choices(i){
+ return '<div class="picks" role="group" aria-label="'+order[i][0]+'">'+labels.map((l,k)=>
+ `<button class="a${k}" aria-label="${l}" aria-pressed="${answers[i]===k}" onclick="pos=${i};pick(${k})">${k===3?l:l.slice(-1)}</button>`).join('')+'</div>'
+}
+function show(i,edit=false){
+ pos=i
+ editing=edit
+ const salons=tasks.map((t,k)=>`<div class="salon a${k}">${flower(k)}<div><b>${labels[k]}</b><span>${t}</span></div>
+ <button onclick="hint(${k})">Вспомнить условия</button></div>`).join('')
+ const top=`<header><h1>Три салона, семь флористов</h1>${edit&&answers.every(a=>a!==null)?btn('К решениям','review()'):'<small>'+answers.filter(a=>a!==null).length+' из 7</small>'}</header>
+ <p>Прочитайте описание кандидатов и подберите для каждого салона одного флориста. Четверым придётся отказать. Опирайтесь на описание задач и условий работы.</p>
+ <div class="salons">${salons}</div>`
+ const detail=compactScreen.matches
+ const list=detail?'':order.map(([name,text],j)=>{
+  const [first,age]=name.split(', ')
+  return `<div class="person ${edit&&j===i?'active':''}"><div class="name" tabindex="-1">${portrait(j)}<span>${first}<small>${age}</small></span></div><p>${text}</p>${choices(j)}</div>`
+ }).join('')
+ const names=order.map(([name],j)=>`<button class="name" aria-pressed="${i===j}" aria-label="${name}" onclick="show(${j},editing)">${portrait(j)}<span>${name.split(',')[0]}</span><b class="a${answers[j]}">${labels[answers[j]]||'—'}</b></button>`).join('')
+ const panel=`<div class="panel"><nav>${names}</nav><article><h2>${order[i][0]}</h2><p>${order[i][1]}</p>${choices(i)}</article></div>`
+ page(top+(detail?panel:'<div class="roster">'+list+'</div>'),'board '+(detail?'focus':'long'))
+ if(edit&&!detail){
+  const active=main.querySelector('.active')
+  active.querySelector('.name').focus()
+  active.scrollIntoView({block:'center'})
+ }
+}
+function pick(k){
+ const old=answers.indexOf(k)
+ if(k===3||old<0||old===pos)return save(k)
+ popup(labels[k]+' · Кого оставить?', [old,pos].map(j=>'<p><b>'+order[j][0]+'</b><br>'+order[j][1]+'</p>').join(''),
+ btn('Назад','modal.close()')+btn('Мой выбор — '+order[pos][0].split(',')[0],'replacePick('+old+','+k+')',true))
+}
+function replacePick(old,k){
+ modal.close()
+ answers[old]=null
+ answers[pos]=k
+ show(old,true)
+}
+function save(k){
+ answers[pos]=k
+ if(!answers.includes(null))return review()
+ if(main.classList.contains('long')){
+  const buttons=main.querySelectorAll('.picks')[pos].children
+  Array.from(buttons).forEach((button,i)=>button.setAttribute('aria-pressed',i===k))
+  main.querySelector('header small').textContent=answers.filter(a=>a!==null).length+' из 7'
+  main.querySelector('.active')?.classList.remove('active')
+  return
+ }
+ show(answers.indexOf(null))
+}
+function bouquet(){
+ return '<div class="bouquet" aria-hidden="true">'+[1,2,0].map(i=>'<span class="a'+i+'">'+flower(i)+'</span>').join('')+'</div>'
+}
+function badge(k){
+ return '<span class="badge a'+k+'">'+labels[k]+'</span>'
+}
+function review(){
+ const missing=labels.slice(0,3).filter((_,i)=>!answers.includes(i))
+ const rows=order.map(([name],i)=>`<button class="decision" onclick="show(${i},true)">
+  ${portrait(i)}<strong>${name.split(',')[0]}</strong>${badge(answers[i])}<span aria-hidden="true">›</span></button>`).join('')
+ const message=missing.length?'Остались вакансии — '+missing.join(', ')+'. ':''
+ page(`<header class="banner"><div><h1>Ваши решения</h1><p>${message}Нажмите на имя, чтобы изменить решение.</p></div>${bouquet()}</header>
+ <div class="decisions">${rows}</div><footer>${missing.length?btn('К анкетам','show(0,true)',true):btn('Проверить','result()',true)}</footer>`,'confirm')
+}
+function score(){
+ return order.filter((c,i)=>c[2]===answers[i]).length
+}
+function result(){
+ const n=score()
+ const line=n===7?'Вы нашли флориста для каждого салона и верно определили, кому отказать.':'Сравните свой выбор с задачами салонов. В разборе видно, какой опыт и какие условия повлияли на каждое решение.'
+ popup('Ваш результат',`${bouquet()}<div class="ring" style="--angle:${n/7*360}deg"><div><strong>${n} из 7</strong>верно</div></div><p>${line}</p>`,btn('Перейти к разбору','breakdown()',true),'result')
+}
+function breakdown(){
+ modal.close()
+ const rows=people.map(person=>{
+  const i=order.indexOf(person), choice=answers[i], [name,,key,why]=person
+  const ok=choice===key
+  return `<tr><th scope="row"><span>${portrait(i)}${name.split(',')[0]}</span></th>
+  <td class="answer ${ok?'yes':'no'}"><span aria-label="${ok?'Верно':'Неверно'}">${ok?'✓':'×'}</span> ${labels[choice]}</td>
+  <td>${badge(key)}</td><td>${why}</td></tr>`
+ }).join('')
+ page(`<header><h1>Разбор решений</h1><b>Верно · ${score()} из 7</b></header>
+ <table aria-label="Разбор решений по всем кандидатам"><thead><tr><th>Кандидат</th><th>Ваш выбор</th><th>Верное решение</th><th>Почему</th></tr></thead><tbody>${rows}</tbody></table>
+ <footer>${btn('Пройти ещё раз','start()')}${btn('Завершить','finish()',true)}</footer>`,'analysis')
+ window.scrollTo(0,0)
+}
+function finish(){
+ page('<article><h1>Задание завершено</h1></article>','finished')
+}
+start()
+</script></html>
