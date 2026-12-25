@@ -24,7 +24,7 @@ nav button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);color:var(--
 nav span{border-radius:50%;width:1.55em;height:1.55em;background:#ffffffba}
 .g0{--t:#ddf2e9;--ink:#01623c}
 .g1{--t:#ffe6cf;--ink:#934418}
-.g2{--t:#eae5fa;--ink:#5d438c}
+.g2{--t:#f2ede7;--ink:#614c39}
 section{grid-template-columns:1fr 1.36fr}
 aside,.sheet{padding:1.1em;border-radius:20px;align-content:space-evenly;background:var(--sand);gap:.85em}
 aside{font-size:.91em}
@@ -182,19 +182,144 @@ main{grid-template-rows:auto auto auto 1fr auto;gap:clamp(8px,1.3vh,20px)}
  .results .feedback{padding:.42em .75em}
 }
 #tips{width:min(96%,940px)}
-.reminder{display:grid;gap:.65em}
-.reminder p{background:var(--t);border-radius:13px;padding:.7em 1em}
-.reminder strong{color:var(--ink)}
 @media(max-width:740px){
  main:not(.results) footer{align-items:stretch;gap:.35em}
  main:not(.results) footer button{flex:1 1 auto;padding:.7em .35em;font-size:.91em}
 }
 @media(max-width:370px),(max-height:550px){
  #tips[open]{padding:.9em;gap:.75em;line-height:1.38}
- .reminder p{padding:.55em .7em}
 }
-@media(max-height:500px) and (orientation:landscape){
- #tips .reminder{grid-template-columns:repeat(3,1fr)}
+
+/* Единый вводный экран модуля 2 */
+dialog.startScreen:is(#intro,#guide){width:min(96%,1020px);max-width:96vw;max-height:98dvh;padding:clamp(12px,3vmin,28px);border:0;border-radius:20px;color:#16382d;background:white;font:clamp(15px,2.35vmin,19px)/1.52 Arial,sans-serif}
+dialog.startScreen:is(#intro,#guide)[open]{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+dialog.startScreen:is(#intro,#guide) :is(h2,h3,p,form){grid-column:1/-1;margin:0;letter-spacing:normal;text-wrap:pretty}
+dialog.startScreen:is(#intro,#guide) h2{font-size:1.25em;line-height:1.25;margin-bottom:.3em}
+dialog.startScreen:is(#intro,#guide) h3{font-size:1em}
+dialog.startScreen:is(#intro,#guide) div{background:#f6f2ed;border-radius:14px;padding:1em;line-height:1.4}
+dialog.startScreen:is(#intro,#guide) b{display:block;color:#01623c;margin-bottom:.45em}
+dialog.startScreen:is(#intro,#guide) svg{display:block;width:42px;height:42px;stroke:#01623c;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1em}
+dialog.startScreen:is(#intro,#guide) form{justify-self:end;width:min(100%,245px);margin-top:.35em}
+dialog.startScreen:is(#intro,#guide) form button{width:100%;margin:0;color:white;background:#01623c;border:0;border-radius:16px;font:bold 1em/1.35 Arial,sans-serif;padding:.65em 1em}
+dialog.startScreen:is(#intro,#guide)::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
+dialog.startScreen:is(#intro,#guide) button:focus-visible{outline:2px solid #49b997;outline-offset:2px}
+@media(max-width:700px) and (orientation:portrait){
+ dialog.startScreen:is(#intro,#guide)[open]{grid-template-columns:1fr;gap:.85em}
+ dialog.startScreen:is(#intro,#guide) div{position:relative;padding:.8em .7em .8em 3.1em}
+ dialog.startScreen:is(#intro,#guide) svg{position:absolute;left:.6em;top:.8em;width:1.9em;height:1.9em}
+ dialog.startScreen:is(#intro,#guide) form{width:100%}
+}
+@media(max-height:760px),(max-width:375px){
+ dialog.startScreen:is(#intro,#guide)[open]{font-size:clamp(14px,2.2vmin,16px);gap:.79em;line-height:1.42}
+ dialog.startScreen:is(#intro,#guide) svg{width:2em;height:2em;margin-bottom:.65em}
+ dialog.startScreen:is(#intro,#guide) b{margin-bottom:.25em}
+}
+@media(max-height:670px),(max-width:355px){
+ dialog.startScreen:is(#intro,#guide)[open]{padding:12px;font-size:14px;gap:.65em}
+ dialog.startScreen:is(#intro,#guide) div{padding:.6em}
+ dialog.startScreen:is(#intro,#guide) svg{display:none}
+}
+@media(max-height:600px),(max-width:340px){
+ dialog.startScreen:is(#intro,#guide)[open]{font-size:13px;line-height:1.32;gap:.55em;padding:10px}
+ dialog.startScreen:is(#intro,#guide) div{line-height:1.3;padding:.5em}
+ dialog.startScreen:is(#intro,#guide) b{display:inline;margin-right:.35em}
+}
+@media(max-height:420px){
+ dialog.startScreen:is(#intro,#guide)[open]{gap:.4em;font-size:clamp(12px,3.4vh,14px)}
+ dialog.startScreen:is(#intro,#guide) form{margin:0}
+ dialog.startScreen:is(#intro,#guide) form button{padding:.4em}
+}
+@media(max-height:700px) and (max-width:420px){
+ dialog.startScreen:is(#intro,#guide) b{display:inline;margin-right:.25em}
+ dialog.startScreen:is(#intro,#guide) div{line-height:1.28;padding:.5em}
+}
+/* Профиль и условия */
+:root{--text:#16382d;--paper:#f6f2ed;--accent:#01623c;--work-size:clamp(14px,min(1.39vw,2.14vh),22px)}
+dialog.brief:is(#profile,#caseDialog)[open],dialog#tips[open]{width:min(96%,1120px);max-width:96vw;max-height:98dvh;color:var(--text);padding:1.55em;border:0;border-radius:20px;display:grid;gap:1.1em;font:clamp(14px,min(1.5vw,2.12vh),21px)/1.5 Arial,sans-serif}
+dialog.brief:is(#profile,#caseDialog)::backdrop,dialog#tips::backdrop{background:#081b16a6;backdrop-filter:blur(4px)}
+dialog.brief:is(#profile,#caseDialog) .role h1,dialog.brief:is(#profile,#caseDialog) .sheet h2,dialog.brief:is(#profile,#caseDialog) aside h2,dialog.brief:is(#profile,#caseDialog) aside b{font-size:1.12em;line-height:1.25;letter-spacing:normal;display:block;color:var(--accent);margin:0 0 .65em}
+dialog.brief:is(#profile,#caseDialog) .role h1,dialog.brief:is(#profile,#caseDialog) aside h2{color:var(--text)}
+dialog.brief#caseDialog aside,dialog.brief#profile .sheet{padding:0;background:transparent;font-size:inherit;line-height:inherit;gap:1em}
+dialog.brief#profile .sheet div:last-child:not(:only-child){background:var(--paper);padding:1em;border-radius:14px}
+dialog.brief#caseDialog aside p:last-child{background:var(--paper);padding:1em;border-radius:14px}
+dialog.brief#caseDialog aside h2{margin:0}
+dialog.brief:is(#profile,#caseDialog) .quote{display:none}
+dialog.brief:is(#profile,#caseDialog) button.primary,dialog#tips button.primary{background:var(--accent);color:white;margin:0;padding:.72em 1em;border-radius:14px;font:bold 1em/1.35 Arial,sans-serif}
+dialog#tips[open]{width:min(94%,900px);font-size:clamp(19px,min(1.8vw,2.9vh),25px);line-height:1.55;gap:1.2em}
+dialog#tips h2{font-size:1.22em}
+dialog#tips .box{background:#def2e9}
+@media(max-width:740px),(max-height:700px){
+ dialog.brief:is(#profile,#caseDialog)[open]{font-size:14px;line-height:1.4;gap:.85em;padding:1em}
+ dialog#tips[open]{font-size:clamp(16px,2.7vh,19px);padding:1.15em}
+}
+@media(max-height:680px),(max-width:380px){
+ dialog.brief:is(#profile,#caseDialog)[open]{font-size:13px;line-height:1.34;padding:.85em}
+ dialog.brief#caseDialog aside,dialog.brief#profile .sheet{gap:.7em}
+ dialog.brief:is(#profile,#caseDialog) .role h1,dialog.brief:is(#profile,#caseDialog) .sheet h2,dialog.brief:is(#profile,#caseDialog) aside b{margin-bottom:.43em}
+}
+@media(max-height:510px){
+ dialog#tips[open]{font-size:14px;gap:.65em;line-height:1.3}
+}
+/* Выбор требований */
+main:not(.results):not(.checked){font:var(--work-size)/1.4 Arial,sans-serif;color:var(--text);padding:1.5vmin 2vw;gap:1.3vmin;max-width:1700px}
+main:not(.results):not(.checked) header h1{font-size:1.55em;line-height:1.22;letter-spacing:-.025em}
+main:not(.results):not(.checked) #count{background:#def2e9;color:var(--accent);padding:.48em .8em;border-radius:2em;font-size:.87em;white-space:nowrap}
+main:not(.results):not(.checked) :is(#work,.workspace){grid-template-columns:1fr 1.19fr;gap:1.65vmin}
+main:not(.results):not(.checked) :is(#context,#story){display:grid;background:var(--paper);align-content:space-evenly;font-size:clamp(13px,min(1.15vw,1.79vh),19px);line-height:1.34;padding:1em;gap:.85em;border-radius:18px}
+#story .quote{display:none}
+#story h2,#story b,#context h2{display:block;font-size:1.12em;line-height:1.25;letter-spacing:normal;color:var(--accent);margin:0 0 .7em}
+#story h2{margin:0;color:var(--text)}
+#context li+li{margin-top:.35em}
+#table.panel,#options.rows{display:grid;background:#eff5f1;gap:.4em;padding:.6em;border-radius:18px;font-size:inherit}
+#table label,#options label{display:flex;gap:.7em;align-items:center;padding:.4em .7em;background:white;border:1px solid #dae4de;border-radius:12px;line-height:1.35}
+#table label:has(:checked),#options label:has(:checked){background:#d7f0e3;border-color:var(--accent)}
+#table input,#options input{width:1.25em;height:1.25em;accent-color:var(--accent);cursor:pointer;margin:0}
+main:not(.checked):not(.results) footer button{font-size:1em;background:var(--paper);padding:.72em 1.1em;min-width:10em;color:var(--text);border-radius:14px}
+main:not(.checked):not(.results) footer .primary{color:white;background:var(--accent)}
+#open,#caseBtn,.mobileBrief{display:none}
+@media(max-width:950px){
+ main:not(.results):not(.checked){font-size:clamp(13px,1.8vh,16px);padding:1.3vmin 2vw;gap:.55em}
+ main:not(.results):not(.checked) :is(#work,.workspace){grid-template-columns:1fr}
+ main:not(.results):not(.checked) :is(#context,#story){display:none}
+ main:not(.results):not(.checked) :is(#open,#caseBtn){display:block}
+ main:not(.results):not(.checked) .mobileBrief{display:block;background:var(--paper);padding:.7em .85em;border-radius:12px;line-height:1.35}
+ main:not(.results):not(.checked) header h1{font-size:1.16em}
+ main:not(.results):not(.checked) footer button{font-size:.94em;min-width:0;padding:.75em .5em;flex:1 1 auto}
+ main:not(.results):not(.checked) footer{gap:.4em;align-items:stretch}
+ #table.panel,#options.rows{gap:.32em;padding:.38em}
+ #table label,#options label{padding:.38em .55em;gap:.55em}
+ #instruction{line-height:1.35}
+}
+dialog.brief#caseDialog aside{display:grid}
+@media(max-width:950px){
+ main:not(.results):not(.checked){height:100dvh;min-height:0;grid-template-rows:auto auto auto minmax(0,1fr) auto}
+ main:not(.checked):has(.workspace){grid-template-rows:auto minmax(0,1fr) auto}
+ main:not(.results):not(.checked) :is(#work,.workspace){grid-template-rows:auto minmax(0,1fr);min-height:0}
+ #table.panel,#options.rows{overflow-y:auto;min-height:0;scrollbar-width:thin}
+}
+@media(max-width:350px) and (max-height:610px){
+ main:not(.results):has(#work){grid-template-rows:auto auto minmax(0,1fr) auto}
+}
+@media(min-width:951px) and (max-height:710px), (min-width:951px) and (max-width:1150px){
+ main:not(.results):not(.checked) :is(#context,#story){gap:.6em;padding:.7em;line-height:1.23}
+ #context li+li{margin-top:.22em}
+ main:not(.results):not(.checked){gap:.45em;padding:1vh 1.5vw}
+ main:not(.results):not(.checked) nav button{padding:.44em}
+}
+@media(max-width:380px) and (max-height:660px), (max-height:500px){
+ dialog.brief#caseDialog aside b{display:inline;margin-right:.4em}
+ dialog.brief#caseDialog aside p:last-child{padding:.65em}
+ dialog#tips[open]{font-size:14px;line-height:1.35;gap:.7em}
+ #table label,#options label{line-height:1.26;padding:.28em .46em}
+}
+@media(min-width:951px) and (max-height:640px){
+ main:not(.results):not(.checked){gap:4px;padding:5px 1.5vw;font-size:13px}
+ main:not(.results):not(.checked) :is(#context,#story){line-height:1.18}
+ main:not(.results):not(.checked) footer button{padding:.55em 1em}
+ #instruction{line-height:1.28}
+}
+@media(max-width:340px){
+ dialog.brief#caseDialog[open],dialog.brief#caseDialog aside{gap:.5em}
 }
 </style>
 <main>
@@ -204,12 +329,13 @@ main{grid-template-rows:auto auto auto 1fr auto;gap:clamp(8px,1.3vh,20px)}
 <nav aria-label="Группы требований"></nav>
 <section id="work">
 <aside id="context"></aside>
+<p class="mobileBrief"><b>Задачи и ожидания.</b> Наладить работу шести логистов со смежными отделами, объединить учёт и планировать рейсы при смене приоритетов. За полгода сократить жалобы на задержки и неполные поставки.</p>
 <div class="rows" id="options" role="group" aria-label="Варианты требований"></div>
 </section>
 <section hidden id="review"></section>
 <footer>
 <button id="back">Назад</button>
-<button id="open">Профиль роли</button>
+<button id="open">Задачи</button>
 <button id="hint" aria-haspopup="dialog">Подсказка</button>
 <button id="next" class="primary">Дальше</button>
 <button id="again" hidden>Пройти ещё раз</button>
@@ -217,24 +343,23 @@ main{grid-template-rows:auto auto auto 1fr auto;gap:clamp(8px,1.3vh,20px)}
 </footer>
 </main>
 <div id="end" hidden><h1 tabindex="-1">Задание завершено</h1></div>
-<dialog id="intro" aria-labelledby="introTitle">
-<h1 id="introTitle">Какие требования включить в профиль роли?</h1>
+<dialog class="startScreen" id="intro" aria-labelledby="introTitle">
+<h2 id="introTitle">Какие требования включить в профиль роли?</h2>
 <p>В этот раз операционный директор начал найм с подготовки профиля роли и компетенций.</p>
-<p>Прочитайте список ожиданий и условий и посмотрите на профиль, который у него получился.</p>
-<button class="primary" id="read">Прочитать профиль роли</button>
+<p>Прочитайте описание ожиданий от кандидата и помогите скорректировать список, который у него получился.</p>
+<h3>Напоминание:</h3>
+<div><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M4 11h32v22H4ZM14 11V6h12v5M4 18l16 4 16-4M20 19v6"/></svg><b>Hard skills</b> отвечают на вопрос «Что нужно уметь для этих задач?»</div>
+<div><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 5h24v17H15l-8 6v-6H5ZM29 13h7v17h-4v6l-8-6h-9v-8"/></svg><b>Soft skills</b> — на вопрос «Как действовать в этих условиях?»</div>
+<div><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 4a16 16 0 1 1 0 32a16 16 0 1 1 0-32M28 12l-5 11-11 5 5-11Z"/></svg><b>Установки</b> — на вопрос «Что человек считает важным и допустимым?»</div>
+<form><button type="button" class="primary" id="read">НАЧАТЬ</button></form>
 </dialog>
 <dialog id="tips" aria-labelledby="tipTitle">
 <h2 id="tipTitle">Подсказка</h2>
-<div class="reminder">
-<p class="g0"><strong>Hard skills</strong> отвечают на вопрос «Что нужно уметь для этих задач?»</p>
-<p class="g1"><strong>Soft skills</strong> — на вопрос «Как действовать в этих условиях?»</p>
-<p class="g2"><strong>Установки</strong> — на вопрос «Что человек считает важным и допустимым?»</p>
-</div>
-<p>Все три группы выводятся из результата и условий, а не из названия должности.</p>
+<p>Все три группы требований выводятся из результата и условий, а не из названия должности.</p>
 <p>Лишние варианты — это не плохие, а неподходящие для этой роли качества. Они есть в каждом списке, но их количество может быть разным.</p>
 <button id="hideTips" class="primary">Вернуться к выбору</button>
 </dialog>
-<dialog id="profile" aria-label="Профиль руководителя отдела логистики">
+<dialog class="brief" id="profile" aria-label="Профиль руководителя отдела логистики">
 <div class="role"><h1>Профиль роли</h1>
 <p><strong>Роль:</strong> руководитель отдела логистики в компании, которая строит модульные дома.</p></div>
 <div class="sheet"></div>
@@ -407,6 +532,7 @@ function display(g){
  $('next').textContent=g===2?'Проверить':'Дальше'
  $('again').hidden=$('finish').hidden=!checked
  if(!checked){
+  $('options').scrollTop=0
   $('options').innerHTML=''+data[g].map(([title],i)=>`<label><input type="checkbox" ${answers[g][i]?'checked':''}><span><b class="letter">${letters[i]}.</b> ${title}</span></label>`).join('')
   $('options').querySelectorAll('input').forEach((el,i)=>el.onchange=()=>{answers[g][i]=el.checked;count()})
  }else{
