@@ -329,6 +329,22 @@ dialog.brief#caseDialog aside{display:grid}
  main:not(.results) nav button{font-size:.93em;gap:.3em}
  main:not(.results) #options{grid-column:2;grid-row:4}
 }
+@media(max-width:740px){
+dialog.brief#profile[open]{line-height:1.32;padding:.8em;gap:.75em}
+dialog.brief#profile .sheet{gap:.8em}
+dialog.brief#profile .sheet li+li{margin-top:.3em}
+dialog.brief#profile .sheet div:last-child:not(:only-child){padding:.65em}
+}
+@media(max-width:355px) and (max-height:620px){
+ dialog.brief#profile[open]{width:100vw;max-width:100vw;max-height:100dvh;padding:.5em;line-height:1.22;gap:.55em}
+ dialog.brief#profile .role :is(h2,p){display:inline}
+ dialog.brief#profile .role h2{margin-right:.35em}
+ dialog.brief#profile .sheet{gap:.55em}
+ dialog.brief#profile .sheet :is(ol,ul){padding-left:1.2em}
+ dialog.brief#profile .sheet h2{margin-bottom:.24em}
+ dialog.brief#profile .sheet li+li{margin-top:.18em}
+ dialog.brief#profile .sheet div:last-child:not(:only-child){padding:.4em}
+}
 </style>
 <main>
 <header><h1 id="title">Требования к руководителю логистики</h1><b id="count" aria-live="polite"></b></header>
@@ -376,18 +392,18 @@ dialog.brief#caseDialog aside{display:grid}
 <script>
 const {tasks,conditions,data}={
  "tasks": [
-  "Выстроить единый порядок взаимодействия закупок, производства, склада и логистики. Заявки с объектов сейчас приходят в нескольких чатах, и нужен единый регламент.",
-  "Ежедневно планировать рейсы и маршруты доставки материалов и готовых модулей на объекты, включая тяжёлые и крупногабаритные грузы.",
-  "Выбирать перевозчиков, договариваться об условиях и стоимости, не допускать простоев и штрафов.",
-  "Следить, чтобы на объект привозили полную комплектацию, и сократить число жалоб клиентов на срывы сроков.",
-  "Руководить командой из шести человек, которая привыкла работать без руководителя и выработала собственные правила.",
-  "Перевести учёт заявок и перевозок из чатов и разрозненных таблиц в один рабочий инструмент.",
-  "Подтверждать менеджерам по продажам точные даты доставки."
+  "Ввести единые правила работы с заявками для закупок, производства, склада и логистики.",
+  "Планировать доставку тяжёлых и крупногабаритных грузов с учётом готовности площадки.",
+  "Выбирать перевозчиков, согласовывать тарифы и условия, избегать простоев и штрафов.",
+  "Проверять комплектность поставок на объекте.",
+  "Руководить шестью логистами, привыкшими работать по своим правилам.",
+  "Перенести заявки из чатов и таблиц в единую систему.",
+  "Подтверждать отделу продаж точные даты доставки."
  ],
  "conditions": [
-  "За полгода жалобы на срыв сроков и неполную комплектацию заметно сокращаются.",
-  "Руководство компании периодически меняет приоритеты в последний момент.",
-  "Отношения с соседними отделами сейчас напряжённые, часть договорённостей держится на личных контактах."
+  "За полгода сократить число жалоб на задержки и неполные поставки.",
+  "Приоритеты меняются в последний момент.",
+  "Отношения с соседними отделами напряжённые. Многое держится на личных связях."
  ],
  "data": [
   [
@@ -480,7 +496,7 @@ const letters='АБВГД'
 const main=document.querySelector('main')
 const nav=document.querySelector('nav')
 const list=(items,tag)=>'<'+tag+'>'+items.map(x=>'<li>'+x+'</li>').join('')+'</'+tag+'>'
-const parts=['<div><h2>Что предстоит делать</h2>'+list(tasks,'ol')+'</div>','<div><h2>Ожидания и условия</h2>'+list(conditions,'ul')+'</div>']
+const parts=['<div><h2>Задачи</h2>'+list(tasks,'ol')+'</div>','<div><h2>Ожидания и условия</h2>'+list(conditions,'ul')+'</div>']
 $('context').innerHTML=parts.join('')
 let group,answers,checked,profilePages
 const sheet=document.querySelector('.sheet')
@@ -494,8 +510,8 @@ function openProfile(){
   sheet.innerHTML=parts[0]
   $('close').textContent='Ожидания и условия →'
   if($('profile').scrollHeight>$('profile').clientHeight+1){
-   sheet.innerHTML='<div><h2>Что предстоит делать</h2>'+list(tasks.slice(0,4),'ol')+'</div>'
-   profilePages=['<div><h2>Что предстоит делать</h2>'+list(tasks.slice(4),'ol').replace('<ol>','<ol start="5">')+'</div>',parts[1]]
+   sheet.innerHTML='<div><h2>Задачи</h2>'+list(tasks.slice(0,4),'ol')+'</div>'
+   profilePages=['<div><h2>Задачи</h2>'+list(tasks.slice(4),'ol').replace('<ol>','<ol start="5">')+'</div>',parts[1]]
    $('close').textContent='Дальше →'
   }
  }
